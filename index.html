@@ -58,9 +58,10 @@
 
   /* ---------- HEADER ---------- */
   header.site{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(20,20,26,.06)}
+  header.site .wrap{max-width:1240px}
   .header-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:nowrap;position:relative}
   nav.main{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap;align-items:center}
-  nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16.5px;padding:12px 13px;border-radius:10px;min-height:48px;display:inline-flex;align-items:center;transition:background .2s ease,color .2s ease}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 11px;border-radius:10px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s ease,color .2s ease}
   nav.main a:hover{background:#f3f3f5;color:var(--ink)}
   .header-actions{display:flex;align-items:center;gap:8px;flex:none}
   .menu-toggle{display:none;width:48px;height:48px;flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;align-items:center;justify-content:center;transition:box-shadow .25s ease,border-color .2s ease}
@@ -69,7 +70,7 @@
   .lang-switch{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;flex:none;background:#f3f3f5;padding:3px;box-shadow:inset 0 1px 3px rgba(20,20,26,.05)}
   .lang-switch .lang-ic{display:flex;align-items:center;justify-content:center;padding:0 2px 0 7px;color:#8a8a93;flex:none}
   .lang-switch .lang-ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .lang-switch button{border:0;background:transparent;padding:6px 13px;font-weight:700;font-size:13.5px;letter-spacing:.5px;border-radius:999px;cursor:pointer;min-height:32px;color:var(--muted);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .lang-switch button{border:0;background:transparent;padding:6px 11px;font-weight:700;font-size:13.5px;letter-spacing:.5px;border-radius:999px;cursor:pointer;min-height:32px;color:var(--muted);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
   .lang-switch button:hover{color:var(--ink)}
   .lang-switch button.active{background:#fff;color:var(--black);font-weight:800;box-shadow:0 1px 3px rgba(20,20,26,.14),0 4px 10px rgba(20,20,26,.08)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;
@@ -88,7 +89,7 @@
   .btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
   .btn-danger:hover{box-shadow:var(--shadow-btn);transform:translateY(-2px)}
   .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-  .phone-btn{white-space:nowrap}
+  .phone-btn{white-space:nowrap;padding-left:14px;padding-right:14px}
   /* cart button in header */
   .cart-btn{position:relative;width:48px;height:48px;flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:box-shadow .25s ease,border-color .2s ease,transform .25s ease}
   .cart-btn:hover{border-color:var(--black);box-shadow:var(--shadow-soft);transform:translateY(-1px)}
@@ -120,7 +121,7 @@
   /* sticky mobile action bar */
   .mobile-bar{display:none}
   /* account (customer) button in header */
-  .acct-btn{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font-weight:800;font-size:15.5px;cursor:pointer;flex:none;max-width:190px;transition:box-shadow .25s ease,border-color .2s ease,transform .25s ease}
+  .acct-btn{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 13px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font-weight:800;font-size:15.5px;cursor:pointer;flex:none;max-width:190px;transition:box-shadow .25s ease,border-color .2s ease,transform .25s ease}
   .acct-btn:hover{border-color:var(--black);box-shadow:var(--shadow-soft);transform:translateY(-1px)}
   .acct-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .acct-btn .acct-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -287,8 +288,20 @@
     .kpis{grid-template-columns:repeat(2,1fr)}
     .contact-grid,.foot-grid{grid-template-columns:1fr}
   }
+  /* ---------- COMPACT DESKTOP HEADER (tablets landscape / small laptops):
+     the full header needs ~1180px; below that, shrink the logo and nav and
+     make the phone button icon-only so the row always fits on one line ---------- */
+  @media(max-width:1239px) and (min-width:961px){
+    header.site .logo .logo-main{font-size:25px}
+    header.site .logo .logo-sub{font-size:9px;letter-spacing:.8px;padding:3px 6px}
+    nav.main a{font-size:14.5px;padding:10px 8px}
+    .phone-btn{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;justify-content:center}
+    .phone-btn .phone-num{display:none}
+    .acct-btn{font-size:14.5px;padding:9px 12px}
+    .lang-switch button{padding:6px 10px}
+  }
   /* ---------- MOBILE: hamburger menu + compact header ---------- */
-  @media(max-width:820px){
+  @media(max-width:960px){
     .menu-toggle{display:inline-flex;width:40px;height:40px;min-height:40px;border-radius:11px}
     .menu-toggle svg{width:20px;height:20px}
     .cart-btn{width:40px;height:40px;min-height:40px;border-radius:11px}
@@ -296,7 +309,7 @@
     /* single compact row: logo left, actions right — never wraps, logo never slides under the buttons */
     .header-in{flex-wrap:nowrap;gap:8px;padding:8px 0}
     header.site .logo{flex:0 1 auto;min-width:0;padding:0;overflow:hidden}
-    header.site .logo .logo-main{font-size:20px;letter-spacing:0;max-width:100%}
+    header.site .logo .logo-main{font-size:19px;letter-spacing:0;max-width:100%}
     header.site .logo .logo-sub{font-size:7px;padding:2px 5px;letter-spacing:.2px;margin-top:3px;max-width:100%}
     .header-actions{margin-left:auto;gap:5px;flex:none}
     .lang-switch{padding:2px}
@@ -357,7 +370,7 @@
     .prod .price{font-size:19px}
     .prod .price small{font-size:11px}
     .prod .badge{font-size:11.5px;padding:3px 9px}
-    .prod .btn{font-size:13.5px;padding:8px 10px;min-height:42px;width:100%}
+    .prod .btn{font-size:13.5px;padding:8px 14px;min-height:40px;width:auto;align-self:flex-start}
     .gal{gap:12px}
     .gal img{height:200px}
     .gal figcaption{padding:10px 13px;font-size:14px}
@@ -369,14 +382,18 @@
     #cookieBanner{bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:10px;right:10px;padding:14px 16px;border-radius:16px}
     #cookieBanner h3{font-size:16px;margin-bottom:4px}
     #cookieBanner p{font-size:13px;line-height:1.45;margin-bottom:11px}
-    #cookieBanner .row{gap:8px;flex-wrap:nowrap}
-    #cookieBanner .row .btn{flex:1 1 0;min-height:44px;padding:9px 6px;font-size:13.5px;border-radius:11px}
-    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .tab{width:100%;padding:12px 8px;font-size:15.5px}
-    .admin-head .btn{flex:1 1 46%}
-    .item .acts .btn{flex:1 1 42%}
+    #cookieBanner .row{gap:8px;flex-wrap:wrap}
+    #cookieBanner .row .btn{flex:0 1 auto;min-height:42px;padding:8px 14px;font-size:13.5px;border-radius:11px}
+    /* compact buttons on phones: small, content-sized — never full-width */
+    .btn{font-size:15px;padding:10px 18px;min-height:44px;border-radius:12px}
+    .btn-sm{font-size:14px;padding:8px 14px;min-height:40px;border-radius:11px}
+    form .btn{width:auto !important}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px}
+    .tab{width:auto;padding:10px 14px;font-size:14.5px;min-height:44px}
+    .admin-head .btn{flex:0 1 auto}
+    .item .acts .btn{flex:0 1 auto}
     .modal{padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .modal .actions .btn{flex:1 1 42%}
+    .modal .actions .btn{flex:0 1 auto}
     .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:calc(100vw - 24px)}
     /* sticky bottom action bar (public view, phones only) */
     .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--card);
@@ -400,9 +417,16 @@
     footer.site .logo .logo-main{font-size:26px}
     .foot-grid{gap:22px}
   }
+  /* small phones: drop the tagline bar so the wordmark always fits in full */
+  @media(max-width:480px){
+    .header-in{gap:6px}
+    header.site .logo .logo-main{font-size:18px}
+    header.site .logo .logo-sub{display:none}
+    .header-actions{gap:4px}
+    .lang-switch button{padding:5px 7px;font-size:12px}
+  }
   @media(max-width:374px){
-    header.site .logo .logo-main{font-size:17px}
-    header.site .logo .logo-sub{font-size:6.5px;padding:2px 4px;letter-spacing:0}
+    header.site .logo .logo-main{font-size:16px}
     .menu-toggle,.cart-btn,.acct-btn{width:38px;height:38px;min-height:38px}
     .lang-switch button{padding:4px 8px;min-height:28px;font-size:12px}
     .header-actions{gap:4px}
@@ -410,10 +434,9 @@
     .prod-grid{grid-template-columns:1fr 1fr;gap:10px}
     .mobile-bar a{font-size:13px}
   }
-  /* very narrow phones: keep the wordmark fully visible, drop only the tagline bar (full logo stays in the footer) */
+  /* very narrow phones: keep the wordmark fully visible (tagline already hidden below 480px; full logo stays in the footer) */
   @media(max-width:340px){
-    header.site .logo .logo-main{font-size:15px}
-    header.site .logo .logo-sub{display:none}
+    header.site .logo .logo-main{font-size:13.5px}
     .menu-toggle,.cart-btn,.acct-btn{width:34px;height:34px;min-height:34px;border-radius:10px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -429,16 +452,16 @@
 <!-- ================= HEADER ================= -->
 <header class="site">
   <div class="wrap header-in">
-    <a class="logo" href="#" id="logoHome" aria-label="IFIX Tuscania — home">
+    <a class="logo" href="./" id="logoHome" aria-label="IFIX Tuscania — home">
       <span class="logo-main">IFIX TUSCANIA</span>
       <span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span>
     </a>
     <nav class="main" id="mainNav" aria-label="Menu">
-      <a href="#/" data-page="view-public" data-i18n="nav_home">Home</a>
-      <a href="#/servizi" data-page="view-services" data-i18n="nav_services">Servizi</a>
-      <a href="#/prodotti" data-page="view-shop" data-i18n="nav_products">Prodotti</a>
-      <a href="#/negozio" data-page="view-gallery" data-i18n="nav_gallery">Il negozio</a>
-      <a href="#/contatti" data-page="view-contact" data-i18n="nav_contact">Contatti</a>
+      <a href="./" data-page="view-public" data-i18n="nav_home">Home</a>
+      <a href="servizi" data-page="view-services" data-i18n="nav_services">Servizi</a>
+      <a href="prodotti" data-page="view-shop" data-i18n="nav_products">Prodotti</a>
+      <a href="negozio" data-page="view-gallery" data-i18n="nav_gallery">Il negozio</a>
+      <a href="contatti" data-page="view-contact" data-i18n="nav_contact">Contatti</a>
     </nav>
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label="Lingua / Language">
@@ -464,9 +487,9 @@
         <h1 data-i18n-html="hero_h1">Telefono rotto? <span class="or">Lo ripariamo in giornata.</span></h1>
         <p data-i18n="hero_p">Riparazione e vendita di cellulari, tablet e PC a Tuscania. Schermi, batterie, accessori originali e assistenza tecnica — rapidi, professionali, affidabili.</p>
         <div class="hero-cta">
-          <a class="btn btn-orange" href="#/contatti" data-page="view-contact" data-i18n="hero_cta1">Chiedi un preventivo gratuito</a>
+          <a class="btn btn-orange" href="contatti" data-page="view-contact" data-i18n="hero_cta1">Chiedi un preventivo gratuito</a>
           <a class="btn btn-wa" href="https://wa.me/393509239809" target="_blank" rel="noopener" data-i18n="hero_cta2">Scrivici su WhatsApp</a>
-          <a class="btn btn-ghost" href="#/prodotti" id="heroShop" data-i18n="hero_cta3">Vedi i prodotti</a>
+          <a class="btn btn-ghost" href="prodotti" id="heroShop" data-i18n="hero_cta3">Vedi i prodotti</a>
         </div>
         <div class="trust">
           <span data-i18n="trust1">✓ Garanzia sui lavori</span>
@@ -484,10 +507,10 @@
       <h2 class="sec" data-i18n="hub_h">Esplora IFIX Tuscania</h2>
       <p class="sec-sub" data-i18n="hub_p">Servizi, prodotti, il negozio e i contatti: ogni sezione ha una pagina dedicata, con il suo indirizzo.</p>
       <div class="grid c2">
-        <a class="svc hub-card" href="#/servizi" data-page="view-services"><h3 data-i18n="svc_h">Servizi di riparazione e assistenza</h3><p data-i18n="svc_sub">Porta il tuo dispositivo in negozio: la diagnosi è gratuita e la maggior parte delle riparazioni viene fatta in giornata.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
-        <a class="svc hub-card" href="#/prodotti" data-page="view-shop"><h3 data-i18n="prod_h">Prodotti in vendita</h3><p data-i18n="prod_sub">Smartphone nuovi, accessori, cover, caricatori e SIM. Prezzi IVA inclusa. La disponibilità è quella reale del negozio.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
-        <a class="svc hub-card" href="#/negozio" data-page="view-gallery"><h3 data-i18n="gal_h">Il nostro negozio</h3><p data-i18n="gal_sub">Ci trovi in Via Tarquinia N.101 a Tuscania (VT), con un ampio assortimento di telefoni e accessori.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
-        <a class="svc hub-card" href="#/contatti" data-page="view-contact"><h3 data-i18n="ct_h">Contatti e preventivo</h3><p data-i18n="ct_sub">Scrivici per un preventivo di riparazione o per verificare la disponibilità di un prodotto. Ti rispondiamo il prima possibile.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
+        <a class="svc hub-card" href="servizi" data-page="view-services"><h3 data-i18n="svc_h">Servizi di riparazione e assistenza</h3><p data-i18n="svc_sub">Porta il tuo dispositivo in negozio: la diagnosi è gratuita e la maggior parte delle riparazioni viene fatta in giornata.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
+        <a class="svc hub-card" href="prodotti" data-page="view-shop"><h3 data-i18n="prod_h">Prodotti in vendita</h3><p data-i18n="prod_sub">Smartphone nuovi, accessori, cover, caricatori e SIM. Prezzi IVA inclusa. La disponibilità è quella reale del negozio.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
+        <a class="svc hub-card" href="negozio" data-page="view-gallery"><h3 data-i18n="gal_h">Il nostro negozio</h3><p data-i18n="gal_sub">Ci trovi in Via Tarquinia N.101 a Tuscania (VT), con un ampio assortimento di telefoni e accessori.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
+        <a class="svc hub-card" href="contatti" data-page="view-contact"><h3 data-i18n="ct_h">Contatti e preventivo</h3><p data-i18n="ct_sub">Scrivici per un preventivo di riparazione o per verificare la disponibilità di un prodotto. Ti rispondiamo il prima possibile.</p><span class="go" data-i18n="hub_open">Apri la pagina →</span></a>
       </div>
     </div>
   </section>
@@ -561,7 +584,7 @@
           <div class="field"><label for="cfMsg" data-i18n="f_msg">Messaggio *</label><textarea id="cfMsg" required></textarea></div>
           <div class="field consent">
             <input type="checkbox" id="cfConsent" />
-            <label for="cfConsent" data-i18n-html="f_consent">Ho letto l'<a href="#" data-legal="privacy">Informativa Privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *</label>
+            <label for="cfConsent" data-i18n-html="f_consent">Ho letto l'<a href="privacy" data-legal="privacy">Informativa Privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *</label>
           </div>
           <button type="submit" class="btn btn-orange" style="width:100%" data-i18n="f_send">Invia su WhatsApp</button>
           <p style="color:var(--muted);font-size:14.5px" data-i18n="f_note">Il modulo apre WhatsApp con il messaggio già pronto: nessun dato viene salvato da questo sito.</p>
@@ -742,21 +765,40 @@
   </div>
 </div></div>
 
-<!-- ================= ADMIN LOGIN ================= -->
-<div id="view-login" class="hidden"><div class="wrap" style="padding:20px 18px 60px">
+<!-- ================= ADMIN LOGIN (#/ifixadmin — hidden, no link anywhere) ================= -->
+<div id="view-login-admin" class="hidden"><div class="wrap" style="padding:20px 18px 60px">
   <button class="btn btn-ghost btn-sm" data-back data-i18n="back">← Torna al sito</button>
   <div class="login-box">
-    <a class="logo sm" href="#" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
-    <h2 style="margin:18px 0 6px" id="loginH" data-i18n="login_h">Pannello Admin</h2>
-    <p style="color:var(--muted);margin:0 0 18px" id="loginP" data-i18n="login_p">Gestione inventario, vendite e riparazioni. Inserisci la password per entrare.</p>
-    <form id="loginForm">
-      <div class="field"><label for="loginEmail" data-i18n="login_email">Email</label><input type="email" id="loginEmail" autocomplete="username" value="ifixtuscania@gmail.com" /></div>
-      <div class="field"><label for="loginPw" data-i18n="login_pw">Password</label><input type="password" id="loginPw" autocomplete="current-password" /></div>
-      <div class="field hidden" id="loginPw2Wrap"><label for="loginPw2" data-i18n="login_pw2">Conferma password</label><input type="password" id="loginPw2" autocomplete="new-password" /></div>
-      <p id="loginErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err">Password errata. Riprova.</p>
-      <p id="loginErr2" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err2">Le password non coincidono o sono troppo corte (minimo 6 caratteri).</p>
-      <button type="submit" class="btn btn-orange" style="width:100%" id="loginBtn" data-i18n="login_btn">Entra</button>
-      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_demo">Accesso riservato al personale del negozio. I dati restano solo in questo browser.</p>
+    <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
+    <h2 style="margin:18px 0 6px" id="loginAdminH">Accesso Admin</h2>
+    <p style="color:var(--muted);margin:0 0 18px" id="loginAdminP">Gestione completa del negozio. Accedi con l'account admin.</p>
+    <form id="adminLoginForm">
+      <div class="field"><label for="adminLoginEmail" data-i18n="login_email">Email</label><input type="email" id="adminLoginEmail" autocomplete="username" value="rahathossain54@gmail.com" /></div>
+      <div class="field"><label for="adminLoginPw" data-i18n="login_pw">Password</label><input type="password" id="adminLoginPw" autocomplete="current-password" /></div>
+      <div class="field hidden" id="adminLoginPw2Wrap"><label for="adminLoginPw2" data-i18n="login_pw2">Conferma password</label><input type="password" id="adminLoginPw2" autocomplete="new-password" /></div>
+      <p id="adminLoginErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err">Email o password errati. Riprova.</p>
+      <p id="adminLoginErr2" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err2">Le password non coincidono o sono troppo corte (minimo 6 caratteri).</p>
+      <p id="adminLoginRoleErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_role_staff_err">Questo è un account staff: accedi dall'Area Staff.</p>
+      <button type="submit" class="btn btn-orange" style="width:100%" id="adminLoginBtn" data-i18n="login_btn">Entra</button>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_admin_note">Accesso riservato all'amministratore del negozio. I dati restano solo in questo browser.</p>
+    </form>
+  </div>
+</div></div>
+
+<!-- ================= STAFF LOGIN (#/staff — hidden, no link anywhere) ================= -->
+<div id="view-login-staff" class="hidden"><div class="wrap" style="padding:20px 18px 60px">
+  <button class="btn btn-ghost btn-sm" data-back data-i18n="back">← Torna al sito</button>
+  <div class="login-box">
+    <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
+    <h2 style="margin:18px 0 6px" data-i18n="login_staff_h">Area Staff</h2>
+    <p style="color:var(--muted);margin:0 0 18px" data-i18n="login_staff_p">Accedi con l'account staff creato dall'amministratore: puoi vedere prodotti e stock, registrare vendite e aggiornare lo stato delle riparazioni.</p>
+    <form id="staffLoginForm">
+      <div class="field"><label for="staffLoginEmail" data-i18n="login_email">Email</label><input type="email" id="staffLoginEmail" autocomplete="username" /></div>
+      <div class="field"><label for="staffLoginPw" data-i18n="login_pw">Password</label><input type="password" id="staffLoginPw" autocomplete="current-password" /></div>
+      <p id="staffLoginErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err">Email o password errati. Riprova.</p>
+      <p id="staffLoginRoleErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_role_admin_err">Questo è l'account admin: accedi dall'area admin.</p>
+      <button type="submit" class="btn btn-orange" style="width:100%" data-i18n="login_btn">Entra</button>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_staff_note">Gli account staff vengono creati dall'amministratore. I dati restano solo in questo browser.</p>
     </form>
   </div>
 </div></div>
@@ -764,8 +806,10 @@
 <!-- ================= ADMIN PANEL ================= -->
 <div id="view-admin" class="hidden"><div class="wrap" style="padding:26px 18px 60px">
   <div class="admin-head">
-    <a class="logo sm" href="#" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
+    <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
     <h2 style="margin:0;font-size:24px" data-i18n="adm_h">Pannello di gestione</h2>
+    <span class="badge in" data-i18n="role_admin">Admin</span>
+    <span id="adminUserEmail" style="color:var(--muted);font-size:14.5px"></span>
     <span style="flex:1"></span>
     <button class="btn btn-ghost btn-sm" id="exportInvBtn" data-i18n="exp_inv">Esporta inventario CSV</button>
     <button class="btn btn-ghost btn-sm" id="exportSalesBtn" data-i18n="exp_sales">Esporta vendite CSV</button>
@@ -780,6 +824,8 @@
     <button class="tab" data-tab="sales" data-i18n="tab_sales">Vendite</button>
     <button class="tab" data-tab="repairs" data-i18n="tab_rep">Riparazioni</button>
     <button class="tab" data-tab="movements" data-i18n="tab_mov">Movimenti stock</button>
+    <button class="tab" data-tab="orders" data-i18n="tab_orders">Ordini</button>
+    <button class="tab" data-tab="users" data-i18n="tab_users">Utenti</button>
     <button class="tab" data-tab="settings" data-i18n="tab_set">Impostazioni</button>
   </div>
 
@@ -841,6 +887,27 @@
   <!-- MOVEMENTS TAB -->
   <div id="tab-movements" class="hidden"><div id="movList"></div></div>
 
+  <!-- ORDERS TAB -->
+  <div id="tab-orders" class="hidden"><div id="admOrdersList"></div></div>
+
+  <!-- USERS TAB -->
+  <div id="tab-users" class="hidden">
+    <div class="item">
+      <h4 data-i18n="user_new_h">Crea nuovo account</h4>
+      <p class="meta" data-i18n="user_new_p">Crea un account staff (o un secondo admin) con email e password. Lo staff accede solo dall'Area Staff e non vede costi, profitti e impostazioni.</p>
+      <form id="newUserForm">
+        <div class="form-grid">
+          <div class="field"><label for="nuEmail" data-i18n="login_email">Email</label><input type="email" id="nuEmail" autocomplete="username" required /></div>
+          <div class="field"><label for="nuPw" data-i18n="login_pw">Password</label><input type="password" id="nuPw" autocomplete="new-password" required /></div>
+          <div class="field"><label for="nuRole" data-i18n="user_role">Ruolo</label><select id="nuRole"><option value="staff" data-i18n="role_staff">Staff</option><option value="admin" data-i18n="role_admin">Admin</option></select></div>
+        </div>
+        <div class="acts"><button type="submit" class="btn btn-orange btn-sm" data-i18n="user_create">Crea account</button></div>
+      </form>
+    </div>
+    <h3 data-i18n="users_h">Account del pannello</h3>
+    <div id="usersList"></div>
+  </div>
+
   <!-- SETTINGS TAB -->
   <div id="tab-settings" class="hidden">
     <div class="item">
@@ -865,6 +932,61 @@
     </div>
   </div>
 </div></div>
+
+<!-- ================= STAFF PANEL (#/staff — hidden, limited access) ================= -->
+<div id="view-staff" class="hidden"><div class="wrap" style="padding:26px 18px 60px">
+  <div class="admin-head">
+    <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
+    <h2 style="margin:0;font-size:24px" data-i18n="staff_h">Pannello Staff</h2>
+    <span class="badge low" data-i18n="role_staff">Staff</span>
+    <span id="staffUserEmail" style="color:var(--muted);font-size:14.5px"></span>
+    <span style="flex:1"></span>
+    <button class="btn btn-black btn-sm" id="staffLogoutBtn" data-i18n="logout">Esci</button>
+  </div>
+
+  <div class="kpis" id="staffKpis"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-stab="inventory" data-i18n="tab_inv">Inventario</button>
+    <button class="tab" data-stab="sales" data-i18n="tab_sales">Vendite</button>
+    <button class="tab" data-stab="repairs" data-i18n="tab_rep">Riparazioni</button>
+    <button class="tab" data-stab="orders" data-i18n="tab_orders">Ordini</button>
+  </div>
+
+  <div id="stab-inventory">
+    <div class="toolbar">
+      <input type="search" id="staffSearch" data-i18n-ph="search_ph" placeholder="Cerca nome, SKU, marca…" />
+      <select id="staffCat"></select>
+      <select id="staffStatus">
+        <option value="" data-i18n="st_all">Tutti gli stati</option>
+        <option value="in" data-i18n="st_in">Disponibile</option>
+        <option value="low" data-i18n="st_low">In esaurimento</option>
+        <option value="out" data-i18n="st_out">Esaurito</option>
+      </select>
+    </div>
+    <div id="staffList"></div>
+  </div>
+
+  <div id="stab-sales" class="hidden">
+    <div class="toolbar"><button class="btn btn-orange btn-sm" id="staffAddSaleBtn" data-i18n="add_sale">+ Registra vendita</button></div>
+    <div id="staffSalesList"></div>
+  </div>
+
+  <div id="stab-repairs" class="hidden">
+    <div class="toolbar">
+      <select id="staffRepFilter">
+        <option value="" data-i18n="st_all">Tutti gli stati</option>
+        <option value="ricevuto" data-i18n="rep_ricevuto">Ricevuto</option>
+        <option value="in riparazione" data-i18n="rep_inrip">In riparazione</option>
+        <option value="pronto" data-i18n="rep_pronto">Pronto</option>
+        <option value="consegnato" data-i18n="rep_consegnato">Consegnato</option>
+      </select>
+    </div>
+    <div id="staffRepairsList"></div>
+  </div>
+
+  <div id="stab-orders" class="hidden"><div id="staffOrdersList"></div></div>
+</div></div>
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -873,7 +995,7 @@
     <div class="foot-grid">
       <div>
         <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <a class="logo" href="#" aria-label="IFIX Tuscania"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub" style="background:#17171a">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
+        <a class="logo" href="./" aria-label="IFIX Tuscania"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub" style="background:#17171a">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
         <span class="logo-round" role="img" aria-label="Logo circolare IFIX Tuscania"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.5a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg><span class="lr-name">IFIX</span><span class="lr-sub">TUSCANIA</span></span>
         </div>
         <p style="margin-top:14px" data-i18n="foot_desc">Riparazione e vendita di cellulari, tablet e PC. Rapidi, professionali, affidabili.</p>
@@ -890,10 +1012,10 @@
       <div>
         <h4 data-i18n="foot_legal_h">Informazioni legali</h4>
         <ul>
-          <li><a href="#" data-legal="privacy" data-i18n="foot_privacy">Informativa Privacy</a></li>
-          <li><a href="#" data-legal="cookie" data-i18n="foot_cookie">Cookie Policy</a></li>
-          <li><a href="#" data-legal="terms" data-i18n="foot_terms">Termini e Condizioni</a></li>
-          <li><a href="#" data-legal="legalnotes" data-i18n="foot_notes">Note Legali</a></li>
+          <li><a href="privacy" data-legal="privacy" data-i18n="foot_privacy">Informativa Privacy</a></li>
+          <li><a href="cookie" data-legal="cookie" data-i18n="foot_cookie">Cookie Policy</a></li>
+          <li><a href="termini" data-legal="terms" data-i18n="foot_terms">Termini e Condizioni</a></li>
+          <li><a href="note-legali" data-legal="legalnotes" data-i18n="foot_notes">Note Legali</a></li>
           <li><a href="#" id="cookieSettingsLink" data-i18n="foot_cookieset">Impostazioni cookie</a></li>
         </ul>
       </div>
@@ -1029,7 +1151,7 @@ gal_h:"Il nostro negozio",gal_sub:"Ci trovi in Via Tarquinia N.101 a Tuscania (V
 gal1:"Banco vendita e vetrina telefoni",gal2:"Cover, cuffie e accessori per ogni modello",gal3:"La nostra insegna in Via Tarquinia 101",gal4:"Panoramica del negozio",gal5:"Scaffali accessori e ricambi",gal6:"I nostri contatti sul biglietto da visita",
 ct_h:"Contatti e preventivo",ct_sub:"Scrivici per un preventivo di riparazione o per verificare la disponibilità di un prodotto. Ti rispondiamo il prima possibile.",
 ct_maps:"Apri in Google Maps e ottieni indicazioni",ct_call:"Chiama ora",f_name:"Nome e cognome *",f_phone:"Telefono *",f_topic:"Di cosa hai bisogno?",f_topic1:"Riparazione",f_topic2:"Disponibilità prodotto",f_topic3:"Altro",f_msg:"Messaggio *",
-f_consent:'Ho letto l\'<a href="#" data-legal="privacy">Informativa Privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *',f_send:"Invia su WhatsApp",f_note:"Il modulo apre WhatsApp con il messaggio già pronto: nessun dato viene salvato da questo sito.",
+f_consent:'Ho letto l\'<a href="privacy" data-legal="privacy">Informativa Privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *',f_send:"Invia su WhatsApp",f_note:"Il modulo apre WhatsApp con il messaggio già pronto: nessun dato viene salvato da questo sito.",
 foot_desc:"Riparazione e vendita di cellulari, tablet e PC. Rapidi, professionali, affidabili.",foot_contact_h:"Contatti",foot_legal_h:"Informazioni legali",foot_privacy:"Informativa Privacy",foot_cookie:"Cookie Policy",foot_terms:"Termini e Condizioni",foot_notes:"Note Legali",foot_cookieset:"Impostazioni cookie",foot_rights:"Tutti i diritti riservati. Prezzi in €, IVA inclusa.",mb_map:"Indicazioni",
 back:"← Torna al sito",cb_h:"🍪 Rispettiamo la tua privacy",cb_p:"Usiamo solo l'archiviazione tecnica del browser per lingua e preferenze. Nessun tracciamento senza il tuo consenso. Leggi la Cookie Policy per i dettagli.",cb_accept:"Accetta tutto",cb_reject:"Rifiuta",cb_custom:"Personalizza",
 cm_h:"Impostazioni cookie",cm_tech:"Tecnici (necessari)",cm_tech_p:"Lingua, preferenze e dati del pannello admin. Sempre attivi.",cm_stat:"Statistiche",cm_stat_p:"Nessuno strumento di statistica è presente in questo sito.",cm_mkt:"Marketing",cm_mkt_p:"Nessuno strumento di marketing è presente in questo sito.",cm_save:"Salva preferenze",cm_close:"Chiudi",
@@ -1054,6 +1176,7 @@ co_h:"Completa l'ordine",co_delivery:"Consegna a domicilio",co_delivery_p:"Ti po
 pay_h:"Metodo di pagamento",pay_cod:"Pagamento alla consegna (contrassegno)",pay_cod_p:"Paghi in contanti quando ricevi l'ordine. Nessun pagamento anticipato.",pay_online:"Pagamento online con carta",pay_online_p:"Il pagamento online sarà attivato a breve.",soon:"Presto disponibile",
 order_btn:"Invia ordine su WhatsApp",order_note:"Premendo il pulsante si apre WhatsApp con l'ordine già scritto: il negozio conferma disponibilità, tempi ed eventuali costi di consegna.",order_sent:"Ordine pronto in WhatsApp ✓",fill_order:"Inserisci nome, telefono e — per la consegna a domicilio — l'indirizzo.",remove:"Rimuovi",each:"cad.",
 ord_h:"Nuovo ordine dal sito IFIX Tuscania",ord_delivery:"Consegna: a domicilio",ord_pickup:"Consegna: ritiro in negozio",ord_pay:"Pagamento: alla consegna (contanti)",ord_name:"Nome",ord_phone:"Telefono",ord_addr:"Indirizzo",ord_notes:"Note",nav_home:"Home",hub_h:"Esplora IFIX Tuscania",hub_p:"Servizi, prodotti, il negozio e i contatti: ogni sezione ha una pagina dedicata, con il suo indirizzo.",hub_open:"Apri la pagina →",
+login_admin_h:"Accesso Admin",login_admin_p:"Gestione completa del negozio: inventario, prezzi e costi, vendite e profitti, riparazioni, utenti e impostazioni.",login_admin_setup_h:"Crea l'account admin",login_admin_setup_p:"Prima apertura su questo dispositivo: crea la password per l'account admin rahathossain54@gmail.com (minimo 6 caratteri). Resta solo in questo browser, non viene inviata a nessun server.",login_admin_note:"Accesso riservato all'amministratore del negozio. I dati restano solo in questo browser.",login_staff_h:"Area Staff",login_staff_p:"Accedi con l'account staff creato dall'amministratore: puoi vedere prodotti e stock, registrare vendite e aggiornare lo stato delle riparazioni.",login_staff_note:"Gli account staff vengono creati dall'amministratore. I dati restano solo in questo browser.",login_role_staff_err:"Questo è un account staff: accedi dall'Area Staff.",login_role_admin_err:"Questo è l'account admin: accedi dall'area admin.",staff_h:"Pannello Staff",tab_orders:"Ordini",tab_users:"Utenti",users_h:"Account del pannello",user_new_h:"Crea nuovo account",user_new_p:"Crea un account staff (o un secondo admin) con email e password. Lo staff accede solo dall'Area Staff e non vede costi, profitti e impostazioni.",user_role:"Ruolo",role_staff:"Staff",role_admin:"Admin",user_create:"Crea account",user_created:"Account creato ✓",user_exists:"Esiste già un account con questa email.",user_pw_btn:"Aggiorna password",user_pw_ok:"Password aggiornata ✓",user_del_confirm:"Eliminare definitivamente questo account?",user_you:"Account con cui sei connesso",
 login_email:"Email",set_email_h:"Email di accesso admin",
 acct_login:"Accedi",acct_h:"Il tuo account",acct_sub:"Accedi o crea un account per salvare il carrello e ritrovare i tuoi ordini. L'account è facoltativo: puoi sempre ordinare come ospite, senza registrarti.",acct_login_btn:"Accedi",acct_reg_btn:"Crea account",acct_name:"Nome e cognome *",acct_email:"Email *",acct_pw:"Password *",acct_pw2:"Conferma password *",
 acct_err_login:"Email o password errati. Riprova.",acct_err_reg:"Controlla i dati: nome, email valida, password di almeno 6 caratteri e conferma uguale.",acct_err_exists:"Esiste già un account con questa email: accedi con la tua password.",
@@ -1073,7 +1196,7 @@ gal_h:"Our shop",gal_sub:"Find us at Via Tarquinia N.101 in Tuscania (VT), with 
 gal1:"Sales counter and phone display",gal2:"Covers, headphones and accessories for every model",gal3:"Our sign on Via Tarquinia 101",gal4:"Shop overview",gal5:"Accessory and spare-part shelves",gal6:"Our contacts on the business card",
 ct_h:"Contact & quotes",ct_sub:"Write to us for a repair quote or to check product availability. We reply as soon as possible.",
 ct_maps:"Open in Google Maps and get directions",ct_call:"Call now",f_name:"Full name *",f_phone:"Phone *",f_topic:"What do you need?",f_topic1:"Repair",f_topic2:"Product availability",f_topic3:"Other",f_msg:"Message *",
-f_consent:'I have read the <a href="#" data-legal="privacy">Privacy Policy</a> and consent to my data being used to contact me back. *',f_send:"Send via WhatsApp",f_note:"The form opens WhatsApp with your message ready: this site saves none of your data.",
+f_consent:'I have read the <a href="privacy" data-legal="privacy">Privacy Policy</a> and consent to my data being used to contact me back. *',f_send:"Send via WhatsApp",f_note:"The form opens WhatsApp with your message ready: this site saves none of your data.",
 foot_desc:"Phone, tablet and PC repair and sales. Fast, professional, reliable.",foot_contact_h:"Contact",foot_legal_h:"Legal information",foot_privacy:"Privacy Policy",foot_cookie:"Cookie Policy",foot_terms:"Terms & Conditions",foot_notes:"Legal Notes",foot_cookieset:"Cookie settings",foot_rights:"All rights reserved. Prices in €, VAT included.",mb_map:"Directions",
 back:"← Back to site",cb_h:"🍪 We respect your privacy",cb_p:"We only use technical browser storage for language and preferences. No tracking without your consent. See the Cookie Policy for details.",cb_accept:"Accept all",cb_reject:"Reject",cb_custom:"Customise",
 cm_h:"Cookie settings",cm_tech:"Technical (necessary)",cm_tech_p:"Language, preferences and admin panel data. Always on.",cm_stat:"Statistics",cm_stat_p:"No statistics tool is present on this site.",cm_mkt:"Marketing",cm_mkt_p:"No marketing tool is present on this site.",cm_save:"Save preferences",cm_close:"Close",
@@ -1098,6 +1221,7 @@ co_h:"Complete your order",co_delivery:"Home delivery",co_delivery_p:"We bring y
 pay_h:"Payment method",pay_cod:"Cash on delivery",pay_cod_p:"You pay in cash when you receive your order. No advance payment.",pay_online:"Online card payment",pay_online_p:"Online payment will be available soon.",soon:"Coming soon",
 order_btn:"Send order via WhatsApp",order_note:"Pressing the button opens WhatsApp with your order ready to send: the shop confirms availability, timing and any delivery costs.",order_sent:"Order ready in WhatsApp ✓",fill_order:"Please enter your name, phone and — for home delivery — your address.",remove:"Remove",each:"each",
 ord_h:"New order from the IFIX Tuscania website",ord_delivery:"Delivery: home delivery",ord_pickup:"Delivery: in-store pickup",ord_pay:"Payment: cash on delivery",ord_name:"Name",ord_phone:"Phone",ord_addr:"Address",ord_notes:"Notes",nav_home:"Home",hub_h:"Explore IFIX Tuscania",hub_p:"Services, products, the shop and contact: every section has its own dedicated page, with its own address.",hub_open:"Open the page →",
+login_admin_h:"Admin sign-in",login_admin_p:"Full shop management: inventory, prices and costs, sales and profit, repairs, users and settings.",login_admin_setup_h:"Create the admin account",login_admin_setup_p:"First time on this device: create the password for the admin account rahathossain54@gmail.com (minimum 6 characters). It stays in this browser only and is never sent to any server.",login_admin_note:"Reserved for the shop administrator. Data stays in this browser only.",login_staff_h:"Staff Area",login_staff_p:"Log in with the staff account created by the administrator: you can view products and stock, record sales and update repair statuses.",login_staff_note:"Staff accounts are created by the administrator. Data stays in this browser only.",login_role_staff_err:"This is a staff account: log in from the Staff Area.",login_role_admin_err:"This is the admin account: log in from the admin area.",staff_h:"Staff Panel",tab_orders:"Orders",tab_users:"Users",users_h:"Panel accounts",user_new_h:"Create a new account",user_new_p:"Create a staff account (or a second admin) with an email and password. Staff sign in only from the Staff Area and cannot see costs, profit or settings.",user_role:"Role",role_staff:"Staff",role_admin:"Admin",user_create:"Create account",user_created:"Account created ✓",user_exists:"An account with this email already exists.",user_pw_btn:"Update password",user_pw_ok:"Password updated ✓",user_del_confirm:"Permanently delete this account?",user_you:"The account you are signed in with",
 login_email:"Email",set_email_h:"Admin login email",
 acct_login:"Log in",acct_h:"Your account",acct_sub:"Log in or create an account to save your cart and find your orders. An account is optional: you can always check out as a guest, with no registration.",acct_login_btn:"Log in",acct_reg_btn:"Create account",acct_name:"Full name *",acct_email:"Email *",acct_pw:"Password *",acct_pw2:"Confirm password *",
 acct_err_login:"Wrong email or password. Try again.",acct_err_reg:"Check your details: name, a valid email, a password of at least 6 characters and a matching confirmation.",acct_err_exists:"An account with this email already exists: log in with your password.",
@@ -1118,7 +1242,7 @@ function applyLang(){
   document.querySelectorAll("[data-legal-it]").forEach(function(el){ el.classList.toggle("hidden", lang!=="it"); });
   document.querySelectorAll("[data-legal-en]").forEach(function(el){ el.classList.toggle("hidden", lang!=="en"); });
   document.getElementById("cartBtn").setAttribute("aria-label", t("cart_h"));
-  renderServices(); renderPublic(); renderFeatured(); renderCart(); if(adminAuthed) renderAdmin(); prepLogin(); updateAcctBtn(); renderAccount();
+  renderServices(); renderPublic(); renderFeatured(); renderCart(); renderPanels(); prepAdminLogin(); prepStaffLogin(); updateAcctBtn(); renderAccount();
   document.title=pageTitle(currentView);
 }
 document.getElementById("langIt").addEventListener("click",function(){ lang="it"; localStorage.setItem("ifix_lang","it"); applyLang(); });
@@ -1311,23 +1435,39 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
 });
 
 /* ==================== VIEWS / ROUTER ====================
-   The site is split into separate pages, each with its own address:
-   home #/, services #/servizi, products #/prodotti, the shop #/negozio,
-   contact #/contatti, cart #/carrello, customer account #/account, legal
-   pages #/privacy, #/cookie, #/termini, #/note-legali and the staff area
-   at #/staff. Only one page is shown at a time — the others are out of
-   the document flow — and Back/Forward move between pages like on a
+   Public pages use clean paths with no "#": home /, /servizi, /prodotti,
+   /negozio, /contatti, /carrello, /account and the legal pages. Only the
+   two hidden areas use a hash address: Admin at #/ifixadmin and Staff at
+   #/staff — neither is linked from the menu, the footer or the homepage.
+   Old hash addresses for public pages (e.g. #/prodotti) are converted to
+   the clean path. Only one page is shown at a time — the others are out
+   of the document flow — and Back/Forward move between pages like on a
    multi-page site. */
-var VIEWS=["view-public","view-services","view-shop","view-gallery","view-contact","view-cart","view-account","view-privacy","view-cookie","view-terms","view-legalnotes","view-login","view-admin"];
-var ROUTES={"#/":"view-public","#/servizi":"view-services","#/prodotti":"view-shop","#/negozio":"view-gallery","#/contatti":"view-contact","#/carrello":"view-cart","#/account":"view-account","#/privacy":"view-privacy","#/cookie":"view-cookie","#/termini":"view-terms","#/note-legali":"view-legalnotes","#/staff":"view-login"};
-var VIEW_HASH={}; Object.keys(ROUTES).forEach(function(h){ VIEW_HASH[ROUTES[h]]=h; });
-VIEW_HASH["view-admin"]="#/staff";
+var VIEWS=["view-public","view-services","view-shop","view-gallery","view-contact","view-cart","view-account","view-privacy","view-cookie","view-terms","view-legalnotes","view-login-admin","view-login-staff","view-admin","view-staff"];
+var PAGE_SLUGS={"view-public":"","view-services":"servizi","view-shop":"prodotti","view-gallery":"negozio","view-contact":"contatti","view-cart":"carrello","view-account":"account","view-privacy":"privacy","view-cookie":"cookie","view-terms":"termini","view-legalnotes":"note-legali"};
+var SLUG_VIEWS={}; Object.keys(PAGE_SLUGS).forEach(function(v){ SLUG_VIEWS[PAGE_SLUGS[v]]=v; });
+var HASH_VIEWS={"view-login-admin":"#/ifixadmin","view-admin":"#/ifixadmin","view-login-staff":"#/staff","view-staff":"#/staff"};
 var PAGE_VIEWS=["view-public","view-services","view-shop","view-gallery","view-contact","view-cart","view-account"];
 var BASE_TITLE=document.title;
 var currentView="view-public";
-function resolveRoute(h){
-  if(h==="#/staff") return adminAuthed? "view-admin" : "view-login";
-  return ROUTES[h]||null;
+var BASE_PATH=(function(){
+  var p=location.pathname, last=p.split("/").pop();
+  if(last==="") return p;
+  if(SLUG_VIEWS[last]!==undefined || last==="index.html") return p.slice(0, p.length-last.length);
+  return p+"/";
+})();
+function viewUrl(id){
+  if(HASH_VIEWS[id]) return BASE_PATH+HASH_VIEWS[id];
+  return BASE_PATH+(PAGE_SLUGS[id]||"");
+}
+function resolveLocation(){
+  var h=location.hash;
+  if(h==="#/ifixadmin") return adminSession? "view-admin" : "view-login-admin";
+  if(h==="#/staff") return staffSession? "view-staff" : "view-login-staff";
+  if(h.indexOf("#/")===0){ return SLUG_VIEWS[h.slice(2)]||"view-public"; }
+  var seg=location.pathname.split("/").pop();
+  if(seg==="index.html") seg="";
+  return SLUG_VIEWS[seg]||"view-public";
 }
 function pageTitle(id){
   if(id==="view-services") return t("svc_h")+" — IFIX Tuscania";
@@ -1336,49 +1476,50 @@ function pageTitle(id){
   if(id==="view-contact") return t("ct_h")+" — IFIX Tuscania";
   if(id==="view-cart") return t("cart_h")+" — IFIX Tuscania";
   if(id==="view-account") return t("acct_h")+" — IFIX Tuscania";
-  if(id==="view-login"||id==="view-admin") return t("login_h")+" — IFIX Tuscania";
+  if(id==="view-login-admin"||id==="view-admin") return t("login_admin_h")+" — IFIX Tuscania";
+  if(id==="view-login-staff"||id==="view-staff") return t("login_staff_h")+" — IFIX Tuscania";
   return BASE_TITLE;
 }
 function showView(id,skipScroll){
   currentView=id;
   VIEWS.forEach(function(v){ document.getElementById(v).classList.toggle("hidden", v!==id); });
   if(!skipScroll) window.scrollTo({top:0});
-  document.querySelector("footer.site").style.display = (id==="view-admin")? "none":"";
+  document.querySelector("footer.site").style.display = (id==="view-admin"||id==="view-staff")? "none":"";
   var mb=document.getElementById("mobileBar"); if(mb) mb.classList.toggle("hidden", PAGE_VIEWS.indexOf(id)<0);
   var nav=document.getElementById("mainNav"); if(nav) nav.classList.remove("open");
   var tg=document.getElementById("menuToggle"); if(tg) tg.setAttribute("aria-expanded","false");
   document.querySelectorAll("[data-page]").forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-page")===id); });
   document.title=pageTitle(id);
-  /* keep the address bar in sync with the open page (replaceState: no extra history entry, no hashchange loop) */
-  var want=VIEW_HASH[id]||"";
-  if(location.hash!==want && (want || location.hash.indexOf("#/")===0)){
-    try{ history.replaceState(null,"", want || (location.pathname+location.search)); }
-    catch(e){ location.hash=want; }
+  /* keep the address in sync with the open page: clean path for public
+     pages, the hash address for the two hidden areas (replaceState: no
+     extra history entry, no hashchange loop) */
+  var want=viewUrl(id);
+  if(location.pathname+location.hash!==want){
+    try{ history.replaceState(null,"",want); }catch(e){}
   }
 }
 /* user-initiated page change: pushes a real history entry, so the browser
    Back button returns to the previous page instead of leaving the site */
 function goPage(id){
-  var want=VIEW_HASH[id]||"#/";
-  if(location.hash!==want){ try{ history.pushState(null,"",want); }catch(e){ location.hash=want; } }
+  var want=viewUrl(id);
+  if(location.pathname+location.hash!==want){ try{ history.pushState(null,"",want); }catch(e){} }
   showView(id);
 }
-window.addEventListener("hashchange",function(){
-  var h=location.hash;
-  if(h.indexOf("#/")===0){
-    var v=resolveRoute(h);
-    if(v){ if(v==="view-login") prepLogin(); showView(v); }
-  } else if(h===""||h==="#"){
-    if(PAGE_VIEWS.indexOf(currentView)>=0 && currentView!=="view-public") showView("view-public", true);
-  }
-});
+function syncFromLocation(){
+  var v=resolveLocation();
+  if(v==="view-login-admin") prepAdminLogin();
+  if(v==="view-login-staff") prepStaffLogin();
+  showView(v);
+}
+window.addEventListener("popstate",syncFromLocation);
+window.addEventListener("hashchange",syncFromLocation);
 /* mobile hamburger menu */
 document.getElementById("menuToggle").addEventListener("click",function(){
   var nav=document.getElementById("mainNav"); var open=nav.classList.toggle("open");
   this.setAttribute("aria-expanded", open? "true":"false");
 });
 document.querySelectorAll("[data-legal]").forEach(function(a){
-  a.addEventListener("click",function(e){ e.preventDefault(); showView("view-"+a.getAttribute("data-legal")); });
+  a.addEventListener("click",function(e){ e.preventDefault(); goPage("view-"+a.getAttribute("data-legal")); });
 });
 document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click",function(){ goPage("view-public"); }); });
 document.querySelectorAll("[data-page]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); goPage(a.getAttribute("data-page")); }); });
@@ -1406,15 +1547,36 @@ document.getElementById("ckSave").addEventListener("click",function(){ setConsen
 document.getElementById("ckClose").addEventListener("click",function(){ document.getElementById("cookieModal").classList.add("hidden"); });
 document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click",function(){ document.getElementById(b.getAttribute("data-close")).classList.add("hidden"); }); });
 
-/* ==================== ADMIN AUTH ==================== */
-/* No password or password hash ships in this page. On first use on a device,
-   the shop creates its own admin password; only its SHA-256 hash is kept in
-   that browser's localStorage and it never leaves the device.
-   Note: on a static page this is still a courtesy lock for the shop's own
-   device, not server-grade access control. */
-var ADMIN_KEY="ifix_admin_account_v1";
-var adminAuthed=false;
-function adminAccount(){ try{ var a=JSON.parse(localStorage.getItem(ADMIN_KEY)||"null"); return (a && a.email && a.pwHash)? a : null; }catch(e){ return null; } }
+/* ==================== ADMIN & STAFF AUTH ====================
+   Two separate hidden areas with separate logins: Admin at #/ifixadmin
+   (full control) and Staff at #/staff (limited). Accounts live only in
+   this browser's localStorage and only their SHA-256 password hashes are
+   kept; nothing leaves the device. The admin account email is
+   rahathossain54@gmail.com (prefilled on the admin login). The admin
+   creates staff accounts from the Users tab and can change their
+   passwords. A login opens only the area matching the account's role:
+   a staff account cannot enter the admin area and vice versa.
+   Note: on a static page this is still a courtesy lock for the shop's
+   own device, not server-grade access control. */
+var ADMIN_EMAIL="rahathossain54@gmail.com";
+var USERS_KEY="ifix_users_v2";
+var adminSession=null, staffSession=null;
+function saveUsers(u){ try{ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }catch(e){} }
+function loadUsers(){
+  try{ var u=JSON.parse(localStorage.getItem(USERS_KEY)||"null"); if(u && u.length!==undefined) return u; }catch(e){}
+  var users=[];
+  try{ var legacy=JSON.parse(localStorage.getItem("ifix_admin_account_v1")||"null");
+    if(legacy && legacy.pwHash) users.push({email:ADMIN_EMAIL, pwHash:legacy.pwHash, role:"admin"});
+  }catch(e){}
+  saveUsers(users); return users;
+}
+function findUser(email){
+  email=String(email||"").trim().toLowerCase();
+  var u=loadUsers();
+  for(var i=0;i<u.length;i++){ if(u[i].email===email) return u[i]; }
+  return null;
+}
+function adminUser(){ var u=loadUsers(); for(var i=0;i<u.length;i++){ if(u[i].role==="admin") return u[i]; } return null; }
 function sha256Hex(str){
   if(window.crypto && crypto.subtle && crypto.subtle.digest){
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
@@ -1423,53 +1585,82 @@ function sha256Hex(str){
   }
   return Promise.resolve("");
 }
-function prepLogin(){
-  var setup = !adminAccount();
-  document.getElementById("loginH").textContent = setup? t("login_setup_h") : t("login_h");
-  document.getElementById("loginP").textContent = setup? t("login_setup_p") : t("login_p");
-  document.getElementById("loginPw2Wrap").classList.toggle("hidden", !setup);
-  document.getElementById("loginBtn").textContent = setup? t("login_set") : t("login_btn");
-  var em=document.getElementById("loginEmail");
-  if(em){ var a=adminAccount(); em.value = a? a.email : (em.value || "ifixtuscania@gmail.com"); }
-  document.getElementById("loginErr").classList.add("hidden");
-  document.getElementById("loginErr2").classList.add("hidden");
+function hideIds(ids){ ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add("hidden"); }); }
+function showId(id){ var el=document.getElementById(id); if(el) el.classList.remove("hidden"); }
+function prepAdminLogin(){
+  var h=document.getElementById("loginAdminH"); if(!h) return;
+  var setup=!adminUser();
+  h.textContent= setup? t("login_admin_setup_h") : t("login_admin_h");
+  document.getElementById("loginAdminP").textContent= setup? t("login_admin_setup_p") : t("login_admin_p");
+  document.getElementById("adminLoginPw2Wrap").classList.toggle("hidden", !setup);
+  document.getElementById("adminLoginBtn").textContent= setup? t("login_set") : t("login_btn");
+  var em=document.getElementById("adminLoginEmail");
+  if(em && !em.value) em.value=ADMIN_EMAIL;
+  hideIds(["adminLoginErr","adminLoginErr2","adminLoginRoleErr"]);
 }
-document.getElementById("loginForm").addEventListener("submit",function(e){
+function prepStaffLogin(){ hideIds(["staffLoginErr","staffLoginRoleErr"]); }
+document.getElementById("adminLoginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var email=document.getElementById("loginEmail").value.trim().toLowerCase();
-  var pw=document.getElementById("loginPw").value;
-  document.getElementById("loginErr").classList.add("hidden");
-  document.getElementById("loginErr2").classList.add("hidden");
-  var acct=adminAccount();
-  if(!acct){
-    var pw2=document.getElementById("loginPw2").value;
-    if(email.indexOf("@")<1 || pw.length<6 || pw!==pw2){ document.getElementById("loginErr2").classList.remove("hidden"); return; }
+  var email=document.getElementById("adminLoginEmail").value.trim().toLowerCase();
+  var pw=document.getElementById("adminLoginPw").value;
+  hideIds(["adminLoginErr","adminLoginErr2","adminLoginRoleErr"]);
+  if(!adminUser()){
+    var pw2=document.getElementById("adminLoginPw2").value;
+    if(pw.length<6 || pw!==pw2){ showId("adminLoginErr2"); return; }
     sha256Hex(pw).then(function(h){
-      if(!h){ document.getElementById("loginErr2").classList.remove("hidden"); return; }
-      try{ localStorage.setItem(ADMIN_KEY, JSON.stringify({email:email, pwHash:h})); localStorage.removeItem("ifix_admin_pw_hash"); }catch(err){}
-      adminAuthed=true; document.getElementById("loginPw").value=""; document.getElementById("loginPw2").value="";
-      goPage("view-admin"); renderAdmin();
+      if(!h){ showId("adminLoginErr2"); return; }
+      var users=loadUsers(); users.push({email:ADMIN_EMAIL, pwHash:h, role:"admin"}); saveUsers(users);
+      adminSession=ADMIN_EMAIL;
+      document.getElementById("adminLoginPw").value=""; document.getElementById("adminLoginPw2").value="";
+      goPage("view-admin"); renderPanels();
     });
-  } else {
-    sha256Hex(pw).then(function(h){
-      if(h && email===acct.email && h===acct.pwHash){ adminAuthed=true; document.getElementById("loginPw").value=""; document.getElementById("loginErr").classList.add("hidden"); goPage("view-admin"); renderAdmin(); }
-      else document.getElementById("loginErr").classList.remove("hidden");
-    });
+    return;
   }
+  var user=findUser(email);
+  sha256Hex(pw).then(function(h){
+    if(user && h && h===user.pwHash){
+      if(user.role!=="admin"){ showId("adminLoginRoleErr"); return; }
+      adminSession=user.email;
+      document.getElementById("adminLoginPw").value="";
+      goPage("view-admin"); renderPanels();
+    } else showId("adminLoginErr");
+  });
+});
+document.getElementById("staffLoginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=document.getElementById("staffLoginEmail").value.trim().toLowerCase();
+  var pw=document.getElementById("staffLoginPw").value;
+  hideIds(["staffLoginErr","staffLoginRoleErr"]);
+  var user=findUser(email);
+  sha256Hex(pw).then(function(h){
+    if(user && h && h===user.pwHash){
+      if(user.role!=="staff"){ showId("staffLoginRoleErr"); return; }
+      staffSession=user.email;
+      document.getElementById("staffLoginPw").value="";
+      goPage("view-staff"); renderPanels();
+    } else showId("staffLoginErr");
+  });
 });
 document.getElementById("changePwBtn").addEventListener("click",function(){
   var pw=document.getElementById("setNewPw").value;
   if(pw.length<6){ toast(t("login_err2")); return; }
-  var acct=adminAccount(); if(!acct) return;
-  sha256Hex(pw).then(function(h){ if(h){ acct.pwHash=h; try{ localStorage.setItem(ADMIN_KEY, JSON.stringify(acct)); }catch(e){} document.getElementById("setNewPw").value=""; toast(t("saved")); } });
+  if(!adminSession) return;
+  sha256Hex(pw).then(function(h){
+    if(!h) return;
+    var users=loadUsers();
+    users.forEach(function(u){ if(u.email===adminSession) u.pwHash=h; });
+    saveUsers(users);
+    document.getElementById("setNewPw").value=""; toast(t("saved"));
+  });
 });
-document.getElementById("logoutBtn").addEventListener("click",function(){ adminAuthed=false; document.getElementById("loginPw").value=""; goPage("view-public"); });
+document.getElementById("logoutBtn").addEventListener("click",function(){ adminSession=null; document.getElementById("adminLoginPw").value=""; goPage("view-public"); });
+document.getElementById("staffLogoutBtn").addEventListener("click",function(){ staffSession=null; document.getElementById("staffLoginPw").value=""; goPage("view-public"); });
 
 /* tabs */
 document.querySelectorAll("#view-admin .tab").forEach(function(tab){
   tab.addEventListener("click",function(){
     document.querySelectorAll("#view-admin .tab").forEach(function(x){ x.classList.remove("active"); }); tab.classList.add("active");
-    ["dashboard","inventory","sales","repairs","movements","settings"].forEach(function(n){ document.getElementById("tab-"+n).classList.toggle("hidden", n!==tab.getAttribute("data-tab")); });
+    ["dashboard","inventory","sales","repairs","movements","orders","users","settings"].forEach(function(n){ document.getElementById("tab-"+n).classList.toggle("hidden", n!==tab.getAttribute("data-tab")); });
   });
 });
 
@@ -1485,7 +1676,8 @@ function stats(){
   return {count:DB.products.length,units:units,valCost:valCost,valRetail:valRetail,potProfit:valRetail-valCost,low:low,out:out,sToday:sToday,pToday:pToday,sMonth:sMonth,pMonth:pMonth,sTot:sTot,pTot:pTot+repProfit};
 }
 function renderAdmin(){
-  var _aa=adminAccount(); var _se=document.getElementById("setAdminEmail"); if(_se) _se.textContent=_aa? _aa.email : "—";
+  var _se=document.getElementById("setAdminEmail"); if(_se) _se.textContent=adminSession||ADMIN_EMAIL;
+  var _ue=document.getElementById("adminUserEmail"); if(_ue) _ue.textContent=adminSession||"";
   fillCatSelect(document.getElementById("pfCat"), false);
   fillCatSelect(document.getElementById("admCat"), true);
   var brands=[]; DB.products.forEach(function(p){ if(p.brand && brands.indexOf(p.brand)<0) brands.push(p.brand); });
@@ -1506,7 +1698,7 @@ function renderAdmin(){
   document.getElementById("dashSalesList").innerHTML= recentSales.length? recentSales.map(saleItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
   var openReps=DB.repairs.filter(function(r){ return r.status!=="consegnato"; });
   document.getElementById("dashRepList").innerHTML= openReps.length? openReps.map(repairItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
-  renderInventory(); renderSales(); renderRepairs(); renderMovements(); renderPublic();
+  renderInventory(); renderSales(); renderRepairs(); renderMovements(); renderUsers(); renderOrdersInto(document.getElementById("admOrdersList")); renderPublic();
 }
 function badgeFor(p){ var s=stockStatus(p); return s==="in"? '<span class="badge in">'+t("in_stock")+'</span>' : s==="low"? '<span class="badge low">'+t("low_stock")+'</span>' : '<span class="badge out">'+t("out_stock")+'</span>'; }
 function prodItemHTML(p){
@@ -1553,6 +1745,132 @@ function logMovement(p,type,qty,before,after,reason,by){
   DB.movements.push({id:uid(),date:new Date().toISOString(),productId:p.id,productName:p.name,type:type,qty:qty,before:before,after:after,reason:reason,by:by||"Admin"});
 }
 
+/* ==================== PANELS: SHARED HELPERS ==================== */
+function renderPanels(){ if(adminSession) renderAdmin(); if(staffSession) renderStaff(); }
+function actorName(){ return adminSession? "Admin" : (staffSession? "Staff" : "Admin"); }
+function allOrders(){
+  var all=loadCustomers(), out=[];
+  Object.keys(all).forEach(function(em){
+    (all[em].orders||[]).forEach(function(o){
+      out.push({date:o.date,total:o.total,fulfillment:o.fulfillment,items:o.items||[],name:o.name||all[em].name||"",email:em,phone:o.phone||""});
+    });
+  });
+  return out.sort(function(a,b){ return b.date.localeCompare(a.date); });
+}
+function panelOrderHTML(o){
+  var items=(o.items||[]).map(function(i){ return esc(i.name)+" × "+i.qty; }).join(", ");
+  return '<div class="item"><div class="top"><div style="flex:1"><h4>'+fmt(o.total)+'</h4><div class="meta">'+new Date(o.date).toLocaleString(lang==="en"?"en-GB":"it-IT")+' • '+(o.fulfillment==="delivery"? t("co_delivery"):t("co_pickup"))+(o.name? ' • '+esc(o.name):"")+(o.phone? ' • '+esc(o.phone):"")+' • '+esc(o.email)+'</div><p style="margin:6px 0 0">'+items+'</p></div></div></div>';
+}
+function renderOrdersInto(el){
+  if(!el) return;
+  var list=allOrders();
+  el.innerHTML= list.length? list.map(panelOrderHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
+}
+
+/* ==================== ADMIN: USER / ROLE MANAGEMENT ==================== */
+function renderUsers(){
+  var el=document.getElementById("usersList"); if(!el) return;
+  var users=loadUsers();
+  el.innerHTML= users.length? users.map(function(u){
+    var isSelf=u.email===adminSession;
+    return '<div class="item"><div class="top"><div style="flex:1;min-width:220px"><h4>'+esc(u.email)+' <span class="badge '+(u.role==="admin"?"in":"low")+'">'+(u.role==="admin"? t("role_admin") : t("role_staff"))+'</span></h4>'+(isSelf? '<div class="meta">'+t("user_you")+'</div>' : "")+'</div></div>'+
+    '<div class="acts" style="align-items:center"><input type="password" data-user-pw="'+esc(u.email)+'" placeholder="'+esc(t("login_pw"))+'" autocomplete="new-password" style="flex:1;min-width:200px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)" /><button type="button" class="btn btn-ghost btn-sm" data-user-pwbtn="'+esc(u.email)+'">'+t("user_pw_btn")+'</button>'+(isSelf? "" : '<button type="button" class="btn btn-danger btn-sm" data-user-del="'+esc(u.email)+'">'+t("del")+'</button>')+'</div></div>';
+  }).join("") : '<div class="empty">'+t("no_items")+'</div>';
+}
+document.getElementById("newUserForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=document.getElementById("nuEmail").value.trim().toLowerCase();
+  var pw=document.getElementById("nuPw").value;
+  var role=document.getElementById("nuRole").value==="admin"? "admin" : "staff";
+  if(!/^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/.test(email) || pw.length<6){ toast(t("login_err2")); return; }
+  if(findUser(email)){ toast(t("user_exists")); return; }
+  sha256Hex(pw).then(function(h){
+    if(!h){ toast(t("login_err2")); return; }
+    var users=loadUsers(); users.push({email:email, pwHash:h, role:role}); saveUsers(users);
+    document.getElementById("newUserForm").reset(); renderUsers(); toast(t("user_created"));
+  });
+});
+document.getElementById("usersList").addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  var pb=e.target.closest("[data-user-pwbtn]");
+  if(pb){
+    var email=pb.getAttribute("data-user-pwbtn");
+    var inp=document.querySelector('[data-user-pw="'+email+'"]');
+    var pw=inp? inp.value : "";
+    if(pw.length<6){ toast(t("login_err2")); return; }
+    sha256Hex(pw).then(function(h){
+      if(!h) return;
+      var users=loadUsers(); users.forEach(function(u){ if(u.email===email) u.pwHash=h; }); saveUsers(users);
+      if(inp) inp.value="";
+      toast(t("user_pw_ok"));
+    });
+    return;
+  }
+  var db=e.target.closest("[data-user-del]");
+  if(db){
+    var em=db.getAttribute("data-user-del");
+    if(em===adminSession) return;
+    showConfirm(t("user_del_confirm"), function(){
+      saveUsers(loadUsers().filter(function(u){ return u.email!==em; }));
+      renderUsers(); toast(t("deleted"));
+    });
+  }
+});
+
+/* ==================== STAFF PANEL (limited: no cost, no profit, no delete, no prices edit, no users/settings) ==================== */
+document.querySelectorAll("#view-staff .tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    document.querySelectorAll("#view-staff .tab").forEach(function(x){ x.classList.remove("active"); }); tab.classList.add("active");
+    ["inventory","sales","repairs","orders"].forEach(function(n){ document.getElementById("stab-"+n).classList.toggle("hidden", n!==tab.getAttribute("data-stab")); });
+  });
+});
+function renderStaff(){
+  var ue=document.getElementById("staffUserEmail"); if(ue) ue.textContent=staffSession||"";
+  fillCatSelect(document.getElementById("staffCat"), true);
+  var st=stats();
+  var kpis=[[t("k_products"),st.count],[t("k_units"),st.units],[t("k_today"),fmt(st.sToday)],[t("k_total_sales"),fmt(st.sTot)]];
+  document.getElementById("staffKpis").innerHTML=kpis.map(function(k){ return '<div class="kpi"><div class="k-label">'+k[0]+'</div><div class="k-value">'+k[1]+'</div></div>'; }).join("");
+  renderStaffInventory(); renderStaffSales(); renderStaffRepairs(); renderOrdersInto(document.getElementById("staffOrdersList")); renderPublic();
+}
+function staffProdItemHTML(p){
+  var s2=stockStatus(p);
+  return '<div class="item '+(s2==="low"?"low":s2==="out"?"out":"")+'"><div class="top"><div style="flex:1;min-width:220px"><h4>'+esc(p.name)+' '+badgeFor(p)+'</h4><div class="meta">'+esc(p.category)+' • '+esc(p.brand||"")+' '+esc(p.model||"")+' • '+t("sku")+': '+esc(p.sku||"—")+' • '+t("loc")+': '+esc(p.location||"—")+'</div>'+
+  '<div class="nums"><span>'+t("price")+': <b>'+fmt(p.price)+'</b></span><span>'+t("stock")+': <b>'+p.stock+'</b></span></div></div></div>'+
+  '<div class="acts"><button class="btn btn-orange btn-sm" onclick="openSaleForm(\''+p.id+'\')" '+(p.stock<=0?"disabled":"")+'>'+t("sell_btn")+'</button></div></div>';
+}
+function renderStaffInventory(){
+  var q=(document.getElementById("staffSearch").value||"").toLowerCase(), cat=document.getElementById("staffCat").value, status=document.getElementById("staffStatus").value;
+  var list=DB.products.filter(function(p){ return (!cat||p.category===cat)&&(!status||stockStatus(p)===status)&&(!q||(p.name+" "+p.brand+" "+p.sku+" "+p.model).toLowerCase().indexOf(q)>-1); });
+  list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  document.getElementById("staffList").innerHTML= list.length? list.map(staffProdItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
+}
+["staffSearch","staffCat","staffStatus"].forEach(function(id){ document.getElementById(id).addEventListener("input",renderStaffInventory); document.getElementById(id).addEventListener("change",renderStaffInventory); });
+function staffSaleItemHTML(x){
+  return '<div class="item"><div class="top"><div style="flex:1"><h4>'+esc(x.productName)+' × '+x.qty+'</h4><div class="meta">'+new Date(x.date).toLocaleString(lang==="en"?"en-GB":"it-IT")+(x.customer? ' • '+esc(x.customer):"")+(x.phone? ' • '+esc(x.phone):"")+'</div><div class="nums"><span>'+t("total")+': <b>'+fmt(x.total)+'</b></span></div></div></div></div>';
+}
+function renderStaffSales(){
+  var list=DB.sales.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+  document.getElementById("staffSalesList").innerHTML= list.length? list.map(staffSaleItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
+}
+document.getElementById("staffAddSaleBtn").addEventListener("click",function(){ openSaleForm(null); });
+function staffRepairItemHTML(r){
+  var opts=["ricevuto","in riparazione","pronto","consegnato"].map(function(x){
+    return '<option value="'+esc(x)+'" '+(r.status===x?"selected":"")+'>'+esc(repStatusLabel(x))+'</option>';
+  }).join("");
+  return '<div class="item"><div class="top"><div style="flex:1;min-width:220px"><h4>'+esc(r.device)+' — '+esc(r.customer)+'</h4><div class="meta">'+new Date(r.date).toLocaleDateString(lang==="en"?"en-GB":"it-IT")+(r.phone?' • '+esc(r.phone):"")+'</div><p style="margin:6px 0 0">'+esc(r.issue)+'</p><div class="nums"><span>'+t("rep_charge")+': <b>'+fmt(r.charge)+'</b></span></div>'+
+  '<div class="acts" style="align-items:center"><label style="font-weight:700" for="srs-'+r.id+'">'+t("rep_status")+'</label><select id="srs-'+r.id+'" onchange="updateRepairStatus(\''+r.id+'\',this.value)" style="padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)">'+opts+'</select></div></div></div></div>';
+}
+function renderStaffRepairs(){
+  var f=document.getElementById("staffRepFilter").value;
+  var list=DB.repairs.filter(function(r){ return !f||r.status===f; }).slice().sort(function(a,b){return b.date.localeCompare(a.date);});
+  document.getElementById("staffRepairsList").innerHTML= list.length? list.map(staffRepairItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
+}
+document.getElementById("staffRepFilter").addEventListener("change",renderStaffRepairs);
+function updateRepairStatus(id,val){
+  var r=DB.repairs.find(function(x){return x.id===id;}); if(!r) return;
+  r.status=val; saveDB(DB); renderPanels(); toast(t("saved"));
+}
+
 /* ==================== ADMIN: PRODUCT CRUD ==================== */
 function openProductForm(id){
   var f=document.getElementById("productForm"); f.reset();
@@ -1577,15 +1895,15 @@ document.getElementById("productForm").addEventListener("submit",function(e){
     location:document.getElementById("pfLoc").value.trim(),photo:document.getElementById("pfPhoto").value.trim(),description:document.getElementById("pfDesc").value.trim()};
   if(!data.name){ toast(t("fill_req")); return; }
   if(id){ var p=DB.products.find(function(x){return x.id===id;}); var before=p.stock; Object.assign(p,data);
-    if(before!==data.stock) logMovement(p,"adjust",data.stock,before,data.stock,"Modifica prodotto / Product edit","Admin");
+    if(before!==data.stock) logMovement(p,"adjust",data.stock,before,data.stock,"Modifica prodotto / Product edit",actorName());
   } else { var np=Object.assign({id:uid()},data); DB.products.push(np); if(np.stock>0) logMovement(np,"in",np.stock,0,np.stock,"Carico iniziale / Initial load","Admin"); }
-  saveDB(DB); document.getElementById("productModal").classList.add("hidden"); renderAdmin(); toast(t("saved"));
+  saveDB(DB); document.getElementById("productModal").classList.add("hidden"); renderPanels(); toast(t("saved"));
 });
 var _confirmCb=null;
 function showConfirm(msg, cb){ document.getElementById("cfmText").textContent=msg; _confirmCb=cb; document.getElementById("confirmModal").classList.remove("hidden"); }
 document.getElementById("cfmYes").addEventListener("click",function(){ document.getElementById("confirmModal").classList.add("hidden"); if(_confirmCb){ var cb=_confirmCb; _confirmCb=null; cb(); } });
 document.getElementById("cfmNo").addEventListener("click",function(){ document.getElementById("confirmModal").classList.add("hidden"); _confirmCb=null; });
-function deleteProduct(id){ showConfirm(t("confirm_del"), function(){ DB.products=DB.products.filter(function(p){return p.id!==id;}); saveDB(DB); renderAdmin(); toast(t("deleted")); }); }
+function deleteProduct(id){ showConfirm(t("confirm_del"), function(){ DB.products=DB.products.filter(function(p){return p.id!==id;}); saveDB(DB); renderPanels(); toast(t("deleted")); }); }
 
 /* ==================== ADMIN: STOCK ==================== */
 function openStockForm(id){
@@ -1602,7 +1920,7 @@ document.getElementById("stockForm").addEventListener("submit",function(e){
   var before=p.stock, after=before;
   if(type==="in") after=before+qty; else if(type==="out") after=Math.max(0,before-qty); else after=qty;
   p.stock=after; logMovement(p,type,Math.abs(after-before),before,after,reason,by);
-  saveDB(DB); document.getElementById("stockModal").classList.add("hidden"); renderAdmin(); toast(t("saved"));
+  saveDB(DB); document.getElementById("stockModal").classList.add("hidden"); renderPanels(); toast(t("saved"));
 });
 
 /* ==================== ADMIN: SALES ==================== */
@@ -1617,7 +1935,7 @@ function updateSalePreview(){
   var priceEl=document.getElementById("salePrice");
   if(p && !priceEl.value) priceEl.placeholder=p.price;
   var qty=parseInt(document.getElementById("saleQty").value)||0, price=parseFloat(priceEl.value)||(p?p.price:0);
-  document.getElementById("salePreview").textContent= p? (t("total")+": "+fmt(price*qty)+" • "+t("profit")+": "+fmt((price-p.cost)*qty)) : "";
+  document.getElementById("salePreview").textContent= p? (t("total")+": "+fmt(price*qty)+(adminSession? " • "+t("profit")+": "+fmt((price-p.cost)*qty) : "")) : "";
 }
 document.getElementById("addSaleBtn").addEventListener("click",function(){ openSaleForm(null); });
 ["saleProduct","saleQty","salePrice"].forEach(function(id){ document.getElementById(id).addEventListener("input",updateSalePreview); document.getElementById(id).addEventListener("change",updateSalePreview); });
@@ -1628,8 +1946,8 @@ document.getElementById("saleForm").addEventListener("submit",function(e){
   if(qty<=0||qty>p.stock){ toast(t("not_enough")); return; }
   var before=p.stock; p.stock-=qty;
   DB.sales.push({id:uid(),date:new Date().toISOString(),productId:p.id,productName:p.name,qty:qty,unitPrice:price,total:price*qty,profit:(price-p.cost)*qty,customer:document.getElementById("saleCust").value.trim(),phone:document.getElementById("salePhone").value.trim()});
-  logMovement(p,"out",qty,before,p.stock,"Vendita / Sale","Admin");
-  saveDB(DB); document.getElementById("saleModal").classList.add("hidden"); renderAdmin(); toast(t("sale_ok"));
+  logMovement(p,"out",qty,before,p.stock,"Vendita / Sale",actorName());
+  saveDB(DB); document.getElementById("saleModal").classList.add("hidden"); renderPanels(); toast(t("sale_ok"));
 });
 
 /* ==================== ADMIN: REPAIRS ==================== */
@@ -1650,9 +1968,9 @@ document.getElementById("repairForm").addEventListener("submit",function(e){
   if(!data.customer||!data.device||!data.issue){ toast(t("fill_req")); return; }
   if(id){ Object.assign(DB.repairs.find(function(x){return x.id===id;}),data); }
   else DB.repairs.push(Object.assign({id:uid(),date:new Date().toISOString()},data));
-  saveDB(DB); document.getElementById("repairModal").classList.add("hidden"); renderAdmin(); toast(t("saved"));
+  saveDB(DB); document.getElementById("repairModal").classList.add("hidden"); renderPanels(); toast(t("saved"));
 });
-function deleteRepair(id){ showConfirm(t("confirm_del"), function(){ DB.repairs=DB.repairs.filter(function(r){return r.id!==id;}); saveDB(DB); renderAdmin(); toast(t("deleted")); }); }
+function deleteRepair(id){ showConfirm(t("confirm_del"), function(){ DB.repairs=DB.repairs.filter(function(r){return r.id!==id;}); saveDB(DB); renderPanels(); toast(t("deleted")); }); }
 
 /* ==================== EXPORT ==================== */
 function download(name, content, type){
@@ -1674,7 +1992,7 @@ function exportSales(){
 document.getElementById("exportInvBtn").addEventListener("click",exportInventory);
 document.getElementById("exportSalesBtn").addEventListener("click",exportSales);
 document.getElementById("exportAllBtn").addEventListener("click",function(){ download("ifix-backup.json", JSON.stringify(DB,null,2), "application/json"); });
-document.getElementById("wipeBtn").addEventListener("click",function(){ showConfirm(t("confirm_wipe"), function(){ localStorage.removeItem(DB_KEY); DB=loadDB(); renderAdmin(); toast(t("saved")); }); });
+document.getElementById("wipeBtn").addEventListener("click",function(){ showConfirm(t("confirm_wipe"), function(){ localStorage.removeItem(DB_KEY); DB=loadDB(); renderPanels(); toast(t("saved")); }); });
 
 /* ==================== CUSTOMER ACCOUNTS (demo, browser-only) ====================
    Optional customer accounts, completely separate from the shop's admin
@@ -1809,9 +2127,12 @@ fillCatSelect(document.getElementById("pfCat"), false);
 restoreCart();
 applyLang();
 updateAcctBtn(); renderAccount();
-/* deep link: opening the site with a page address (e.g. #/prodotti or #/staff) lands directly on that page */
-if(location.hash.indexOf("#/")===0){ var _dv=resolveRoute(location.hash); if(_dv){ if(_dv==="view-login") prepLogin(); showView(_dv); } else showView("view-public", true); }
-else showView("view-public", true);
+/* deep link: a clean path (e.g. /prodotti) opens that page directly;
+   #/ifixadmin and #/staff open the two hidden areas */
+var _dv=resolveLocation();
+if(_dv==="view-login-admin") prepAdminLogin();
+if(_dv==="view-login-staff") prepStaffLogin();
+showView(_dv, true);
 </script>
 </body>
 </html>
