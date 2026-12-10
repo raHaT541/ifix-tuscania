@@ -698,6 +698,30 @@
     #view-admin .toolbar .btn,#view-staff .toolbar .btn{margin-left:0}
     #view-admin .kpi,#view-staff .kpi{min-height:0}
   }
+
+  /* ================= PANEL TOOLBAR: compact search + sticky =================
+     The search field keeps one fixed, comfortable height at every width —
+     it never stretches — and the whole toolbar stays pinned just under the
+     topbar while the list scrolls, so products can be searched and found
+     without scrolling back up. On phones the filters sit two per row under
+     a full-width search; on wider screens everything shares one row. */
+  #view-admin .toolbar,#view-staff .toolbar{position:sticky;top:70px;z-index:30;
+    flex-direction:row;align-items:center}
+  #view-admin .toolbar input[type="search"],#view-staff .toolbar input[type="search"]{
+    flex:1 1 220px;height:44px;min-height:44px;max-height:44px}
+  #view-admin .toolbar select,#view-staff .toolbar select{height:44px;min-height:44px;max-height:44px}
+  #view-admin .toolbar .btn,#view-staff .toolbar .btn{height:44px;min-height:44px}
+  @media(max-width:640px){
+    #view-admin .toolbar,#view-staff .toolbar{display:grid;grid-template-columns:1fr 1fr;
+      gap:8px;top:62px;align-items:stretch;margin-bottom:14px}
+    #view-admin .toolbar input[type="search"],#view-staff .toolbar input[type="search"]{
+      grid-column:1/-1;width:100%;min-width:0;flex:none;height:44px;min-height:44px;max-height:44px;
+      padding:9px 12px;font-size:15px;border-radius:11px}
+    #view-admin .toolbar select,#view-staff .toolbar select{width:100%;min-width:0;flex:none;
+      height:44px;min-height:44px;max-height:44px;padding:9px 10px;font-size:15px;border-radius:11px}
+    #view-admin .toolbar .btn,#view-staff .toolbar .btn{justify-self:start;margin-left:0;
+      height:42px;min-height:42px;padding:8px 14px;font-size:13.5px;border-radius:11px}
+  }
 </style>
 </head>
 <body>
