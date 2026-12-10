@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="IFIX Tuscania — Riparazione e vendita cellulari, tablet e PC. Via Tarquinia N.101, 01017 Tuscania (VT). Tel. +39 350 923 9809" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141414'/%3E%3Ctext x='32' y='30' font-family='Arial Black,Arial' font-size='17' font-style='italic' font-weight='900' fill='%23ff7a1a' text-anchor='middle'%3EIFIX%3C/text%3E%3Ctext x='32' y='48' font-family='Arial' font-size='10' font-weight='700' fill='white' text-anchor='middle'%3ETUSCANIA%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb400'/%3E%3Cstop offset='.55' stop-color='%23ff8a00'/%3E%3Cstop offset='1' stop-color='%23e65100'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Ctext x='32' y='30' font-family='Arial Black,Arial' font-size='17' font-style='italic' font-weight='900' fill='url(%23g)' stroke='%23141414' stroke-width='.6' text-anchor='middle'%3EIFIX%3C/text%3E%3Ctext x='32' y='48' font-family='Arial' font-size='10' font-weight='700' fill='%23141414' text-anchor='middle'%3ETUSCANIA%3C/text%3E%3C/svg%3E" />
 <title>IFIX Tuscania — Riparazione e Vendita Cellulari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --logo:#ff7a1a;
+    --logo:#f26a00; --logo-grad:linear-gradient(180deg,#ffb400 0%,#ff9500 38%,#f96d00 68%,#e65100 100%);
     --black:#17171a; --ink:#1d1d21; --muted:#61616a;
     --bg:#ffffff; --bg-soft:#ffffff; --card:#ffffff;
     --line:#e7e7ea; --line-strong:#d6d6dc; --red:#c81e1e; --red-bg:#fdecec;
-    --green:#0b7a43; --green-bg:#e2f4e9; --amber:#a34d05; --amber-bg:#fdeed3;
+    --green:#0b7a43; --green-bg:#e2f4e9; --amber:#55555e; --amber-bg:#eeeef0;
     --radius:18px; --shadow:0 14px 34px rgba(20,20,26,.10),0 2px 6px rgba(20,20,26,.05);
     --shadow-soft:0 1px 2px rgba(20,20,26,.05),0 8px 20px rgba(20,20,26,.06);
     --shadow-lift:0 24px 48px rgba(20,20,26,.16),0 6px 14px rgba(20,20,26,.08);
@@ -39,20 +39,27 @@
   .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
   section[id]{scroll-margin-top:92px}
 
-  /* ---------- LOGO (recreated faithfully from the shop's original sign / business card) ---------- */
+  /* ---------- LOGO — the shop's ORIGINAL logo, kept as it is on the sign / business card:
+     orange-gradient italic IFIX TUSCANIA with a black outline, over a black bar
+     where VENDITA CELLULARI is in the original orange. Do not recolour it. ---------- */
   .logo{display:inline-flex;flex-direction:column;line-height:1;text-decoration:none;user-select:none;padding:2px 6px 2px 4px;max-width:100%}
   .logo .logo-main{font-family:"Manrope","Arial Black","Segoe UI",Arial,sans-serif;font-weight:800;font-style:italic;
     letter-spacing:.5px;font-size:33px;color:var(--logo);white-space:nowrap;
-    text-shadow:1.5px 1.5px 0 #141414,-.5px -.5px 0 #141414}
-  /* circular gear version of the original shop logo (from the window poster) */
-  .logo-round{width:74px;height:74px;flex:none;border-radius:50%;background:#f2f2f3;border:3px solid #d8d8de;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141414;position:relative}
-  .logo-round svg{width:26px;height:26px;stroke:#9a9aa2;fill:none;stroke-width:1.7}
-  .logo-round .lr-name{font-family:"Manrope","Arial Black",Arial,sans-serif;font-style:italic;font-weight:800;font-size:12.5px;color:#55555e;line-height:1.05;text-align:center}
-  .logo-round .lr-sub{font-size:7.5px;font-weight:800;letter-spacing:1.4px;color:#9a9aa2}
+    background:var(--logo-grad);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(20,20,20,.92);
+    filter:drop-shadow(1.5px 1.5px 0 rgba(20,20,20,.92))}
+  /* circular version of the original shop logo (from the window poster):
+     grey disc, beige/tan ring and gear, white IFIX TUSCANIA lettering */
+  .logo-round{width:74px;height:74px;flex:none;border-radius:50%;
+    background:radial-gradient(circle at 35% 28%,#a3a6ad 0%,#7e8087 55%,#62646b 100%);border:3px solid #c8a583;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 2px 6px rgba(20,20,26,.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative}
+  .logo-round svg{width:26px;height:26px;stroke:#dcc19f;fill:none;stroke-width:1.7}
+  .logo-round .lr-name{font-family:"Manrope","Arial Black",Arial,sans-serif;font-style:italic;font-weight:800;font-size:12.5px;color:#fff;line-height:1.05;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .logo-round .lr-sub{font-size:7.5px;font-weight:800;letter-spacing:1.4px;color:#f3e7d3}
   .logo .logo-sub{margin-top:4px;background:#141414;color:#fff;font-weight:800;font-style:italic;
     font-size:11px;letter-spacing:1.2px;padding:4px 8px;border-radius:3px;text-align:center;white-space:nowrap}
-  .logo .logo-sub b{color:var(--logo);font-weight:800}
+  .logo .logo-sub b{color:#ff8c1a;font-weight:800}
   .logo.sm .logo-main{font-size:24px}
   .logo.sm .logo-sub{font-size:9px;padding:3px 6px}
 
@@ -439,10 +446,257 @@
     header.site .logo .logo-main{font-size:13.5px}
     .menu-toggle,.cart-btn,.acct-btn{width:34px;height:34px;min-height:34px;border-radius:10px}
   }
+  /* ---------- STAFF & ADMIN PANELS: text safety at any width ---------- */
+  #view-admin,#view-staff{overflow-x:clip}
+  #view-admin .item h4,#view-staff .item h4{overflow-wrap:anywhere}
+  #view-admin .item .meta,#view-staff .item .meta{overflow-wrap:anywhere}
+  #view-admin .item p,#view-staff .item p{overflow-wrap:anywhere}
+
+  /* ---------- STAFF & ADMIN PANELS: compact mobile layout (phones) ---------- */
+  @media(max-width:640px){
+    /* panel header: small logo, small title, email on its own line, tiny buttons */
+    #view-admin .wrap,#view-staff .wrap{padding:18px 14px 44px !important}
+    .admin-head{gap:7px;margin-bottom:14px}
+    .admin-head .logo{padding:0}
+    .admin-head .logo .logo-main{font-size:20px}
+    .admin-head .logo .logo-sub{font-size:8px;padding:2px 5px;letter-spacing:.4px;margin-top:3px}
+    .admin-head h2{font-size:18px !important;line-height:1.2}
+    .admin-head .badge{font-size:11px;padding:2px 8px}
+    #adminUserEmail,#staffUserEmail{flex:1 1 100%;font-size:12.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .admin-head .btn{padding:7px 12px;min-height:36px;font-size:13px;border-radius:10px}
+    /* KPI cards: compact 2-column grid, values never overflow */
+    #view-admin .kpis,#view-staff .kpis{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+    #view-admin .kpi,#view-staff .kpi{padding:11px 12px;border-radius:14px}
+    #view-admin .kpi .k-label,#view-staff .kpi .k-label{font-size:12px;line-height:1.3}
+    #view-admin .kpi .k-value,#view-staff .kpi .k-value{font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+    #view-admin .kpi .k-sub,#view-staff .kpi .k-sub{font-size:12px}
+    /* tabs: one compact scrollable row — no wrap, no page-level sideways scroll */
+    #view-admin .tabs,#view-staff .tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin-bottom:14px;padding-bottom:4px}
+    #view-admin .tabs::-webkit-scrollbar,#view-staff .tabs::-webkit-scrollbar{display:none}
+    #view-admin .tab,#view-staff .tab{flex:0 0 auto;white-space:nowrap;padding:8px 13px;min-height:38px;font-size:13.5px;border-radius:10px}
+    /* toolbars: search full row, filters two per row, action button content-sized */
+    #view-admin .toolbar,#view-staff .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;align-items:stretch}
+    #view-admin .toolbar input[type="search"],#view-staff .toolbar input[type="search"]{grid-column:1/-1;width:100%;min-width:0;padding:9px 12px;font-size:15px;min-height:42px;border-radius:11px}
+    #view-admin .toolbar select,#view-staff .toolbar select{width:100%;min-width:0;padding:9px 10px;font-size:15px;min-height:42px;border-radius:11px}
+    #view-admin .toolbar .btn,#view-staff .toolbar .btn{justify-self:start;width:auto;padding:8px 14px;min-height:40px;font-size:13.5px;border-radius:11px}
+    /* list items as compact cards: nothing fixed-width, text wraps, small buttons */
+    #view-admin .item,#view-staff .item{padding:13px 14px;border-radius:14px;margin-bottom:10px}
+    #view-admin .item .top>div,#view-staff .item .top>div{min-width:0 !important}
+    #view-admin .item h4,#view-staff .item h4{font-size:16px;line-height:1.3}
+    #view-admin .item h4 .badge,#view-staff .item h4 .badge{font-size:11px;padding:2px 8px;vertical-align:2px}
+    #view-admin .item .meta,#view-staff .item .meta{font-size:13px;line-height:1.45}
+    #view-admin .item .nums,#view-staff .item .nums{gap:5px 12px;font-size:13.5px;margin-top:6px}
+    #view-admin .item .nums b,#view-staff .item .nums b{font-size:14.5px}
+    #view-admin .item p,#view-staff .item p{font-size:14.5px;line-height:1.5}
+    #view-admin .item .acts,#view-staff .item .acts{gap:6px;margin-top:10px}
+    #view-admin .item .acts .btn,#view-staff .item .acts .btn{padding:7px 12px;min-height:36px;font-size:13px;border-radius:10px}
+    #view-admin .item .acts input,#view-staff .item .acts input{min-width:0 !important}
+    /* staff repair status row: label + select share one line, select shrinks safely */
+    #view-staff .item .acts label{font-size:13.5px;flex:none}
+    #view-staff .item .acts select{flex:1 1 auto;min-width:0;max-width:100%;padding:8px 10px;font-size:14px;min-height:40px;border-radius:11px}
+    #view-admin h3,#view-staff h3{font-size:17px;line-height:1.3}
+    /* admin-only extras: dashboard section spacing, users form, settings rows */
+    #view-admin #tab-dashboard h3{margin:20px 0 10px}
+    #view-admin #tab-dashboard h3:first-child{margin-top:2px}
+    #view-admin .item form label{font-size:14px;margin-bottom:4px}
+    #view-admin .item form input,#view-admin .item form select{padding:10px 12px;font-size:16px;border-radius:11px}
+    #view-admin .item .acts input[type="password"]{flex:1 1 150px;padding:9px 12px !important;font-size:15px;border-radius:11px !important}
+    #view-admin #tab-settings .item .acts .btn{flex:0 1 auto}
+    #view-admin #tab-users .item .acts{margin-top:10px}
+    #view-admin .empty,#view-staff .empty{padding:22px 14px;font-size:15px}
+    /* login boxes for the two panels */
+    #view-login-admin .login-box,#view-login-staff .login-box{margin:20px auto;padding:20px 18px}
+    #view-login-admin .login-box h2,#view-login-staff .login-box h2{font-size:21px}
+    /* panel forms (sale / product / repair modals): compact fields, small buttons */
+    .modal h3{font-size:19px;margin-bottom:12px}
+    .modal form label{font-size:14.5px;margin-bottom:4px}
+    .modal form input[type="text"],.modal form input[type="tel"],.modal form input[type="email"],.modal form input[type="number"],.modal form input[type="password"],.modal form select,.modal form textarea{padding:10px 12px;font-size:16px;border-radius:11px}
+    .modal .actions{gap:8px;margin-top:14px}
+    .modal .actions .btn{padding:9px 16px;min-height:42px;font-size:14.5px;border-radius:11px}
+  }
+  @media(max-width:374px){
+    #view-admin .kpi .k-value,#view-staff .kpi .k-value{font-size:18px}
+    #view-admin .tab,#view-staff .tab{padding:7px 11px;font-size:13px;min-height:36px}
+    .admin-head h2{font-size:17px !important}
+    .admin-head .logo .logo-main{font-size:18px}
+  }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none !important}
     .svc:hover,.prod:hover,.gal figure:hover,.kpi:hover,.item:hover,.info-card:hover,.hero img:hover{transform:none}
+  }
+
+  /* ================= WORDPRESS / WOOCOMMERCE-STYLE PANEL LAYOUT =================
+     Dark left sidebar menu (grouped, with icons and count badges), a slim
+     white topbar, and a light-grey content area — the classic WP admin /
+     WooCommerce structure, in IFIX colours. Applies to Admin and Staff. */
+  #view-admin,#view-staff{background:#f0f0f1;min-height:100vh}
+  .wp-shell{display:flex;align-items:stretch;min-height:100vh}
+  /* --- sidebar --- */
+  .wp-sidebar{width:252px;flex:none;background:#1d2327;color:#eee;display:flex;flex-direction:column;
+    position:sticky;top:0;height:100vh;height:100dvh;z-index:85;transition:width .22s ease}
+  .wp-brand{padding:18px 18px 15px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .wp-brand .wb-name{font-family:var(--font);font-weight:800;font-style:italic;font-size:21px;color:var(--logo);letter-spacing:.4px;line-height:1.1;white-space:nowrap;
+    background:var(--logo-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(1px 1px 0 rgba(0,0,0,.85))}
+  .wp-brand .wb-sub{font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:#dcdcde;margin-top:3px;white-space:nowrap}
+  .wp-brand .wb-sub b{color:#ff8c1a;font-weight:800}
+  .wp-brand .wb-panel{font-size:13px;font-weight:600;color:#dcdcde;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wp-user{display:flex;gap:10px;align-items:center;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.09);min-width:0}
+  .wp-avatar{width:38px;height:38px;flex:none;border-radius:50%;background:#fff;color:#141414;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .wp-user .wu-meta{min-width:0}
+  .wp-user .wu-email{display:block;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wp-user .wu-role{font-size:11.5px;color:#a7aaad;font-weight:600}
+  .wp-menu{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 0 14px}
+  .wp-group{padding:17px 18px 6px;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#8c8f94;white-space:nowrap}
+  .wp-group:first-child{padding-top:8px}
+  #view-admin .wp-item,#view-staff .wp-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    background:transparent;border:0;border-left:4px solid transparent;border-radius:0;color:#eee;
+    padding:10px 16px 10px 14px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px;box-shadow:none;transform:none}
+  #view-admin .wp-item svg,#view-staff .wp-item svg{width:20px;height:20px;flex:none;stroke:#a7aaad;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #view-admin .wp-item:hover,#view-staff .wp-item:hover{background:#2c3338;color:#fff;box-shadow:none;transform:none}
+  #view-admin .wp-item:hover svg,#view-staff .wp-item:hover svg{stroke:#fff}
+  #view-admin .wp-item.active,#view-staff .wp-item.active{background:#fff;border-left-color:#fff;color:#141414;font-weight:800;box-shadow:none}
+  #view-admin .wp-item.active svg,#view-staff .wp-item.active svg{stroke:#141414}
+  .wp-item .wp-item-label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wp-count{min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+    font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .wp-count.alert{background:#d63638;color:#fff}
+  .wp-item.active .wp-count{background:rgba(20,20,20,.20);color:#141414}
+  .wp-item.active .wp-count.alert{background:#b32d2e;color:#fff}
+  .wp-sidebar-foot{border-top:1px solid rgba(255,255,255,.09);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:2px}
+  .wp-foot-btn{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;color:#dcdcde;
+    font-size:13.5px;font-weight:600;padding:9px 8px;border-radius:6px;cursor:pointer;text-decoration:none;min-height:40px;text-align:left}
+  .wp-foot-btn svg{width:18px;height:18px;flex:none;stroke:#a7aaad;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .wp-foot-btn:hover{background:#2c3338;color:#fff}
+  .wp-foot-btn:hover svg{stroke:#fff}
+  .wp-foot-btn .wp-foot-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* --- main column --- */
+  .wp-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .wp-topbar{background:#fff;border-bottom:1px solid #dcdcde;padding:13px 26px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:40}
+  .wp-topbar h2{margin:0;font-size:22px;font-weight:800;line-height:1.2;color:var(--ink)}
+  .wp-topbar .wp-sub{margin:1px 0 0;color:var(--muted);font-size:13.5px;line-height:1.35}
+  .wp-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--green);background:var(--green-bg);border-radius:999px;padding:6px 12px;white-space:nowrap;flex:none}
+  .wp-status .wp-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  .wp-menu-btn{display:inline-flex;width:42px;height:42px;min-height:42px;flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;align-items:center;justify-content:center}
+  .wp-menu-btn:hover{border-color:var(--black);box-shadow:var(--shadow-soft)}
+  .wp-menu-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .wp-scrim{display:none}
+  /* collapse/expand button inside the sidebar (WordPress-style): chevrons
+     point left when the names are visible, right when only icons show */
+  .wp-collapse-btn svg{transition:transform .22s ease}
+  .wp-sidebar.sb-collapsed .wp-collapse-btn svg{transform:scaleX(-1)}
+  .wp-content{padding:24px 26px 60px;width:100%;max-width:1220px;margin:0 auto}
+  /* content cards in WP style */
+  #view-admin .kpis,#view-staff .kpis{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-bottom:22px}
+  #view-admin .kpi,#view-staff .kpi{border-color:#dcdcde;border-radius:10px;box-shadow:0 1px 2px rgba(20,20,26,.05)}
+  #view-admin .item,#view-staff .item{border-color:#dcdcde;border-radius:10px;box-shadow:0 1px 2px rgba(20,20,26,.05)}
+  #view-admin .toolbar,#view-staff .toolbar{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:12px;box-shadow:0 1px 2px rgba(20,20,26,.05);align-items:center}
+  #view-admin .wp-content h3,#view-staff .wp-content h3{font-size:17px;font-weight:800;margin:4px 0 12px;color:var(--ink)}
+  /* --- COLLAPSIBLE SIDEBAR -----------------------------------------------
+     Desktop/tablet: icon + name by default; the toggle (topbar button or
+     the "Comprimi / Espandi" item in the sidebar) adds .sb-collapsed and
+     the bar shrinks to icons only.
+     Phones: icons only by default (a slim rail always visible on the
+     side); the toggle adds .sb-expanded and the full menu with names
+     opens over the content. Tapping a section, or the dimmed backdrop,
+     returns to the icon rail. Item names stay available as tooltips. */
+  .wp-sidebar.sb-collapsed{width:76px}
+  .wp-sidebar.sb-collapsed .wp-brand{padding:16px 6px 13px;text-align:center}
+  .wp-sidebar.sb-collapsed .wp-brand .wb-name{font-size:12.5px;letter-spacing:0;white-space:normal;line-height:1.2}
+  .wp-sidebar.sb-collapsed .wp-brand .wb-sub,.wp-sidebar.sb-collapsed .wp-brand .wb-panel{display:none}
+  .wp-sidebar.sb-collapsed .wp-user{justify-content:center;padding:12px 4px}
+  .wp-sidebar.sb-collapsed .wp-user .wu-meta{display:none}
+  .wp-sidebar.sb-collapsed .wp-group{display:none}
+  .wp-sidebar.sb-collapsed .wp-menu{padding-top:6px}
+  #view-admin .wp-sidebar.sb-collapsed .wp-item,#view-staff .wp-sidebar.sb-collapsed .wp-item{justify-content:center;padding:11px 4px;border-left-color:transparent;gap:0}
+  .wp-sidebar.sb-collapsed .wp-item .wp-item-label,.wp-sidebar.sb-collapsed .wp-item .wp-count{display:none}
+  #view-admin .wp-sidebar.sb-collapsed .wp-item svg,#view-staff .wp-sidebar.sb-collapsed .wp-item svg{width:22px;height:22px}
+  .wp-sidebar.sb-collapsed .wp-sidebar-foot{padding-left:6px;padding-right:6px}
+  .wp-sidebar.sb-collapsed .wp-foot-btn{justify-content:center;padding:10px 4px}
+  .wp-sidebar.sb-collapsed .wp-foot-btn .wp-foot-label{display:none}
+  @media(max-width:1023px) and (min-width:641px){
+    .wp-content{padding:20px 18px 50px}
+    .wp-topbar{padding:12px 18px}
+  }
+  /* --- phones: icon rail by default, expandable to names --- */
+  @media(max-width:640px){
+    .wp-sidebar:not(.sb-expanded){width:66px}
+    .wp-sidebar:not(.sb-expanded) .wp-brand{padding:14px 4px 11px;text-align:center}
+    .wp-sidebar:not(.sb-expanded) .wp-brand .wb-name{font-size:11.5px;letter-spacing:0;white-space:normal;line-height:1.2}
+    .wp-sidebar:not(.sb-expanded) .wp-brand .wb-sub,.wp-sidebar:not(.sb-expanded) .wp-brand .wb-panel{display:none}
+    .wp-sidebar:not(.sb-expanded) .wp-user{justify-content:center;padding:11px 4px}
+    .wp-sidebar:not(.sb-expanded) .wp-user .wu-meta{display:none}
+    .wp-sidebar:not(.sb-expanded) .wp-group{display:none}
+    .wp-sidebar:not(.sb-expanded) .wp-menu{padding-top:6px}
+    #view-admin .wp-sidebar:not(.sb-expanded) .wp-item,#view-staff .wp-sidebar:not(.sb-expanded) .wp-item{justify-content:center;padding:11px 2px;border-left-color:transparent;gap:0}
+    .wp-sidebar:not(.sb-expanded) .wp-item .wp-item-label,.wp-sidebar:not(.sb-expanded) .wp-item .wp-count{display:none}
+    #view-admin .wp-sidebar:not(.sb-expanded) .wp-item svg,#view-staff .wp-sidebar:not(.sb-expanded) .wp-item svg{width:22px;height:22px}
+    .wp-sidebar:not(.sb-expanded) .wp-sidebar-foot{padding-left:5px;padding-right:5px}
+    .wp-sidebar:not(.sb-expanded) .wp-foot-btn{justify-content:center;padding:10px 2px}
+    .wp-sidebar:not(.sb-expanded) .wp-foot-btn .wp-foot-label{display:none}
+    .wp-sidebar:not(.sb-expanded) .wp-collapse-btn svg{transform:scaleX(-1)}
+    /* expanded on a phone: full menu floats over the content */
+    .wp-sidebar.sb-expanded{position:fixed;left:0;top:0;bottom:0;height:100vh;height:100dvh;width:264px;max-width:86vw;z-index:90;
+      box-shadow:24px 0 48px rgba(0,0,0,.35)}
+    .wp-scrim{display:block;position:fixed;inset:0;background:rgba(10,10,14,.52);z-index:89;opacity:0;pointer-events:none;transition:opacity .26s ease}
+    .wp-scrim.show{opacity:1;pointer-events:auto}
+    .wp-topbar{padding:11px 14px;gap:10px}
+    .wp-topbar h2{font-size:18px}
+    .wp-topbar .wp-sub{font-size:12.5px}
+    .wp-topbar .wp-status{display:none}
+    .wp-topbar .wp-top-site{display:none}
+    .wp-content{padding:16px 14px calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #view-admin .kpis,#view-staff .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+    #view-admin .toolbar,#view-staff .toolbar{padding:10px}
+  }
+
+  /* ================= PANEL TIDINESS: aligned cards, lists, forms, buttons =================
+     Everything inside the panels sits on one consistent grid: equal gaps,
+     numbers in aligned columns, action rows on one baseline, form fields
+     in even columns, section headings with the same rhythm everywhere. */
+  #view-admin .wp-content>div:not(.kpis),#view-staff .wp-content>div:not(.kpis){margin:0}
+  #view-admin .wp-content h3,#view-staff .wp-content h3{margin:22px 0 12px}
+  #view-admin .wp-content h3:first-child,#view-staff .wp-content h3:first-child{margin-top:2px}
+  /* list cards: same padding, same internal rhythm, no ragged edges */
+  #view-admin .item,#view-staff .item{padding:16px 18px;margin-bottom:10px}
+  #view-admin .item .top,#view-staff .item .top{align-items:flex-start;gap:10px}
+  #view-admin .item h4,#view-staff .item h4{line-height:1.3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #view-admin .item h4 .badge,#view-staff .item h4 .badge{flex:none}
+  #view-admin .item .meta,#view-staff .item .meta{margin-top:3px;line-height:1.45}
+  /* the numbers row (cost / price / profit / stock) as aligned mini-columns */
+  #view-admin .item .nums,#view-staff .item .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+    gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  #view-admin .item .nums span,#view-staff .item .nums span{display:flex;flex-direction:column;gap:0;line-height:1.35;font-size:13px;color:var(--muted)}
+  #view-admin .item .nums b,#view-staff .item .nums b{font-size:15.5px;color:var(--ink);line-height:1.3}
+  #view-admin .item .nums .profit-pos,#view-staff .item .nums .profit-pos{color:var(--green)}
+  #view-admin .item .nums span .badge,#view-staff .item .nums span .badge{align-self:flex-start}
+  /* action rows: buttons on one line, same height, aligned to the start */
+  #view-admin .item .acts,#view-staff .item .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  #view-admin .item .acts .btn,#view-staff .item .acts .btn{min-height:38px;padding:8px 14px;font-size:13.5px;border-radius:9px}
+  /* toolbars: search grows, filters share one height, button sits on the same row */
+  #view-admin .toolbar,#view-staff .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  #view-admin .toolbar input[type="search"],#view-staff .toolbar input[type="search"]{flex:1 1 220px;min-height:44px}
+  #view-admin .toolbar select,#view-staff .toolbar select{min-height:44px}
+  #view-admin .toolbar .btn,#view-staff .toolbar .btn{min-height:44px;margin-left:auto}
+  /* forms inside panels and modals: even two-column grid, labels aligned */
+  #view-admin .form-grid,#view-staff .form-grid,.modal .form-grid{gap:0 14px}
+  #view-admin form .field,#view-staff form .field,.modal form .field{margin-bottom:13px}
+  #view-admin form label,#view-staff form label,.modal form label{line-height:1.3}
+  #view-admin .item form .acts,#view-staff .item form .acts{margin-top:2px}
+  /* KPI cards: label, value and sub stacked on the same baseline grid */
+  #view-admin .kpi,#view-staff .kpi{display:flex;flex-direction:column;justify-content:flex-start;min-height:92px}
+  #view-admin .kpi .k-value,#view-staff .kpi .k-value{line-height:1.15}
+  #view-admin .kpi .k-sub,#view-staff .kpi .k-sub{margin-top:auto;padding-top:4px}
+  /* empty states line up with the cards above them */
+  #view-admin .empty,#view-staff .empty{padding:26px 18px;border-radius:10px;margin-bottom:10px}
+  /* staff repair status row stays on one aligned line */
+  #view-staff .item .acts select{min-height:38px}
+  @media(max-width:640px){
+    #view-admin .item,#view-staff .item{padding:13px 14px}
+    #view-admin .item .nums,#view-staff .item .nums{grid-template-columns:1fr 1fr;gap:6px 10px}
+    #view-admin .toolbar .btn,#view-staff .toolbar .btn{margin-left:0}
+    #view-admin .kpi,#view-staff .kpi{min-height:0}
   }
 </style>
 </head>
@@ -804,30 +1058,56 @@
 </div></div>
 
 <!-- ================= ADMIN PANEL ================= -->
-<div id="view-admin" class="hidden"><div class="wrap" style="padding:26px 18px 60px">
-  <div class="admin-head">
-    <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
-    <h2 style="margin:0;font-size:24px" data-i18n="adm_h">Pannello di gestione</h2>
-    <span class="badge in" data-i18n="role_admin">Admin</span>
-    <span id="adminUserEmail" style="color:var(--muted);font-size:14.5px"></span>
-    <span style="flex:1"></span>
-    <button class="btn btn-ghost btn-sm" id="exportInvBtn" data-i18n="exp_inv">Esporta inventario CSV</button>
-    <button class="btn btn-ghost btn-sm" id="exportSalesBtn" data-i18n="exp_sales">Esporta vendite CSV</button>
-    <button class="btn btn-black btn-sm" id="logoutBtn" data-i18n="logout">Esci</button>
-  </div>
-
+<div id="view-admin" class="hidden"><div class="wp-shell">
+  <aside class="wp-sidebar" id="adminSidebar" aria-label="Menu admin">
+    <div class="wp-brand">
+      <div class="wb-name">IFIX TUSCANIA</div>
+      <div class="wb-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></div>
+      <div class="wb-panel" data-i18n="adm_h">Pannello di gestione</div>
+    </div>
+    <div class="wp-user">
+      <span class="wp-avatar" aria-hidden="true">A</span>
+      <span class="wu-meta">
+        <span class="wu-email" id="adminUserEmail"></span>
+        <span class="wu-role" data-i18n="role_admin">Admin</span>
+      </span>
+    </div>
+    <nav class="wp-menu" role="tablist" aria-label="Sezioni del pannello">
+      <div class="wp-group" data-i18n="wp_grp_main">Principale</div>
+      <button type="button" class="tab wp-item active" data-tab="dashboard" title="Dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span class="wp-item-label" data-i18n="tab_dash">Dashboard</span></button>
+      <div class="wp-group" data-i18n="wp_grp_shop">Negozio</div>
+      <button type="button" class="tab wp-item" data-tab="inventory" title="Inventario"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span class="wp-item-label" data-i18n="tab_inv">Inventario</span><span class="wp-count alert hidden" data-badge="stock">0</span></button>
+      <button type="button" class="tab wp-item" data-tab="orders" title="Ordini"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="wp-item-label" data-i18n="tab_orders">Ordini</span><span class="wp-count hidden" data-badge="orders">0</span></button>
+      <button type="button" class="tab wp-item" data-tab="sales" title="Vendite"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span class="wp-item-label" data-i18n="tab_sales">Vendite</span></button>
+      <div class="wp-group" data-i18n="wp_grp_service">Assistenza e magazzino</div>
+      <button type="button" class="tab wp-item" data-tab="repairs" title="Riparazioni"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.9 4.9 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a4.9 4.9 0 0 0 6.4-6.4l-3.7 3.7-2.1-.7-.7-2.1 3.5-3.9z"/></svg><span class="wp-item-label" data-i18n="tab_rep">Riparazioni</span><span class="wp-count hidden" data-badge="repairs">0</span></button>
+      <button type="button" class="tab wp-item" data-tab="movements" title="Movimenti stock"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span class="wp-item-label" data-i18n="tab_mov">Movimenti stock</span></button>
+      <div class="wp-group" data-i18n="wp_grp_manage">Gestione</div>
+      <button type="button" class="tab wp-item" data-tab="users" title="Utenti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M17.6 15.4c2 .7 3.4 2.3 3.9 4.6"/></svg><span class="wp-item-label" data-i18n="tab_users">Utenti</span></button>
+      <button type="button" class="tab wp-item" data-tab="settings" title="Impostazioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.5a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.5a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg><span class="wp-item-label" data-i18n="tab_set">Impostazioni</span></button>
+    </nav>
+    <div class="wp-sidebar-foot">
+      <button type="button" class="wp-foot-btn wp-collapse-btn" id="adminCollapseBtn" aria-controls="adminSidebar" title="Comprimi / Espandi menu"><svg viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5"/><path d="M18 7l-5 5 5 5"/></svg><span class="wp-foot-label" data-i18n="wp_collapse_toggle">Comprimi / Espandi menu</span></button>
+      <button type="button" class="wp-foot-btn" id="exportInvBtn" title="Esporta inventario CSV"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span class="wp-foot-label" data-i18n="exp_inv">Esporta inventario CSV</span></button>
+      <button type="button" class="wp-foot-btn" id="exportSalesBtn" title="Esporta vendite CSV"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span class="wp-foot-label" data-i18n="exp_sales">Esporta vendite CSV</span></button>
+      <a class="wp-foot-btn" href="./" data-page="view-public" title="Vedi il sito"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span class="wp-foot-label" data-i18n="wp_view_site">Vedi il sito</span></a>
+      <button type="button" class="wp-foot-btn" id="logoutBtn" title="Esci"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="wp-foot-label" data-i18n="logout">Esci</span></button>
+    </div>
+  </aside>
+  <div class="wp-scrim" id="adminScrim"></div>
+  <div class="wp-main">
+    <header class="wp-topbar">
+      <button type="button" class="wp-menu-btn" id="adminMenuToggle" aria-label="Comprimi / Espandi menu" aria-controls="adminSidebar" aria-expanded="true" title="Comprimi / Espandi menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></button>
+      <div style="min-width:0">
+        <h2 id="adminPageTitle" data-i18n="tab_dash">Dashboard</h2>
+        <p class="wp-sub" id="adminPageSub" data-i18n="wp_sub_dashboard">Panoramica del negozio: vendite, stock e riparazioni in corso.</p>
+      </div>
+      <span style="flex:1"></span>
+      <span class="wp-status"><span class="wp-dot"></span><span data-i18n="wp_online">Negozio attivo</span></span>
+      <a class="btn btn-ghost btn-sm wp-top-site" href="./" data-page="view-public" data-i18n="wp_view_site">Vedi il sito</a>
+    </header>
+    <div class="wp-content">
   <div class="kpis" id="kpis"></div>
-
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-tab="dashboard" data-i18n="tab_dash">Dashboard</button>
-    <button class="tab" data-tab="inventory" data-i18n="tab_inv">Inventario</button>
-    <button class="tab" data-tab="sales" data-i18n="tab_sales">Vendite</button>
-    <button class="tab" data-tab="repairs" data-i18n="tab_rep">Riparazioni</button>
-    <button class="tab" data-tab="movements" data-i18n="tab_mov">Movimenti stock</button>
-    <button class="tab" data-tab="orders" data-i18n="tab_orders">Ordini</button>
-    <button class="tab" data-tab="users" data-i18n="tab_users">Utenti</button>
-    <button class="tab" data-tab="settings" data-i18n="tab_set">Impostazioni</button>
-  </div>
 
   <!-- DASHBOARD TAB -->
   <div id="tab-dashboard">
@@ -931,27 +1211,53 @@
       </div>
     </div>
   </div>
+    </div>
+  </div>
 </div></div>
 
 <!-- ================= STAFF PANEL (#/staff — hidden, limited access) ================= -->
-<div id="view-staff" class="hidden"><div class="wrap" style="padding:26px 18px 60px">
-  <div class="admin-head">
-    <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
-    <h2 style="margin:0;font-size:24px" data-i18n="staff_h">Pannello Staff</h2>
-    <span class="badge low" data-i18n="role_staff">Staff</span>
-    <span id="staffUserEmail" style="color:var(--muted);font-size:14.5px"></span>
-    <span style="flex:1"></span>
-    <button class="btn btn-black btn-sm" id="staffLogoutBtn" data-i18n="logout">Esci</button>
-  </div>
-
+<div id="view-staff" class="hidden"><div class="wp-shell">
+  <aside class="wp-sidebar" id="staffSidebar" aria-label="Menu staff">
+    <div class="wp-brand">
+      <div class="wb-name">IFIX TUSCANIA</div>
+      <div class="wb-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></div>
+      <div class="wb-panel" data-i18n="staff_h">Pannello Staff</div>
+    </div>
+    <div class="wp-user">
+      <span class="wp-avatar" aria-hidden="true">S</span>
+      <span class="wu-meta">
+        <span class="wu-email" id="staffUserEmail"></span>
+        <span class="wu-role" data-i18n="role_staff">Staff</span>
+      </span>
+    </div>
+    <nav class="wp-menu" role="tablist" aria-label="Sezioni del pannello staff">
+      <div class="wp-group" data-i18n="wp_grp_shop">Negozio</div>
+      <button type="button" class="tab wp-item active" data-stab="inventory" title="Inventario"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span class="wp-item-label" data-i18n="tab_inv">Inventario</span><span class="wp-count alert hidden" data-badge="stock">0</span></button>
+      <button type="button" class="tab wp-item" data-stab="orders" title="Ordini"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="wp-item-label" data-i18n="tab_orders">Ordini</span><span class="wp-count hidden" data-badge="orders">0</span></button>
+      <button type="button" class="tab wp-item" data-stab="sales" title="Vendite"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span class="wp-item-label" data-i18n="tab_sales">Vendite</span></button>
+      <div class="wp-group" data-i18n="wp_grp_service">Assistenza e magazzino</div>
+      <button type="button" class="tab wp-item" data-stab="repairs" title="Riparazioni"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.9 4.9 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a4.9 4.9 0 0 0 6.4-6.4l-3.7 3.7-2.1-.7-.7-2.1 3.5-3.9z"/></svg><span class="wp-item-label" data-i18n="tab_rep">Riparazioni</span><span class="wp-count hidden" data-badge="repairs">0</span></button>
+    </nav>
+    <div class="wp-sidebar-foot">
+      <button type="button" class="wp-foot-btn wp-collapse-btn" id="staffCollapseBtn" aria-controls="staffSidebar" title="Comprimi / Espandi menu"><svg viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5"/><path d="M18 7l-5 5 5 5"/></svg><span class="wp-foot-label" data-i18n="wp_collapse_toggle">Comprimi / Espandi menu</span></button>
+      <a class="wp-foot-btn" href="./" data-page="view-public" title="Vedi il sito"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span class="wp-foot-label" data-i18n="wp_view_site">Vedi il sito</span></a>
+      <button type="button" class="wp-foot-btn" id="staffLogoutBtn" title="Esci"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="wp-foot-label" data-i18n="logout">Esci</span></button>
+    </div>
+  </aside>
+  <div class="wp-scrim" id="staffScrim"></div>
+  <div class="wp-main">
+    <header class="wp-topbar">
+      <button type="button" class="wp-menu-btn" id="staffMenuToggle" aria-label="Comprimi / Espandi menu" aria-controls="staffSidebar" aria-expanded="true" title="Comprimi / Espandi menu"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></button>
+      <div style="min-width:0">
+        <h2 id="staffPageTitle" data-i18n="tab_inv">Inventario</h2>
+        <p class="wp-sub" id="staffPageSub" data-i18n="wp_sub_staff_inventory">Prodotti e stock disponibili in negozio.</p>
+      </div>
+      <span style="flex:1"></span>
+      <span class="wp-status"><span class="wp-dot"></span><span data-i18n="wp_online">Negozio attivo</span></span>
+      <a class="btn btn-ghost btn-sm wp-top-site" href="./" data-page="view-public" data-i18n="wp_view_site">Vedi il sito</a>
+    </header>
+    <div class="wp-content">
   <div class="kpis" id="staffKpis"></div>
-
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-stab="inventory" data-i18n="tab_inv">Inventario</button>
-    <button class="tab" data-stab="sales" data-i18n="tab_sales">Vendite</button>
-    <button class="tab" data-stab="repairs" data-i18n="tab_rep">Riparazioni</button>
-    <button class="tab" data-stab="orders" data-i18n="tab_orders">Ordini</button>
-  </div>
 
   <div id="stab-inventory">
     <div class="toolbar">
@@ -986,6 +1292,8 @@
   </div>
 
   <div id="stab-orders" class="hidden"><div id="staffOrdersList"></div></div>
+    </div>
+  </div>
 </div></div>
 </main>
 
@@ -1159,6 +1467,9 @@ login_h:"Pannello Admin",login_p:"Gestione inventario, vendite e riparazioni. Ac
 set_pw_h:"Password di accesso",set_pw_p:"La password è salvata solo in questo browser, come impronta crittografica (hash): non lascia mai il dispositivo. Cambiala qui quando vuoi.",set_pw_btn:"Aggiorna password",
 adm_h:"Pannello di gestione",exp_inv:"Esporta inventario CSV",exp_sales:"Esporta vendite CSV",exp_all:"Scarica backup completo (JSON)",logout:"Esci",
 tab_dash:"Dashboard",tab_inv:"Inventario",tab_sales:"Vendite",tab_rep:"Riparazioni",tab_mov:"Movimenti stock",tab_set:"Impostazioni",
+wp_grp_main:"Principale",wp_grp_shop:"Negozio",wp_grp_service:"Assistenza e magazzino",wp_grp_manage:"Gestione",wp_view_site:"Vedi il sito",wp_online:"Negozio attivo",wp_collapse_toggle:"Comprimi / Espandi menu",
+wp_sub_dashboard:"Panoramica del negozio: vendite, stock e riparazioni in corso.",wp_sub_inventory:"Catalogo completo: prezzi, costi, stock e fornitori.",wp_sub_sales:"Tutte le vendite registrate, in negozio e dal sito.",wp_sub_repairs:"Pratiche di riparazione e aggiornamento degli stati.",wp_sub_movements:"Carichi, scarichi e rettifiche di magazzino.",wp_sub_orders:"Ordini inviati dai clienti tramite il sito.",wp_sub_users:"Account di accesso al pannello: admin e staff.",wp_sub_settings:"Password, dati salvati nel browser ed esportazioni.",
+wp_sub_staff_inventory:"Prodotti e stock disponibili in negozio.",wp_sub_staff_sales:"Vendite registrate dallo staff e dall'admin.",wp_sub_staff_repairs:"Aggiorna lo stato delle riparazioni dei clienti.",wp_sub_staff_orders:"Ordini ricevuti dal sito.",
 dash_low_h:"⚠ Prodotti in esaurimento / finiti",dash_recent_sales:"Ultime vendite",dash_recent_rep:"Riparazioni in corso",
 add_product:"+ Aggiungi prodotto",add_sale:"+ Registra vendita",add_repair:"+ Nuova riparazione",st_all:"Tutti gli stati",st_in:"Disponibile",st_low:"In esaurimento",st_out:"Esaurito",
 pm_add:"Aggiungi prodotto",pm_edit:"Modifica prodotto",pf_name:"Nome prodotto *",pf_name2:"Prodotto *",pf_sku:"Codice",pf_cat:"Categoria *",pf_brand:"Marca",pf_model:"Modello",pf_supplier:"Fornitore",pf_cost:"Costo di acquisto (€) *",pf_price:"Prezzo di vendita (€, IVA incl.) *",pf_stock:"Quantità in stock *",pf_min:"Livello minimo di stock",pf_loc:"Posizione / scaffale",pf_photo:"Foto (URL, facoltativo)",pf_desc:"Descrizione",save:"Salva",cancel:"Annulla",
@@ -1204,6 +1515,9 @@ login_h:"Admin Panel",login_p:"Inventory, sales and repairs management. Log in w
 set_pw_h:"Access password",set_pw_p:"The password is stored only in this browser, as a cryptographic hash: it never leaves the device. Change it here any time.",set_pw_btn:"Update password",
 adm_h:"Management panel",exp_inv:"Export inventory CSV",exp_sales:"Export sales CSV",exp_all:"Download full backup (JSON)",logout:"Log out",
 tab_dash:"Dashboard",tab_inv:"Inventory",tab_sales:"Sales",tab_rep:"Repairs",tab_mov:"Stock movements",tab_set:"Settings",
+wp_grp_main:"Main",wp_grp_shop:"Shop",wp_grp_service:"Service & stock",wp_grp_manage:"Management",wp_view_site:"View site",wp_online:"Shop active",wp_collapse_toggle:"Collapse / Expand menu",
+wp_sub_dashboard:"Shop overview: sales, stock and repairs in progress.",wp_sub_inventory:"Full catalogue: prices, costs, stock and suppliers.",wp_sub_sales:"All recorded sales, in store and from the site.",wp_sub_repairs:"Repair jobs and status updates.",wp_sub_movements:"Stock in, stock out and inventory adjustments.",wp_sub_orders:"Orders sent by customers through the site.",wp_sub_users:"Panel login accounts: admin and staff.",wp_sub_settings:"Password, browser-stored data and exports.",
+wp_sub_staff_inventory:"Products and stock available in store.",wp_sub_staff_sales:"Sales recorded by staff and admin.",wp_sub_staff_repairs:"Update the status of customer repairs.",wp_sub_staff_orders:"Orders received from the site.",
 dash_low_h:"⚠ Low-stock / out-of-stock products",dash_recent_sales:"Latest sales",dash_recent_rep:"Repairs in progress",
 add_product:"+ Add product",add_sale:"+ Record sale",add_repair:"+ New repair",st_all:"All statuses",st_in:"In stock",st_low:"Low stock",st_out:"Out of stock",
 pm_add:"Add product",pm_edit:"Edit product",pf_name:"Product name *",pf_name2:"Product *",pf_sku:"Code",pf_cat:"Category *",pf_brand:"Brand",pf_model:"Model",pf_supplier:"Supplier",pf_cost:"Purchase cost (€) *",pf_price:"Selling price (€, VAT incl.) *",pf_stock:"Stock quantity *",pf_min:"Minimum stock level",pf_loc:"Shelf / location",pf_photo:"Photo (URL, optional)",pf_desc:"Description",save:"Save",cancel:"Cancel",
@@ -1485,6 +1799,7 @@ function showView(id,skipScroll){
   VIEWS.forEach(function(v){ document.getElementById(v).classList.toggle("hidden", v!==id); });
   if(!skipScroll) window.scrollTo({top:0});
   document.querySelector("footer.site").style.display = (id==="view-admin"||id==="view-staff")? "none":"";
+  var _hd=document.querySelector("header.site"); if(_hd) _hd.style.display = (id==="view-admin"||id==="view-staff")? "none":"";
   var mb=document.getElementById("mobileBar"); if(mb) mb.classList.toggle("hidden", PAGE_VIEWS.indexOf(id)<0);
   var nav=document.getElementById("mainNav"); if(nav) nav.classList.remove("open");
   var tg=document.getElementById("menuToggle"); if(tg) tg.setAttribute("aria-expanded","false");
@@ -1664,6 +1979,95 @@ document.querySelectorAll("#view-admin .tab").forEach(function(tab){
   });
 });
 
+/* ==================== WP-STYLE SIDEBAR NAVIGATION ====================
+   Keeps the topbar title/subtitle in sync with the open section, shows
+   the KPI strip only on the Dashboard (like WooCommerce), updates the
+   count badges on the menu items, and drives the mobile drawer. */
+var currentAdminTab="dashboard", currentStaffTab="inventory";
+var WP_TABS={dashboard:"tab_dash",inventory:"tab_inv",sales:"tab_sales",repairs:"tab_rep",movements:"tab_mov",orders:"tab_orders",users:"tab_users",settings:"tab_set"};
+var WP_SUBS={dashboard:"wp_sub_dashboard",inventory:"wp_sub_inventory",sales:"wp_sub_sales",repairs:"wp_sub_repairs",movements:"wp_sub_movements",orders:"wp_sub_orders",users:"wp_sub_users",settings:"wp_sub_settings"};
+var WP_STAFF_SUBS={inventory:"wp_sub_staff_inventory",sales:"wp_sub_staff_sales",repairs:"wp_sub_staff_repairs",orders:"wp_sub_staff_orders"};
+function wpCloseSidebars(){
+  /* closes only the phone overlay expansion; a desktop collapse choice
+     (.sb-collapsed) is the user's and stays untouched */
+  ["adminSidebar","staffSidebar"].forEach(function(id){ var s=document.getElementById(id); if(s){ s.classList.remove("open"); s.classList.remove("sb-expanded"); } });
+  document.querySelectorAll(".wp-scrim").forEach(function(s){ s.classList.remove("show"); });
+  wpSyncToggleAria();
+}
+function wpLabelsVisible(bar){
+  if(!bar) return true;
+  if(window.matchMedia("(max-width:640px)").matches) return bar.classList.contains("sb-expanded");
+  return !bar.classList.contains("sb-collapsed");
+}
+function wpSyncToggleAria(){
+  [["adminSidebar","adminMenuToggle"],["staffSidebar","staffMenuToggle"]].forEach(function(pair){
+    var bar=document.getElementById(pair[0]), btn=document.getElementById(pair[1]);
+    if(btn) btn.setAttribute("aria-expanded", wpLabelsVisible(bar)?"true":"false");
+  });
+}
+function wpSyncAdmin(tab,keepDrawer){
+  currentAdminTab=tab||"dashboard";
+  var tt=document.getElementById("adminPageTitle"); if(tt&&WP_TABS[currentAdminTab]) tt.textContent=t(WP_TABS[currentAdminTab]);
+  var st=document.getElementById("adminPageSub"); if(st&&WP_SUBS[currentAdminTab]) st.textContent=t(WP_SUBS[currentAdminTab]);
+  var kp=document.getElementById("kpis"); if(kp) kp.style.display= currentAdminTab==="dashboard"? "" : "none";
+  if(!keepDrawer) wpCloseSidebars();
+}
+function wpSyncStaff(tab,keepDrawer){
+  currentStaffTab=tab||"inventory";
+  var tt=document.getElementById("staffPageTitle"); if(tt&&WP_TABS[currentStaffTab]) tt.textContent=t(WP_TABS[currentStaffTab]);
+  var st=document.getElementById("staffPageSub"); if(st&&WP_STAFF_SUBS[currentStaffTab]) st.textContent=t(WP_STAFF_SUBS[currentStaffTab]);
+  if(!keepDrawer) wpCloseSidebars();
+}
+function wpSetBadge(scope,name,val,isAlert){
+  var root=document.querySelector(scope); if(!root) return;
+  root.querySelectorAll('[data-badge="'+name+'"]').forEach(function(b){
+    b.textContent=val; b.classList.toggle("hidden", !(val>0)); b.classList.toggle("alert", !!isAlert);
+  });
+}
+function updateWpBadges(){
+  var lowOut=0, openRep=0;
+  DB.products.forEach(function(p){ if(stockStatus(p)!=="in") lowOut++; });
+  DB.repairs.forEach(function(r){ if(r.status!=="consegnato") openRep++; });
+  var ords=0; try{ ords=allOrders().length; }catch(e){}
+  wpSetBadge("#view-admin","stock",lowOut,lowOut>0);
+  wpSetBadge("#view-admin","repairs",openRep,false);
+  wpSetBadge("#view-admin","orders",ords,false);
+  wpSetBadge("#view-staff","stock",lowOut,lowOut>0);
+  wpSetBadge("#view-staff","repairs",openRep,false);
+  wpSetBadge("#view-staff","orders",ords,false);
+  wpSyncAdmin(currentAdminTab,true);
+  wpSyncStaff(currentStaffTab,true);
+}
+document.querySelectorAll("#view-admin .wp-item").forEach(function(b){ b.addEventListener("click",function(){ wpSyncAdmin(b.getAttribute("data-tab")); }); });
+document.querySelectorAll("#view-staff .wp-item").forEach(function(b){ b.addEventListener("click",function(){ wpSyncStaff(b.getAttribute("data-stab")); }); });
+function wpToggleSidebar(barId,scrimId){
+  var bar=document.getElementById(barId); if(!bar) return;
+  var scrim=document.getElementById(scrimId);
+  if(window.matchMedia("(max-width:640px)").matches){
+    /* phone: rail (icons only) <-> expanded overlay with names */
+    var exp=bar.classList.toggle("sb-expanded");
+    bar.classList.remove("sb-collapsed");
+    if(scrim) scrim.classList.toggle("show",exp);
+  }else{
+    /* desktop/tablet: expanded (icon + name) <-> collapsed (icons only) */
+    bar.classList.toggle("sb-collapsed");
+    bar.classList.remove("sb-expanded");
+    if(scrim) scrim.classList.remove("show");
+  }
+  wpSyncToggleAria();
+}
+function wpBindToggle(btnId,barId,scrimId){
+  var btn=document.getElementById(btnId);
+  if(!btn) return;
+  btn.addEventListener("click",function(){ wpToggleSidebar(barId,scrimId); });
+}
+wpBindToggle("adminMenuToggle","adminSidebar","adminScrim");
+wpBindToggle("adminCollapseBtn","adminSidebar","adminScrim");
+wpBindToggle("staffMenuToggle","staffSidebar","staffScrim");
+wpBindToggle("staffCollapseBtn","staffSidebar","staffScrim");
+wpSyncToggleAria();
+document.querySelectorAll(".wp-scrim").forEach(function(s){ s.addEventListener("click",wpCloseSidebars); });
+
 /* ==================== ADMIN: COMPUTATIONS ==================== */
 function isToday(dstr){ var d=new Date(dstr), n=new Date(); return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate(); }
 function isThisMonth(dstr){ var d=new Date(dstr), n=new Date(); return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth(); }
@@ -1698,7 +2102,7 @@ function renderAdmin(){
   document.getElementById("dashSalesList").innerHTML= recentSales.length? recentSales.map(saleItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
   var openReps=DB.repairs.filter(function(r){ return r.status!=="consegnato"; });
   document.getElementById("dashRepList").innerHTML= openReps.length? openReps.map(repairItemHTML).join("") : '<div class="empty">'+t("no_items")+'</div>';
-  renderInventory(); renderSales(); renderRepairs(); renderMovements(); renderUsers(); renderOrdersInto(document.getElementById("admOrdersList")); renderPublic();
+  renderInventory(); renderSales(); renderRepairs(); renderMovements(); renderUsers(); renderOrdersInto(document.getElementById("admOrdersList")); renderPublic(); updateWpBadges();
 }
 function badgeFor(p){ var s=stockStatus(p); return s==="in"? '<span class="badge in">'+t("in_stock")+'</span>' : s==="low"? '<span class="badge low">'+t("low_stock")+'</span>' : '<span class="badge out">'+t("out_stock")+'</span>'; }
 function prodItemHTML(p){
@@ -1830,7 +2234,7 @@ function renderStaff(){
   var st=stats();
   var kpis=[[t("k_products"),st.count],[t("k_units"),st.units],[t("k_today"),fmt(st.sToday)],[t("k_total_sales"),fmt(st.sTot)]];
   document.getElementById("staffKpis").innerHTML=kpis.map(function(k){ return '<div class="kpi"><div class="k-label">'+k[0]+'</div><div class="k-value">'+k[1]+'</div></div>'; }).join("");
-  renderStaffInventory(); renderStaffSales(); renderStaffRepairs(); renderOrdersInto(document.getElementById("staffOrdersList")); renderPublic();
+  renderStaffInventory(); renderStaffSales(); renderStaffRepairs(); renderOrdersInto(document.getElementById("staffOrdersList")); renderPublic(); updateWpBadges();
 }
 function staffProdItemHTML(p){
   var s2=stockStatus(p);
