@@ -951,6 +951,7 @@
         <div class="field"><label for="clPw" data-i18n="acct_pw">Password *</label><input type="password" id="clPw" required autocomplete="current-password" /></div>
         <p id="clErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="acct_err_login">Email o password errati. Riprova.</p>
         <button type="submit" class="btn btn-orange" style="width:100%" data-i18n="acct_login_btn">Accedi</button>
+        <p style="margin-top:12px"><button type="button" id="custRecover" class="btn btn-ghost btn-sm" data-i18n="login_recover">Password dimenticata?</button></p>
       </form>
       <form id="custRegForm" class="hidden">
         <div class="field"><label for="crName" data-i18n="acct_name">Nome e cognome *</label><input type="text" id="crName" required autocomplete="name" /></div>
@@ -960,7 +961,7 @@
         <p id="crErr" class="hidden" style="color:var(--red);font-weight:700"></p>
         <button type="submit" class="btn btn-orange" style="width:100%" data-i18n="acct_reg_btn">Crea account</button>
       </form>
-      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="acct_note">Demo: l'account è salvato solo in questo browser (nessuna email di verifica viene inviata). È l'accesso riservato ai clienti.</p>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="acct_note">Account online: ti invieremo un'email per confermare l'indirizzo. Carrello e ordini restano salvati nel tuo account, su qualsiasi dispositivo.</p>
     </div>
   </div>
   <div id="acctDash" class="hidden">
@@ -979,38 +980,38 @@
 <div id="view-privacy" class="legal hidden"><div class="wrap" style="padding:36px 18px 50px">
   <button class="btn btn-ghost btn-sm" data-back data-i18n="back">← Torna al sito</button>
   <div data-legal-it>
-    <h2>Informativa Privacy</h2><p class="updated">Ultimo aggiornamento: 9 dicembre 2026</p>
+    <h2>Informativa Privacy</h2><p class="updated">Ultimo aggiornamento: 26 dicembre 2026</p>
     <h3>1. Titolare del trattamento</h3><p>IFIX Tuscania, Via Tarquinia N.101, 01017 Tuscania (VT), Italia — Tel. +39 350 923 9809 — Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="305956594844454353515e595170575d51595c1e535f5d">[email&#160;protected]</a> — P.IVA: 02517060568.</p>
-    <h3>2. Dati che raccogliamo</h3><p>Questo sito non raccoglie dati personali in modo automatico e non usa strumenti di tracciamento senza il tuo consenso. Se ci contatti tramite WhatsApp, telefono o email, trattiamo nome, numero di telefono e contenuto del messaggio solo per rispondere alla tua richiesta. I dati del pannello di amministrazione (inventario, vendite, riparazioni) e gli eventuali account cliente (nome, email, carrello e ordini) sono salvati solo nel browser del dispositivo (localStorage) e non vengono trasmessi a terzi.</p>
+    <h3>2. Dati che raccogliamo</h3><p>Questo sito non raccoglie dati personali in modo automatico e non usa strumenti di tracciamento senza il tuo consenso. Se ci contatti tramite WhatsApp, telefono o email, trattiamo nome, numero di telefono e contenuto del messaggio solo per rispondere alla tua richiesta. I dati del pannello di amministrazione (inventario, vendite, riparazioni), gli account cliente (nome, email, telefono, carrello e ordini) e gli ordini inviati dal sito sono salvati online su Supabase, il nostro fornitore di database e autenticazione, protetti da accesso con password e regole di accesso per ruolo. Nel browser restano solo lingua, preferenze cookie, carrello ospite e una copia tecnica per velocizzare il sito.</p>
     <h3>3. Base giuridica e finalità</h3><p>Il trattamento avviene per eseguire misure precontrattuali o contrattuali su tua richiesta (art. 6 GDPR) e, dove richiesto, con il tuo consenso, revocabile in qualsiasi momento.</p>
-    <h3>4. Conservazione</h3><p>I messaggi di contatto sono conservati per il tempo necessario a gestire la richiesta e gli obblighi di legge. I dati nel browser possono essere cancellati in qualsiasi momento dal pannello Admin (Impostazioni → Cancella tutti i dati).</p>
+    <h3>4. Conservazione</h3><p>I messaggi di contatto sono conservati per il tempo necessario a gestire la richiesta e gli obblighi di legge. I dati online sono conservati finché servono a gestire negozio, account e ordini; puoi chiederne la cancellazione in qualsiasi momento scrivendoci.</p>
     <h3>5. I tuoi diritti</h3><p>Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei dati, e di reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it). Per esercitarli scrivi a <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e78e818e9f9392948486898e86a7808a868e8bc984888a">[email&#160;protected]</a>.</p>
-    <h3>6. Servizi esterni</h3><p>I link a Google Maps e WhatsApp portano a servizi di terzi con proprie informative privacy. Questo sito non incorpora contenuti esterni di tracciamento.</p>
+    <h3>6. Servizi esterni</h3><p>Per database e accessi usiamo Supabase; i link a Google Maps e WhatsApp portano a servizi di terzi con proprie informative privacy. Questo sito non incorpora contenuti esterni di tracciamento.</p>
   </div>
   <div data-legal-en class="hidden">
-    <h2>Privacy Policy</h2><p class="updated">Last updated: 9 December 2026</p>
+    <h2>Privacy Policy</h2><p class="updated">Last updated: 26 December 2026</p>
     <h3>1. Data controller</h3><p>IFIX Tuscania, Via Tarquinia N.101, 01017 Tuscania (VT), Italy — Tel. +39 350 923 9809 — Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="305956594844454353515e595170575d51595c1e535f5d">[email&#160;protected]</a> — VAT no.: 02517060568.</p>
-    <h3>2. Data we collect</h3><p>This site does not automatically collect personal data and does not use tracking tools without your consent. If you contact us via WhatsApp, phone or email, we process your name, phone number and message content only to answer your request. Admin panel data (inventory, sales, repairs) and any customer accounts (name, email, cart and orders) are stored only in the device's browser (localStorage) and are never sent to third parties.</p>
+    <h3>2. Data we collect</h3><p>This site does not automatically collect personal data and does not use tracking tools without your consent. If you contact us via WhatsApp, phone or email, we process your name, phone number and message content only to answer your request. Admin panel data (inventory, sales, repairs), customer accounts (name, email, phone, cart and orders) and orders placed through the site are stored online with Supabase, our database and authentication provider, protected by password sign-in and role-based access rules. Only language, cookie preferences, the guest cart and a technical copy that speeds up the site stay in the browser.</p>
     <h3>3. Legal basis and purposes</h3><p>Processing is carried out to take steps at your request before or under a contract (Art. 6 GDPR) and, where required, with your consent, which you may withdraw at any time.</p>
-    <h3>4. Retention</h3><p>Contact messages are kept only as long as needed to handle the request and meet legal duties. Browser-stored data can be deleted at any time from the Admin panel (Settings → Delete all data).</p>
+    <h3>4. Retention</h3><p>Contact messages are kept only as long as needed to handle the request and meet legal duties. Online data is kept while needed to run the shop, accounts and orders; you may ask us to delete it at any time by writing to us.</p>
     <h3>5. Your rights</h3><p>You have the right of access, rectification, erasure, restriction, objection and data portability, and the right to complain to the Italian Data Protection Authority (www.garanteprivacy.it). To exercise your rights write to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e777877666a6b6d7d7f70777f5e79737f7772307d7173">[email&#160;protected]</a>.</p>
-    <h3>6. External services</h3><p>Links to Google Maps and WhatsApp lead to third-party services with their own privacy policies. This site embeds no external tracking content.</p>
+    <h3>6. External services</h3><p>We use Supabase for database and sign-in; links to Google Maps and WhatsApp lead to third-party services with their own privacy policies. This site embeds no external tracking content.</p>
   </div>
 </div></div>
 
 <div id="view-cookie" class="legal hidden"><div class="wrap" style="padding:36px 18px 50px">
   <button class="btn btn-ghost btn-sm" data-back data-i18n="back">← Torna al sito</button>
   <div data-legal-it>
-    <h2>Cookie Policy</h2><p class="updated">Ultimo aggiornamento: 9 dicembre 2026</p>
-    <h3>Cosa usa questo sito</h3><p>Questo sito non installa cookie di profilazione o di terze parti. Usa solo l'archiviazione locale del browser (localStorage) per: ricordare la lingua scelta, la preferenza sui cookie e — solo sul dispositivo del negozio — i dati del pannello di amministrazione (inventario, vendite, riparazioni).</p>
+    <h2>Cookie Policy</h2><p class="updated">Ultimo aggiornamento: 26 dicembre 2026</p>
+    <h3>Cosa usa questo sito</h3><p>Questo sito non installa cookie di profilazione o di terze parti. Usa l'archiviazione locale del browser (localStorage) solo per: ricordare la lingua scelta, la preferenza sui cookie, il carrello ospite, la sessione di accesso e una copia tecnica dei dati per caricare il sito più in fretta. Inventario, vendite, riparazioni, account e ordini sono salvati online su Supabase.</p>
     <h3>Le tue scelte</h3><p>Dal banner cookie puoi accettare, rifiutare o personalizzare. Le categorie "Statistiche" e "Marketing" sono disattivate di default: questo sito non contiene strumenti di statistica o marketing, quindi nessuna scelta attiva tracciamenti. Puoi cambiare idea in qualsiasi momento dal link "Impostazioni cookie" nel footer.</p>
-    <h3>Come cancellare i dati</h3><p>Puoi cancellare i dati salvati dal browser dalle impostazioni del browser oppure, per i dati dell'amministrazione, dal pannello Admin.</p>
+    <h3>Come cancellare i dati</h3><p>Puoi cancellare i dati salvati dal browser dalle impostazioni del browser. Per i dati online (account e ordini) scrivici e li cancelleremo.</p>
   </div>
   <div data-legal-en class="hidden">
-    <h2>Cookie Policy</h2><p class="updated">Last updated: 9 December 2026</p>
-    <h3>What this site uses</h3><p>This site installs no profiling or third-party cookies. It only uses browser local storage (localStorage) to: remember your language, your cookie preference and — only on the shop's device — admin panel data (inventory, sales, repairs).</p>
+    <h2>Cookie Policy</h2><p class="updated">Last updated: 26 December 2026</p>
+    <h3>What this site uses</h3><p>This site installs no profiling or third-party cookies. It uses browser local storage (localStorage) only to: remember your language, your cookie preference, the guest cart, your sign-in session and a technical copy of data so the site loads faster. Inventory, sales, repairs, accounts and orders are stored online with Supabase.</p>
     <h3>Your choices</h3><p>From the cookie banner you can accept, reject or customise. The "Statistics" and "Marketing" categories are off by default: this site contains no statistics or marketing tools, so no choice enables tracking. You can change your mind at any time via the "Cookie settings" link in the footer.</p>
-    <h3>How to delete data</h3><p>You can delete browser-stored data from your browser settings or, for admin data, from the Admin panel.</p>
+    <h3>How to delete data</h3><p>You can delete browser-stored data from your browser settings. For online data (account and orders), write to us and we will delete it.</p>
   </div>
 </div></div>
 
@@ -1063,7 +1064,8 @@
       <p id="adminLoginErr2" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err2">Le password non coincidono o sono troppo corte (minimo 6 caratteri).</p>
       <p id="adminLoginRoleErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_role_staff_err">Questo è un account staff: accedi dall'Area Staff.</p>
       <button type="submit" class="btn btn-orange" style="width:100%" id="adminLoginBtn" data-i18n="login_btn">Entra</button>
-      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_admin_note">Accesso riservato all'amministratore del negozio. I dati restano solo in questo browser.</p>
+      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="adminSetupToggle" class="btn btn-ghost btn-sm" data-i18n="login_setup_toggle">Prima volta? Crea l'account</button><button type="button" id="adminRecover" class="btn btn-ghost btn-sm" data-i18n="login_recover">Password dimenticata?</button></p>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_admin_note">Accesso riservato agli amministratori del negozio. Dati online, uguali su ogni dispositivo.</p>
     </form>
   </div>
 </div></div>
@@ -1074,14 +1076,17 @@
   <div class="login-box">
     <a class="logo sm" href="./" aria-hidden="true"><span class="logo-main">IFIX TUSCANIA</span><span class="logo-sub">RIPARAZIONE e <b>VENDITA CELLULARI</b></span></a>
     <h2 style="margin:18px 0 6px" data-i18n="login_staff_h">Area Staff</h2>
-    <p style="color:var(--muted);margin:0 0 18px" data-i18n="login_staff_p">Accedi con l'account staff creato dall'amministratore: puoi vedere prodotti e stock, registrare vendite e aggiornare lo stato delle riparazioni.</p>
+    <p style="color:var(--muted);margin:0 0 18px" data-i18n="login_staff_p">Accedi con il tuo account staff: puoi vedere prodotti e stock, registrare vendite e aggiornare lo stato delle riparazioni. La prima volta crea l'account con la stessa email autorizzata dall'admin.</p>
     <form id="staffLoginForm">
       <div class="field"><label for="staffLoginEmail" data-i18n="login_email">Email</label><input type="email" id="staffLoginEmail" autocomplete="username" /></div>
       <div class="field"><label for="staffLoginPw" data-i18n="login_pw">Password</label><input type="password" id="staffLoginPw" autocomplete="current-password" /></div>
+      <div class="field hidden" id="staffLoginPw2Wrap"><label for="staffLoginPw2" data-i18n="login_pw2">Conferma password</label><input type="password" id="staffLoginPw2" autocomplete="new-password" /></div>
+      <p id="staffLoginErr2" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err2">Le password non coincidono o sono troppo corte (minimo 6 caratteri).</p>
       <p id="staffLoginErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_err">Email o password errati. Riprova.</p>
       <p id="staffLoginRoleErr" class="hidden" style="color:var(--red);font-weight:700" data-i18n="login_role_admin_err">Questo è l'account admin: accedi dall'area admin.</p>
-      <button type="submit" class="btn btn-orange" style="width:100%" data-i18n="login_btn">Entra</button>
-      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_staff_note">Gli account staff vengono creati dall'amministratore. I dati restano solo in questo browser.</p>
+      <button type="submit" class="btn btn-orange" style="width:100%" id="staffLoginBtn" data-i18n="login_btn">Entra</button>
+      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="staffSetupToggle" class="btn btn-ghost btn-sm" data-i18n="login_setup_toggle">Prima volta? Crea l'account</button><button type="button" id="staffRecover" class="btn btn-ghost btn-sm" data-i18n="login_recover">Password dimenticata?</button></p>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:12px" data-i18n="login_staff_note">L'admin autorizza la tua email dal pannello Utenti; tu crei la password qui. Dati online, uguali su ogni dispositivo.</p>
     </form>
   </div>
 </div></div>
@@ -1202,15 +1207,14 @@
   <!-- USERS TAB -->
   <div id="tab-users" class="hidden">
     <div class="item">
-      <h4 data-i18n="user_new_h">Crea nuovo account</h4>
-      <p class="meta" data-i18n="user_new_p">Crea un account staff (o un secondo admin) con email e password. Lo staff accede solo dall'Area Staff e non vede costi, profitti e impostazioni.</p>
+      <h4 data-i18n="user_new_h">Autorizza un accesso</h4>
+      <p class="meta" data-i18n="user_new_p">Inserisci l'email della persona e il ruolo: lei creerà da sola account e password dall'Area Staff (o dall'area admin) e confermerà l'email. Lo staff non vede costi, profitti e impostazioni.</p>
       <form id="newUserForm">
         <div class="form-grid">
           <div class="field"><label for="nuEmail" data-i18n="login_email">Email</label><input type="email" id="nuEmail" autocomplete="username" required /></div>
-          <div class="field"><label for="nuPw" data-i18n="login_pw">Password</label><input type="password" id="nuPw" autocomplete="new-password" required /></div>
           <div class="field"><label for="nuRole" data-i18n="user_role">Ruolo</label><select id="nuRole"><option value="staff" data-i18n="role_staff">Staff</option><option value="admin" data-i18n="role_admin">Admin</option></select></div>
         </div>
-        <div class="acts"><button type="submit" class="btn btn-orange btn-sm" data-i18n="user_create">Crea account</button></div>
+        <div class="acts"><button type="submit" class="btn btn-orange btn-sm" data-i18n="user_create">Autorizza email</button></div>
       </form>
     </div>
     <h3 data-i18n="users_h">Account del pannello</h3>
@@ -1225,15 +1229,15 @@
     </div>
     <div class="item">
       <h4 data-i18n="set_pw_h">Password di accesso</h4>
-      <p class="meta" data-i18n="set_pw_p">La password è salvata solo in questo browser, come impronta crittografica (hash): non lascia mai il dispositivo. Cambiala qui quando vuoi.</p>
+      <p class="meta" data-i18n="set_pw_p">La password è gestita online in modo sicuro: non è visibile a nessuno, nemmeno a noi. Cambiala qui quando vuoi; varrà su ogni dispositivo.</p>
       <div class="acts" style="align-items:center">
         <input type="password" id="setNewPw" data-i18n-ph="login_pw" placeholder="Password" autocomplete="new-password" style="flex:1;min-width:200px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)" />
         <button class="btn btn-orange btn-sm" id="changePwBtn" data-i18n="set_pw_btn">Aggiorna password</button>
       </div>
     </div>
     <div class="item">
-      <h4 data-i18n="set_data_h">Dati salvati nel browser</h4>
-      <p class="meta" data-i18n="set_data_p">Inventario, vendite, movimenti e riparazioni sono salvati in questo browser (localStorage) e restano anche dopo l'aggiornamento della pagina. Esporta regolarmente i CSV come copia di sicurezza.</p>
+      <h4 data-i18n="set_data_h">Dati online</h4>
+      <p class="meta" data-i18n="set_data_p">Inventario, vendite, movimenti, riparazioni e ordini sono salvati online su Supabase e sincronizzati tra dispositivi. Esporta regolarmente i CSV come copia di sicurezza.</p>
       <div class="acts">
         <button class="btn btn-ghost btn-sm" id="exportAllBtn" data-i18n="exp_all">Scarica backup completo (JSON)</button>
         <button class="btn btn-danger btn-sm" id="wipeBtn" data-i18n="wipe">Cancella tutti i dati e ripristina esempi</button>
@@ -1382,7 +1386,7 @@
 <!-- cookie prefs modal -->
 <div id="cookieModal" class="modal-back hidden"><div class="modal" role="dialog" aria-modal="true">
   <h3 data-i18n="cm_h">Impostazioni cookie</h3>
-  <div class="switch-row"><div><strong data-i18n="cm_tech">Tecnici (necessari)</strong><div style="color:var(--muted);font-size:14.5px" data-i18n="cm_tech_p">Lingua, preferenze e dati del pannello admin. Sempre attivi.</div></div><input type="checkbox" checked disabled aria-label="Tecnici" /></div>
+  <div class="switch-row"><div><strong data-i18n="cm_tech">Tecnici (necessari)</strong><div style="color:var(--muted);font-size:14.5px" data-i18n="cm_tech_p">Lingua, preferenze, sessione e copia tecnica dei dati. Sempre attivi.</div></div><input type="checkbox" checked disabled aria-label="Tecnici" /></div>
   <div class="switch-row"><div><strong data-i18n="cm_stat">Statistiche</strong><div style="color:var(--muted);font-size:14.5px" data-i18n="cm_stat_p">Nessuno strumento di statistica è presente in questo sito.</div></div><input type="checkbox" id="ckStat" aria-label="Statistiche" /></div>
   <div class="switch-row"><div><strong data-i18n="cm_mkt">Marketing</strong><div style="color:var(--muted);font-size:14.5px" data-i18n="cm_mkt_p">Nessuno strumento di marketing è presente in questo sito.</div></div><input type="checkbox" id="ckMkt" aria-label="Marketing" /></div>
   <div class="actions"><button class="btn btn-orange" id="ckSave" data-i18n="cm_save">Salva preferenze</button><button class="btn btn-ghost" id="ckClose" data-i18n="cm_close">Chiudi</button></div>
@@ -1488,16 +1492,16 @@ gal_h:"Il nostro negozio",gal_sub:"Ci trovi in Via Tarquinia N.101 a Tuscania (V
 gal1:"Banco vendita e vetrina telefoni",gal2:"Cover, cuffie e accessori per ogni modello",gal3:"La nostra insegna in Via Tarquinia 101",gal4:"Panoramica del negozio",gal5:"Scaffali accessori e ricambi",gal6:"I nostri contatti sul biglietto da visita",
 ct_h:"Contatti e preventivo",ct_sub:"Scrivici per un preventivo di riparazione o per verificare la disponibilità di un prodotto. Ti rispondiamo il prima possibile.",
 ct_maps:"Apri in Google Maps e ottieni indicazioni",ct_call:"Chiama ora",f_name:"Nome e cognome *",f_phone:"Telefono *",f_topic:"Di cosa hai bisogno?",f_topic1:"Riparazione",f_topic2:"Disponibilità prodotto",f_topic3:"Altro",f_msg:"Messaggio *",
-f_consent:'Ho letto l\'<a href="privacy" data-legal="privacy">Informativa Privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *',f_send:"Invia su WhatsApp",f_note:"Il modulo apre WhatsApp con il messaggio già pronto: nessun dato viene salvato da questo sito.",
+f_consent:'Ho letto l\'<a href="privacy" data-legal="privacy">Informativa Privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato. *',f_send:"Invia su WhatsApp",f_note:"Il modulo apre WhatsApp con il messaggio già pronto.",
 foot_desc:"Riparazione e vendita di cellulari, tablet e PC. Rapidi, professionali, affidabili.",foot_contact_h:"Contatti",foot_legal_h:"Informazioni legali",foot_privacy:"Informativa Privacy",foot_cookie:"Cookie Policy",foot_terms:"Termini e Condizioni",foot_notes:"Note Legali",foot_cookieset:"Impostazioni cookie",foot_rights:"Tutti i diritti riservati. Prezzi in €, IVA inclusa.",mb_map:"Indicazioni",
 back:"← Torna al sito",cb_h:"🍪 Rispettiamo la tua privacy",cb_p:"Usiamo solo l'archiviazione tecnica del browser per lingua e preferenze. Nessun tracciamento senza il tuo consenso. Leggi la Cookie Policy per i dettagli.",cb_accept:"Accetta tutto",cb_reject:"Rifiuta",cb_custom:"Personalizza",
-cm_h:"Impostazioni cookie",cm_tech:"Tecnici (necessari)",cm_tech_p:"Lingua, preferenze e dati del pannello admin. Sempre attivi.",cm_stat:"Statistiche",cm_stat_p:"Nessuno strumento di statistica è presente in questo sito.",cm_mkt:"Marketing",cm_mkt_p:"Nessuno strumento di marketing è presente in questo sito.",cm_save:"Salva preferenze",cm_close:"Chiudi",
-login_h:"Pannello Admin",login_p:"Gestione inventario, vendite e riparazioni. Accedi con l'email e la password dell'account admin.",login_pw:"Password",login_pw2:"Conferma password",login_setup_h:"Crea l'account admin",login_setup_p:"Prima apertura su questo dispositivo: crea l'account admin con email e password (minimo 6 caratteri). Resta solo in questo browser, non viene inviata a nessun server.",login_set:"Crea account ed entra",login_err2:"Email non valida, oppure le password non coincidono o sono troppo corte (minimo 6 caratteri).",login_err:"Email o password errati. Riprova.",login_btn:"Entra",login_demo:"Accesso riservato al personale del negozio. I dati restano solo in questo browser.",
-set_pw_h:"Password di accesso",set_pw_p:"La password è salvata solo in questo browser, come impronta crittografica (hash): non lascia mai il dispositivo. Cambiala qui quando vuoi.",set_pw_btn:"Aggiorna password",
+cm_h:"Impostazioni cookie",cm_tech:"Tecnici (necessari)",cm_tech_p:"Lingua, preferenze, sessione e copia tecnica dei dati. Sempre attivi.",cm_stat:"Statistiche",cm_stat_p:"Nessuno strumento di statistica è presente in questo sito.",cm_mkt:"Marketing",cm_mkt_p:"Nessuno strumento di marketing è presente in questo sito.",cm_save:"Salva preferenze",cm_close:"Chiudi",
+login_h:"Pannello Admin",login_p:"Gestione inventario, vendite e riparazioni. Accedi con l'email e la password dell'account admin.",login_pw:"Password",login_pw2:"Conferma password",login_setup_h:"Crea l'account admin",login_setup_p:"Prima volta: crea l'account admin online con email e password (minimo 6 caratteri). Ti invieremo un'email di conferma; poi accedi da qualsiasi dispositivo.",login_set:"Crea account ed entra",login_err2:"Email non valida, oppure le password non coincidono o sono troppo corte (minimo 6 caratteri).",login_err:"Email o password errati. Riprova.",login_btn:"Entra",login_demo:"Accesso riservato al personale del negozio. Dati online, sincronizzati tra dispositivi.",
+set_pw_h:"Password di accesso",set_pw_p:"La password è gestita online in modo sicuro: non è visibile a nessuno, nemmeno a noi. Cambiala qui quando vuoi; varrà su ogni dispositivo.",set_pw_btn:"Aggiorna password",
 adm_h:"Pannello di gestione",exp_inv:"Esporta inventario CSV",exp_sales:"Esporta vendite CSV",exp_all:"Scarica backup completo (JSON)",logout:"Esci",
 tab_dash:"Dashboard",tab_inv:"Inventario",tab_sales:"Vendite",tab_rep:"Riparazioni",tab_mov:"Movimenti stock",tab_set:"Impostazioni",
 wp_grp_main:"Principale",wp_grp_shop:"Negozio",wp_grp_service:"Assistenza e magazzino",wp_grp_manage:"Gestione",wp_view_site:"Vedi il sito",wp_online:"Negozio attivo",wp_collapse_toggle:"Comprimi / Espandi menu",
-wp_sub_dashboard:"Panoramica del negozio: vendite, stock e riparazioni in corso.",wp_sub_inventory:"Catalogo completo: prezzi, costi, stock e fornitori.",wp_sub_sales:"Tutte le vendite registrate, in negozio e dal sito.",wp_sub_repairs:"Pratiche di riparazione e aggiornamento degli stati.",wp_sub_movements:"Carichi, scarichi e rettifiche di magazzino.",wp_sub_orders:"Ordini inviati dai clienti tramite il sito.",wp_sub_users:"Account di accesso al pannello: admin e staff.",wp_sub_settings:"Password, dati salvati nel browser ed esportazioni.",
+wp_sub_dashboard:"Panoramica del negozio: vendite, stock e riparazioni in corso.",wp_sub_inventory:"Catalogo completo: prezzi, costi, stock e fornitori.",wp_sub_sales:"Tutte le vendite registrate, in negozio e dal sito.",wp_sub_repairs:"Pratiche di riparazione e aggiornamento degli stati.",wp_sub_movements:"Carichi, scarichi e rettifiche di magazzino.",wp_sub_orders:"Ordini inviati dai clienti tramite il sito.",wp_sub_users:"Account di accesso al pannello: admin e staff.",wp_sub_settings:"Password, dati online ed esportazioni.",
 wp_sub_staff_inventory:"Prodotti e stock disponibili in negozio.",wp_sub_staff_sales:"Vendite registrate dallo staff e dall'admin.",wp_sub_staff_repairs:"Aggiorna lo stato delle riparazioni dei clienti.",wp_sub_staff_orders:"Ordini ricevuti dal sito.",
 dash_low_h:"⚠ Prodotti in esaurimento / finiti",dash_recent_sales:"Ultime vendite",dash_recent_rep:"Riparazioni in corso",
 add_product:"+ Aggiungi prodotto",add_sale:"+ Registra vendita",add_repair:"+ Nuova riparazione",st_all:"Tutti gli stati",st_in:"Disponibile",st_low:"In esaurimento",st_out:"Esaurito",
@@ -1505,24 +1509,24 @@ pm_add:"Aggiungi prodotto",pm_edit:"Modifica prodotto",pf_name:"Nome prodotto *"
 sf_type:"Tipo di movimento",sf_in:"Carico (acquisto / arrivo merce)",sf_out:"Scarico (senza vendita)",sf_adj:"Rettifica inventario",sf_qty:"Quantità (per rettifica: nuova quantità totale)",sf_qty2:"Quantità *",sf_reason:"Motivo *",sf_by:"Effettuato da",
 sale_h:"Registra vendita",sale_price:"Prezzo unitario (€)",sale_btn:"Registra vendita e scala stock",cust_name:"Nome cliente (facoltativo)",cust_phone:"Telefono cliente (facoltativo)",cust_name2:"Nome cliente *",cust_phone2:"Telefono cliente",
 rep_new:"Nuova riparazione",rep_edit:"Modifica riparazione",rep_device:"Dispositivo *",rep_status:"Stato",rep_cost:"Costo ricambi (€)",rep_charge:"Prezzo al cliente (€)",rep_issue:"Problema / descrizione *",rep_ricevuto:"Ricevuto",rep_inrip:"In riparazione",rep_pronto:"Pronto",rep_consegnato:"Consegnato",
-set_data_h:"Dati salvati nel browser",set_data_p:"Inventario, vendite, movimenti e riparazioni sono salvati in questo browser (localStorage) e restano anche dopo l'aggiornamento della pagina. Esporta regolarmente i CSV come copia di sicurezza.",wipe:"Cancella tutti i dati e ripristina esempi",
+set_data_h:"Dati online",set_data_p:"Inventario, vendite, movimenti, riparazioni e ordini sono salvati online su Supabase e sincronizzati tra dispositivi. Esporta regolarmente i CSV come copia di sicurezza.",wipe:"Azzera i dati online e ripristina esempi",
 k_products:"Prodotti a catalogo",k_units:"Unità totali in stock",k_val_cost:"Valore magazzino (costo)",k_val_retail:"Valore magazzino (vendita)",k_pot_profit:"Profitto potenziale",k_low:"In esaurimento",k_out:"Esauriti",k_today:"Vendite di oggi",k_month:"Vendite del mese",k_total_sales:"Vendite totali",k_total_profit:"Profitto totale (vendite + riparazioni consegnate)",k_items:"articoli",
 in_stock:"Disponibile",low_stock:"Ultimi pezzi",out_stock:"Esaurito",vat_incl:"IVA incl.",ask_store:"Chiedi in negozio",
 edit:"Modifica",del:"Elimina",stock_btn:"Stock ±",sell_btn:"Vendi",profit:"Profitto",cost:"Costo",price:"Prezzo",stock:"Stock",min:"Min",supplier:"Fornitore",loc:"Posizione",sku:"SKU",
-no_items:"Nessun elemento.",no_low:"Nessun prodotto in esaurimento. Ottimo!",confirm_del:"Eliminare definitivamente questo prodotto?",confirm_wipe:"Cancellare TUTTI i dati e ripristinare i prodotti di esempio?",saved:"Salvato ✓",deleted:"Eliminato",sale_ok:"Vendita registrata, stock aggiornato ✓",not_enough:"Stock insufficiente!",fill_req:"Compila tutti i campi obbligatori e dai il consenso privacy.",wa_intro:"Ciao IFIX Tuscania! Sono",total:"Totale",
+no_items:"Nessun elemento.",no_low:"Nessun prodotto in esaurimento. Ottimo!",confirm_del:"Eliminare definitivamente questo prodotto?",confirm_wipe:"Azzerare TUTTI i dati ONLINE (per tutti i dispositivi) e ripristinare i prodotti di esempio? Scarica prima il backup JSON.",saved:"Salvato ✓",deleted:"Eliminato",sale_ok:"Vendita registrata, stock aggiornato ✓",not_enough:"Stock insufficiente!",fill_req:"Compila tutti i campi obbligatori e dai il consenso privacy.",wa_intro:"Ciao IFIX Tuscania! Sono",total:"Totale",
 cart_h:"Carrello",add_cart:"Aggiungi al carrello",added_cart:"Aggiunto al carrello ✓",featured_h:"Prodotti in evidenza",featured_sub:"Una selezione di telefoni e accessori disponibili in negozio. Prezzi IVA inclusa.",see_all:"Vedi tutti i prodotti",shopcta_h:"Telefoni e accessori in vendita",shopcta_p:"Il catalogo completo ha una pagina dedicata: sfoglia tutti i prodotti, aggiungili al carrello e ordina su WhatsApp con pagamento alla consegna.",shop_back:"← Torna alla home",
 cart_empty:"Il carrello è vuoto.",cart_shop_btn:"Vai ai prodotti",subtotal:"Subtotale",co_del_note:"Eventuali costi di consegna vengono confermati dal negozio su WhatsApp.",
 co_h:"Completa l'ordine",co_delivery:"Consegna a domicilio",co_delivery_p:"Ti portiamo l'ordine a casa: paghi in contanti alla consegna.",co_pickup:"Ritiro in negozio",co_pickup_p:"Passi a ritirarlo in Via Tarquinia N.101, Tuscania (VT), e paghi in negozio.",co_address:"Indirizzo di consegna *",co_notes:"Note per il negozio (facoltativo)",
 pay_h:"Metodo di pagamento",pay_cod:"Pagamento alla consegna (contrassegno)",pay_cod_p:"Paghi in contanti quando ricevi l'ordine. Nessun pagamento anticipato.",pay_online:"Pagamento online con carta",pay_online_p:"Il pagamento online sarà attivato a breve.",soon:"Presto disponibile",
 order_btn:"Invia ordine su WhatsApp",order_note:"Premendo il pulsante si apre WhatsApp con l'ordine già scritto: il negozio conferma disponibilità, tempi ed eventuali costi di consegna.",order_sent:"Ordine pronto in WhatsApp ✓",fill_order:"Inserisci nome, telefono e — per la consegna a domicilio — l'indirizzo.",remove:"Rimuovi",each:"cad.",
 ord_h:"Nuovo ordine dal sito IFIX Tuscania",ord_delivery:"Consegna: a domicilio",ord_pickup:"Consegna: ritiro in negozio",ord_pay:"Pagamento: alla consegna (contanti)",ord_name:"Nome",ord_phone:"Telefono",ord_addr:"Indirizzo",ord_notes:"Note",nav_home:"Home",hub_h:"Esplora IFIX Tuscania",hub_p:"Servizi, prodotti, il negozio e i contatti: ogni sezione ha una pagina dedicata, con il suo indirizzo.",hub_open:"Apri la pagina →",
-login_admin_h:"Accesso Admin",login_admin_p:"Gestione completa del negozio: inventario, prezzi e costi, vendite e profitti, riparazioni, utenti e impostazioni.",login_admin_setup_h:"Crea l'account admin",login_admin_setup_p:"Prima apertura su questo dispositivo: crea la password per il tuo account admin (rahathossain54@gmail.com o mdaminakon.bd@gmail.com, minimo 6 caratteri). Resta solo in questo browser, non viene inviata a nessun server.",login_admin_note:"Accesso riservato all'amministratore del negozio. I dati restano solo in questo browser.",login_staff_h:"Area Staff",login_staff_p:"Accedi con l'account staff creato dall'amministratore: puoi vedere prodotti e stock, registrare vendite e aggiornare lo stato delle riparazioni.",login_staff_note:"Gli account staff vengono creati dall'amministratore. I dati restano solo in questo browser.",login_role_staff_err:"Questo è un account staff: accedi dall'Area Staff.",login_role_admin_err:"Questo è l'account admin: accedi dall'area admin.",staff_h:"Pannello Staff",tab_orders:"Ordini",tab_users:"Utenti",users_h:"Account del pannello",user_new_h:"Crea nuovo account",user_new_p:"Crea un account staff (o un secondo admin) con email e password. Lo staff accede solo dall'Area Staff e non vede costi, profitti e impostazioni.",user_role:"Ruolo",role_staff:"Staff",role_admin:"Admin",user_create:"Crea account",user_created:"Account creato ✓",user_exists:"Esiste già un account con questa email.",user_pw_btn:"Aggiorna password",user_pw_ok:"Password aggiornata ✓",user_del_confirm:"Eliminare definitivamente questo account?",user_you:"Account con cui sei connesso",
+login_admin_h:"Accesso Admin",login_admin_p:"Gestione completa del negozio: inventario, prezzi e costi, vendite e profitti, riparazioni, utenti e impostazioni.",login_admin_setup_h:"Crea l'account admin",login_admin_setup_p:"Prima volta: crea l'account admin online (rahathossain54@gmail.com o mdaminakon.bd@gmail.com, password minimo 6 caratteri). Ti invieremo un'email di conferma; poi accedi da qualsiasi dispositivo.",login_admin_note:"Accesso riservato agli amministratori del negozio. Dati online, uguali su ogni dispositivo.",login_staff_h:"Area Staff",login_staff_p:"Accedi con il tuo account staff: puoi vedere prodotti e stock, registrare vendite e aggiornare lo stato delle riparazioni. La prima volta crea l'account con la stessa email autorizzata dall'admin.",login_staff_note:"L'admin autorizza la tua email dal pannello Utenti; tu crei la password qui. Dati online, uguali su ogni dispositivo.",login_role_staff_err:"Questo è un account staff: accedi dall'Area Staff.",login_role_admin_err:"Questo è l'account admin: accedi dall'area admin.",staff_h:"Pannello Staff",tab_orders:"Ordini",tab_users:"Utenti",users_h:"Account del pannello",user_new_h:"Autorizza un accesso",user_new_p:"Inserisci l'email della persona e il ruolo: lei creerà da sola account e password dall'Area Staff (o dall'area admin) e confermerà l'email. Lo staff non vede costi, profitti e impostazioni.",user_role:"Ruolo",role_staff:"Staff",role_admin:"Admin",user_create:"Autorizza email",user_created:"Email autorizzata ✓ La persona può ora creare l'account.",user_exists:"Questa email è già autorizzata.",user_pw_btn:"Invia reset password",user_pw_ok:"Email di reset inviata ✓",user_del_confirm:"Revocare l'accesso al pannello per questa email? L'account resterà come cliente.",user_you:"Account con cui sei connesso",
 login_email:"Email",set_email_h:"Email di accesso admin",
 acct_login:"Accedi",acct_h:"Il tuo account",acct_sub:"Accedi o crea un account per salvare il carrello e ritrovare i tuoi ordini. L'account è facoltativo: puoi sempre ordinare come ospite, senza registrarti.",acct_login_btn:"Accedi",acct_reg_btn:"Crea account",acct_name:"Nome e cognome *",acct_email:"Email *",acct_pw:"Password *",acct_pw2:"Conferma password *",
 acct_err_login:"Email o password errati. Riprova.",acct_err_reg:"Controlla i dati: nome, email valida, password di almeno 6 caratteri e conferma uguale.",acct_err_exists:"Esiste già un account con questa email: accedi con la tua password.",
-acct_note:"Demo: l'account è salvato solo in questo browser (nessuna email di verifica viene inviata). È l'accesso riservato ai clienti.",
+acct_note:"Account online: ti invieremo un'email per confermare l'indirizzo. Carrello e ordini restano salvati nel tuo account, su qualsiasi dispositivo.",
 acct_hello:"Ciao,",acct_orders_h:"I tuoi ordini",acct_orders_empty:"Non hai ancora ordini: gli ordini inviati con il tuo account compariranno qui.",acct_logout:"Esci dall'account",acct_created:"Account creato ✓",acct_loggedin:"Accesso effettuato ✓",acct_loggedout:"Sei uscito dall'account",
-co_mode_acct:"Ordina con il tuo account",co_mode_acct_p:"Dati salvati e storico ordini nel tuo account.",co_mode_acct_p_out:"Accedi o crea un account per salvare dati e ordini.",co_mode_guest:"Continua come ospite (senza account)",co_mode_guest_p:"Solo nome, telefono e indirizzo: paghi in contanti alla consegna.",co_mode_need_login:"Accedi o crea un account per ordinare con il tuo profilo."},
+co_mode_acct:"Ordina con il tuo account",co_mode_acct_p:"Dati salvati e storico ordini nel tuo account.",co_mode_acct_p_out:"Accedi o crea un account per salvare dati e ordini.",co_mode_guest:"Continua come ospite (senza account)",co_mode_guest_p:"Solo nome, telefono e indirizzo: paghi in contanti alla consegna.",co_mode_need_login:"Accedi o crea un account per ordinare con il tuo profilo.",acct_verify_email:"Controlla la tua email: ti abbiamo inviato il link di conferma. Poi accedi qui.",login_recover:"Password dimenticata?",login_setup_toggle:"Prima volta? Crea l'account",login_signin_toggle:"Hai già un account? Accedi",login_staff_setup_h:"Crea l'account staff",recover_sent:"Se l'email è registrata, riceverai un link per reimpostare la password.",recover_need_email:"Inserisci prima la tua email.",sync_conflict:"Dati aggiornati da un altro dispositivo: ho ricaricato la versione online. Controlla e ripeti la modifica.",sync_error:"Sincronizzazione non riuscita: controlla la connessione. Le modifiche restano salvate qui e riproverò.",sync_login_needed:"Accedi come admin o staff per sincronizzare i dati online.",migration_q:"Caricare online i dati di questo dispositivo? ",migration_counts:" prodotti, ",migration_counts2:" vendite, ",migration_counts3:" riparazioni. Diventeranno i dati ufficiali per tutti i dispositivi.",migration_done:"Dati caricati online ✓",migration_later:"Va bene: i dati restano su questo dispositivo finché non confermi il caricamento. Accedi di nuovo per riprovare.",migration_wait_admin:"I dati online non sono ancora stati caricati: deve farlo prima un admin dal suo dispositivo.",order_online_ok:"Ordine salvato online ✓",auth_verified:"Email confermata ✓ Ora puoi accedere.",recover_new_pw:"Imposta la nuova password (minimo 6 caratteri):",user_protected:"Questo admin principale non può essere rimosso."},
 en:{skip:"Skip to content",hero_badge:"Same-day repairs in Tuscania",nav_services:"Services",nav_products:"Products",nav_gallery:"The shop",nav_contact:"Contact",
 hero_h1:'Broken phone? <span class="or">We fix it the same day.</span>',hero_p:"Phone, tablet and PC repair and sales in Tuscania. Screens, batteries, original accessories and technical support — fast, professional, reliable.",
 hero_cta1:"Get a free quote",hero_cta2:"Message us on WhatsApp",hero_cta3:"Browse products",trust1:"✓ Warranty on repairs",trust2:"✓ Original accessories",trust3:"✓ Free quote",
@@ -1536,16 +1540,16 @@ gal_h:"Our shop",gal_sub:"Find us at Via Tarquinia N.101 in Tuscania (VT), with 
 gal1:"Sales counter and phone display",gal2:"Covers, headphones and accessories for every model",gal3:"Our sign on Via Tarquinia 101",gal4:"Shop overview",gal5:"Accessory and spare-part shelves",gal6:"Our contacts on the business card",
 ct_h:"Contact & quotes",ct_sub:"Write to us for a repair quote or to check product availability. We reply as soon as possible.",
 ct_maps:"Open in Google Maps and get directions",ct_call:"Call now",f_name:"Full name *",f_phone:"Phone *",f_topic:"What do you need?",f_topic1:"Repair",f_topic2:"Product availability",f_topic3:"Other",f_msg:"Message *",
-f_consent:'I have read the <a href="privacy" data-legal="privacy">Privacy Policy</a> and consent to my data being used to contact me back. *',f_send:"Send via WhatsApp",f_note:"The form opens WhatsApp with your message ready: this site saves none of your data.",
+f_consent:'I have read the <a href="privacy" data-legal="privacy">Privacy Policy</a> and consent to my data being used to contact me back. *',f_send:"Send via WhatsApp",f_note:"The form opens WhatsApp with your message ready to send.",
 foot_desc:"Phone, tablet and PC repair and sales. Fast, professional, reliable.",foot_contact_h:"Contact",foot_legal_h:"Legal information",foot_privacy:"Privacy Policy",foot_cookie:"Cookie Policy",foot_terms:"Terms & Conditions",foot_notes:"Legal Notes",foot_cookieset:"Cookie settings",foot_rights:"All rights reserved. Prices in €, VAT included.",mb_map:"Directions",
 back:"← Back to site",cb_h:"🍪 We respect your privacy",cb_p:"We only use technical browser storage for language and preferences. No tracking without your consent. See the Cookie Policy for details.",cb_accept:"Accept all",cb_reject:"Reject",cb_custom:"Customise",
-cm_h:"Cookie settings",cm_tech:"Technical (necessary)",cm_tech_p:"Language, preferences and admin panel data. Always on.",cm_stat:"Statistics",cm_stat_p:"No statistics tool is present on this site.",cm_mkt:"Marketing",cm_mkt_p:"No marketing tool is present on this site.",cm_save:"Save preferences",cm_close:"Close",
-login_h:"Admin Panel",login_p:"Inventory, sales and repairs management. Log in with the admin account's email and password.",login_pw:"Password",login_pw2:"Confirm password",login_setup_h:"Create the admin account",login_setup_p:"First time on this device: create the admin account with an email and a password (minimum 6 characters). It stays in this browser only and is never sent to any server.",login_set:"Create account & sign in",login_err2:"Invalid email, or the passwords do not match or are too short (minimum 6 characters).",login_err:"Wrong email or password. Try again.",login_btn:"Log in",login_demo:"Staff only. Data stays in this browser only.",
-set_pw_h:"Access password",set_pw_p:"The password is stored only in this browser, as a cryptographic hash: it never leaves the device. Change it here any time.",set_pw_btn:"Update password",
+cm_h:"Cookie settings",cm_tech:"Technical (necessary)",cm_tech_p:"Language, preferences, session and a technical data copy. Always on.",cm_stat:"Statistics",cm_stat_p:"No statistics tool is present on this site.",cm_mkt:"Marketing",cm_mkt_p:"No marketing tool is present on this site.",cm_save:"Save preferences",cm_close:"Close",
+login_h:"Admin Panel",login_p:"Inventory, sales and repairs management. Log in with the admin account's email and password.",login_pw:"Password",login_pw2:"Confirm password",login_setup_h:"Create the admin account",login_setup_p:"First time: create the online admin account with an email and a password (minimum 6 characters). We will email you a confirmation link; then sign in from any device.",login_set:"Create account & sign in",login_err2:"Invalid email, or the passwords do not match or are too short (minimum 6 characters).",login_err:"Wrong email or password. Try again.",login_btn:"Log in",login_demo:"Staff only. Data is stored online and synced across devices.",
+set_pw_h:"Access password",set_pw_p:"Your password is managed securely online: nobody can see it, not even us. Change it here any time; it will work on every device.",set_pw_btn:"Update password",
 adm_h:"Management panel",exp_inv:"Export inventory CSV",exp_sales:"Export sales CSV",exp_all:"Download full backup (JSON)",logout:"Log out",
 tab_dash:"Dashboard",tab_inv:"Inventory",tab_sales:"Sales",tab_rep:"Repairs",tab_mov:"Stock movements",tab_set:"Settings",
 wp_grp_main:"Main",wp_grp_shop:"Shop",wp_grp_service:"Service & stock",wp_grp_manage:"Management",wp_view_site:"View site",wp_online:"Shop active",wp_collapse_toggle:"Collapse / Expand menu",
-wp_sub_dashboard:"Shop overview: sales, stock and repairs in progress.",wp_sub_inventory:"Full catalogue: prices, costs, stock and suppliers.",wp_sub_sales:"All recorded sales, in store and from the site.",wp_sub_repairs:"Repair jobs and status updates.",wp_sub_movements:"Stock in, stock out and inventory adjustments.",wp_sub_orders:"Orders sent by customers through the site.",wp_sub_users:"Panel login accounts: admin and staff.",wp_sub_settings:"Password, browser-stored data and exports.",
+wp_sub_dashboard:"Shop overview: sales, stock and repairs in progress.",wp_sub_inventory:"Full catalogue: prices, costs, stock and suppliers.",wp_sub_sales:"All recorded sales, in store and from the site.",wp_sub_repairs:"Repair jobs and status updates.",wp_sub_movements:"Stock in, stock out and inventory adjustments.",wp_sub_orders:"Orders sent by customers through the site.",wp_sub_users:"Panel login accounts: admin and staff.",wp_sub_settings:"Password, online data and exports.",
 wp_sub_staff_inventory:"Products and stock available in store.",wp_sub_staff_sales:"Sales recorded by staff and admin.",wp_sub_staff_repairs:"Update the status of customer repairs.",wp_sub_staff_orders:"Orders received from the site.",
 dash_low_h:"⚠ Low-stock / out-of-stock products",dash_recent_sales:"Latest sales",dash_recent_rep:"Repairs in progress",
 add_product:"+ Add product",add_sale:"+ Record sale",add_repair:"+ New repair",st_all:"All statuses",st_in:"In stock",st_low:"Low stock",st_out:"Out of stock",
@@ -1553,24 +1557,24 @@ pm_add:"Add product",pm_edit:"Edit product",pf_name:"Product name *",pf_name2:"P
 sf_type:"Movement type",sf_in:"Stock in (purchase / delivery)",sf_out:"Stock out (no sale)",sf_adj:"Inventory adjustment",sf_qty:"Quantity (for adjustment: new total quantity)",sf_qty2:"Quantity *",sf_reason:"Reason *",sf_by:"Done by",
 sale_h:"Record sale",sale_price:"Unit price (€)",sale_btn:"Record sale & reduce stock",cust_name:"Customer name (optional)",cust_phone:"Customer phone (optional)",cust_name2:"Customer name *",cust_phone2:"Customer phone",
 rep_new:"New repair",rep_edit:"Edit repair",rep_device:"Device *",rep_status:"Status",rep_cost:"Parts cost (€)",rep_charge:"Price to customer (€)",rep_issue:"Problem / description *",rep_ricevuto:"Received",rep_inrip:"In repair",rep_pronto:"Ready",rep_consegnato:"Delivered",
-set_data_h:"Data stored in the browser",set_data_p:"Inventory, sales, movements and repairs are stored in this browser (localStorage) and remain after refreshing the page. Export CSVs regularly as a backup.",wipe:"Delete all data and restore samples",
+set_data_h:"Online data",set_data_p:"Inventory, sales, movements, repairs and orders are stored online with Supabase and synced across devices. Export CSVs regularly as a backup.",wipe:"Reset online data and restore samples",
 k_products:"Products in catalogue",k_units:"Total units in stock",k_val_cost:"Inventory value (cost)",k_val_retail:"Inventory value (retail)",k_pot_profit:"Potential profit",k_low:"Low stock",k_out:"Out of stock",k_today:"Today's sales",k_month:"This month's sales",k_total_sales:"Total sales",k_total_profit:"Total profit (sales + delivered repairs)",k_items:"items",
 in_stock:"In stock",low_stock:"Last pieces",out_stock:"Out of stock",vat_incl:"VAT incl.",ask_store:"Ask in store",
 edit:"Edit",del:"Delete",stock_btn:"Stock ±",sell_btn:"Sell",profit:"Profit",cost:"Cost",price:"Price",stock:"Stock",min:"Min",supplier:"Supplier",loc:"Location",sku:"SKU",
-no_items:"No items.",no_low:"No low-stock products. Great!",confirm_del:"Permanently delete this product?",confirm_wipe:"Delete ALL data and restore sample products?",saved:"Saved ✓",deleted:"Deleted",sale_ok:"Sale recorded, stock updated ✓",not_enough:"Not enough stock!",fill_req:"Please fill in all required fields and give privacy consent.",wa_intro:"Hello IFIX Tuscania! I am",total:"Total",
+no_items:"No items.",no_low:"No low-stock products. Great!",confirm_del:"Permanently delete this product?",confirm_wipe:"Reset ALL ONLINE data (for every device) and restore sample products? Download the JSON backup first.",saved:"Saved ✓",deleted:"Deleted",sale_ok:"Sale recorded, stock updated ✓",not_enough:"Not enough stock!",fill_req:"Please fill in all required fields and give privacy consent.",wa_intro:"Hello IFIX Tuscania! I am",total:"Total",
 cart_h:"Cart",add_cart:"Add to cart",added_cart:"Added to cart ✓",featured_h:"Featured products",featured_sub:"A selection of phones and accessories available in store. Prices include VAT.",see_all:"See all products",shopcta_h:"Phones & accessories for sale",shopcta_p:"The full catalogue has its own dedicated page: browse all products, add them to the cart and order via WhatsApp with cash on delivery.",shop_back:"← Back to home",
 cart_empty:"Your cart is empty.",cart_shop_btn:"Browse products",subtotal:"Subtotal",co_del_note:"Any delivery costs are confirmed by the shop on WhatsApp.",
 co_h:"Complete your order",co_delivery:"Home delivery",co_delivery_p:"We bring your order to your home: you pay in cash on delivery.",co_pickup:"In-store pickup",co_pickup_p:"Pick it up at Via Tarquinia N.101, Tuscania (VT), and pay in store.",co_address:"Delivery address *",co_notes:"Notes for the shop (optional)",
 pay_h:"Payment method",pay_cod:"Cash on delivery",pay_cod_p:"You pay in cash when you receive your order. No advance payment.",pay_online:"Online card payment",pay_online_p:"Online payment will be available soon.",soon:"Coming soon",
 order_btn:"Send order via WhatsApp",order_note:"Pressing the button opens WhatsApp with your order ready to send: the shop confirms availability, timing and any delivery costs.",order_sent:"Order ready in WhatsApp ✓",fill_order:"Please enter your name, phone and — for home delivery — your address.",remove:"Remove",each:"each",
 ord_h:"New order from the IFIX Tuscania website",ord_delivery:"Delivery: home delivery",ord_pickup:"Delivery: in-store pickup",ord_pay:"Payment: cash on delivery",ord_name:"Name",ord_phone:"Phone",ord_addr:"Address",ord_notes:"Notes",nav_home:"Home",hub_h:"Explore IFIX Tuscania",hub_p:"Services, products, the shop and contact: every section has its own dedicated page, with its own address.",hub_open:"Open the page →",
-login_admin_h:"Admin sign-in",login_admin_p:"Full shop management: inventory, prices and costs, sales and profit, repairs, users and settings.",login_admin_setup_h:"Create the admin account",login_admin_setup_p:"First time on this device: create the password for your admin account (rahathossain54@gmail.com or mdaminakon.bd@gmail.com, minimum 6 characters). It stays in this browser only and is never sent to any server.",login_admin_note:"Reserved for the shop administrator. Data stays in this browser only.",login_staff_h:"Staff Area",login_staff_p:"Log in with the staff account created by the administrator: you can view products and stock, record sales and update repair statuses.",login_staff_note:"Staff accounts are created by the administrator. Data stays in this browser only.",login_role_staff_err:"This is a staff account: log in from the Staff Area.",login_role_admin_err:"This is the admin account: log in from the admin area.",staff_h:"Staff Panel",tab_orders:"Orders",tab_users:"Users",users_h:"Panel accounts",user_new_h:"Create a new account",user_new_p:"Create a staff account (or a second admin) with an email and password. Staff sign in only from the Staff Area and cannot see costs, profit or settings.",user_role:"Role",role_staff:"Staff",role_admin:"Admin",user_create:"Create account",user_created:"Account created ✓",user_exists:"An account with this email already exists.",user_pw_btn:"Update password",user_pw_ok:"Password updated ✓",user_del_confirm:"Permanently delete this account?",user_you:"The account you are signed in with",
+login_admin_h:"Admin sign-in",login_admin_p:"Full shop management: inventory, prices and costs, sales and profit, repairs, users and settings.",login_admin_setup_h:"Create the admin account",login_admin_setup_p:"First time: create the online admin account (rahathossain54@gmail.com or mdaminakon.bd@gmail.com, password at least 6 characters). We will email you a confirmation link; then sign in from any device.",login_admin_note:"Reserved for the shop administrators. Data is online and the same on every device.",login_staff_h:"Staff Area",login_staff_p:"Log in with your staff account: you can view products and stock, record sales and update repair statuses. First time, create the account with the same email the admin authorised.",login_staff_note:"The admin authorises your email in the Users panel; you create your password here. Data is online and the same on every device.",login_role_staff_err:"This is a staff account: log in from the Staff Area.",login_role_admin_err:"This is the admin account: log in from the admin area.",staff_h:"Staff Panel",tab_orders:"Orders",tab_users:"Users",users_h:"Panel accounts",user_new_h:"Authorise access",user_new_p:"Enter the person's email and role: they will create their own account and password from the Staff Area (or admin area) and confirm their email. Staff cannot see costs, profit or settings.",user_role:"Role",role_staff:"Staff",role_admin:"Admin",user_create:"Authorise email",user_created:"Email authorised ✓ They can now create their account.",user_exists:"This email is already authorised.",user_pw_btn:"Send password reset",user_pw_ok:"Reset email sent ✓",user_del_confirm:"Revoke panel access for this email? The account will remain as a customer.",user_you:"The account you are signed in with",
 login_email:"Email",set_email_h:"Admin login email",
 acct_login:"Log in",acct_h:"Your account",acct_sub:"Log in or create an account to save your cart and find your orders. An account is optional: you can always check out as a guest, with no registration.",acct_login_btn:"Log in",acct_reg_btn:"Create account",acct_name:"Full name *",acct_email:"Email *",acct_pw:"Password *",acct_pw2:"Confirm password *",
 acct_err_login:"Wrong email or password. Try again.",acct_err_reg:"Check your details: name, a valid email, a password of at least 6 characters and a matching confirmation.",acct_err_exists:"An account with this email already exists: log in with your password.",
-acct_note:"Demo: your account is stored only in this browser (no verification email is sent). This is the customer login.",
+acct_note:"Online account: we will email you to confirm your address. Your cart and orders stay saved in your account, on any device.",
 acct_hello:"Hello,",acct_orders_h:"Your orders",acct_orders_empty:"You have no orders yet: orders placed with your account will appear here.",acct_logout:"Log out",acct_created:"Account created ✓",acct_loggedin:"Logged in ✓",acct_loggedout:"You have logged out",
-co_mode_acct:"Order with your account",co_mode_acct_p:"Saved details and order history in your account.",co_mode_acct_p_out:"Log in or create an account to save your details and orders.",co_mode_guest:"Continue as guest (no account)",co_mode_guest_p:"Just your name, phone and address: you pay in cash on delivery.",co_mode_need_login:"Log in or create an account to order with your profile."}
+co_mode_acct:"Order with your account",co_mode_acct_p:"Saved details and order history in your account.",co_mode_acct_p_out:"Log in or create an account to save your details and orders.",co_mode_guest:"Continue as guest (no account)",co_mode_guest_p:"Just your name, phone and address: you pay in cash on delivery.",co_mode_need_login:"Log in or create an account to order with your profile.",acct_verify_email:"Check your email: we sent you a confirmation link. Then log in here.",login_recover:"Forgot password?",login_setup_toggle:"First time? Create the account",login_signin_toggle:"Already have an account? Log in",login_staff_setup_h:"Create the staff account",recover_sent:"If the email is registered, you will receive a link to reset your password.",recover_need_email:"Enter your email first.",sync_conflict:"Data was updated on another device: I reloaded the online version. Check it and redo your change.",sync_error:"Sync failed: check your connection. Your changes stay saved here and I will retry.",sync_login_needed:"Log in as admin or staff to sync data online.",migration_q:"Upload this device's data online? ",migration_counts:" products, ",migration_counts2:" sales, ",migration_counts3:" repairs. They will become the official data for every device.",migration_done:"Data uploaded online ✓",migration_later:"OK: data stays on this device until you confirm the upload. Log in again to retry.",migration_wait_admin:"Online data has not been uploaded yet: an admin must do it first from their device.",order_online_ok:"Order saved online ✓",auth_verified:"Email confirmed ✓ You can now log in.",recover_new_pw:"Set your new password (at least 6 characters):",user_protected:"This main admin cannot be removed."}
 };
 var CATEGORIES=["Smartphone","Tablet","Accessori","Cover","Batteria","Caricatore","Cuffie","Pellicola","SIM","PC"];
 var lang = localStorage.getItem("ifix_lang") || "it";
@@ -1607,7 +1611,340 @@ function renderServices(){
   }).join("");
 }
 
-/* ==================== DATABASE (localStorage) ==================== */
+/* ==================== SUPABASE ONLINE SYNC + AUTH ====================
+   Everything business-critical lives online in Supabase (project
+   ifix-tuscania): private_db (full shop DB, admin/staff only),
+   public_products (storefront copy without cost/supplier),
+   ifix_roles (panel access), ifix_customers (own cart/profile),
+   ifix_orders (guest + account orders). The publishable key below is
+   public by design; every access rule is enforced server-side by RLS.
+   localStorage keeps only: language, cookie consent, guest cart, the
+   sign-in session token and a technical cache of DB for instant paint. */
+var SB_URL="https://pdpjhgtlggkmsfclusfb.supabase.co";
+var SB_KEY="sb_publishable_sTdxIpSEGH46Rm6yQKpdRg_clrMg02u";
+var SB_SESS_KEY="ifix_sb_session";
+var sbSession=null;       /* {access_token,refresh_token,expires_at,user:{id,email,user_metadata}} */
+var sbRole=null;          /* 'admin' | 'staff' | null, from ifix_roles */
+var CUST_CACHE=null;      /* {email,name,phone,cart,orders} for currentCustomer() */
+var REMOTE_ORDERS=null;   /* panel orders cache; null = not loaded yet */
+var REMOTE_USERS=null;    /* ifix_roles cache for renderUsers() */
+var _dbDirty=false,_dbTimer=null,_dbBaseUpdatedAt=null,_dbPushing=false;
+var _remoteEmpty=false,_migrationPending=false,_migrationAsked=false,_migrationDeclined=false,_custTimer=null;
+var _lastPublicLoad=0,_lastPrivateLoad=0,_syncToastAt=0,_pendingCustName="";
+function sbNow(){ return Math.floor(Date.now()/1000); }
+function sbSaveSession(sess){
+  sbSession=sess||null;
+  try{ if(sess) localStorage.setItem(SB_SESS_KEY,JSON.stringify(sess)); else localStorage.removeItem(SB_SESS_KEY); }catch(e){}
+}
+function sbLoadStoredSession(){
+  try{ var s=JSON.parse(localStorage.getItem(SB_SESS_KEY)||"null"); if(s&&s.access_token&&s.user) return s; }catch(e){}
+  return null;
+}
+function sbNormSession(d){
+  if(!d||!d.access_token) return null;
+  return {access_token:d.access_token,refresh_token:d.refresh_token||"",
+    expires_at:d.expires_at||(sbNow()+(d.expires_in||3600)),user:d.user||{}};
+}
+function sbRawFetch(path,opts){
+  opts=opts||{};
+  var h={"apikey":SB_KEY,"Authorization":"Bearer "+(sbSession&&sbSession.access_token?sbSession.access_token:SB_KEY)};
+  if(opts.body!==undefined) h["Content-Type"]="application/json";
+  if(opts.prefer) h["Prefer"]=opts.prefer;
+  var init={method:opts.method||"GET",headers:h};
+  if(opts.body!==undefined) init.body=JSON.stringify(opts.body);
+  if(opts.keepalive) init.keepalive=true;
+  return fetch(SB_URL+path,init).then(function(r){
+    return r.text().then(function(txt){
+      var data=null; try{ data=txt?JSON.parse(txt):null; }catch(e){}
+      if(!r.ok){ var err=new Error((data&&(data.msg||data.message||data.error_description||data.error))||("HTTP "+r.status));
+        err.status=r.status; err.data=data; throw err; }
+      return data;
+    });
+  });
+}
+function sbRefresh(){
+  if(!sbSession||!sbSession.refresh_token) return Promise.reject(new Error("no session"));
+  var rt=sbSession.refresh_token; sbSession=null; /* anon bearer for the refresh call itself */
+  return sbRawFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:rt}})
+    .then(function(d){ var s=sbNormSession(d); if(!s) throw new Error("refresh failed"); sbSaveSession(s); return s; })
+    .catch(function(e){ sbSaveSession(null); throw e; });
+}
+function sbEnsureSession(){
+  if(!sbSession) return Promise.resolve(null);
+  if(sbSession.expires_at && sbSession.expires_at<sbNow()+30)
+    return sbRefresh().catch(function(){ return null; });
+  return Promise.resolve(sbSession);
+}
+/* REST/Auth call with one automatic refresh-and-retry on 401. */
+function sbFetch(path,opts){
+  return sbEnsureSession().then(function(){
+    return sbRawFetch(path,opts).catch(function(e){
+      if(e.status===401&&sbSession&&sbSession.refresh_token)
+        return sbRefresh().then(function(){ return sbRawFetch(path,opts); });
+      throw e;
+    });
+  });
+}
+function sbAuthSignup(email,pw,name){
+  var body={email:email,password:pw};
+  if(name) body.data={name:name};
+  return sbRawFetch("/auth/v1/signup",{method:"POST",body:body});
+}
+function sbAuthSignin(email,pw){
+  return sbRawFetch("/auth/v1/token?grant_type=password",{method:"POST",body:{email:email,password:pw}})
+    .then(function(d){ var s=sbNormSession(d); if(!s) throw new Error("signin failed"); return s; });
+}
+function sbRecover(email){
+  var redir=encodeURIComponent(location.origin+location.pathname);
+  return sbRawFetch("/auth/v1/recover?redirect_to="+redir,{method:"POST",body:{email:email}});
+}
+function sbLogout(){
+  var done=function(){
+    sbSaveSession(null); sbRole=null; CUST_CACHE=null; REMOTE_ORDERS=null; REMOTE_USERS=null;
+    adminSession=null; staffSession=null; _dbBaseUpdatedAt=null;
+    if(typeof updateAcctBtn==="function") updateAcctBtn();
+    if(typeof renderAccount==="function") renderAccount();
+  };
+  if(sbSession&&sbSession.access_token)
+    return sbFetch("/auth/v1/logout",{method:"POST",body:{}}).then(done,done);
+  done(); return Promise.resolve();
+}
+function sbStripProduct(p){
+  var c={}; Object.keys(p).forEach(function(k){ if(k!=="cost"&&k!=="supplier") c[k]=p[k]; }); return c;
+}
+function sbCacheLocal(){ try{ localStorage.setItem(DB_KEY,JSON.stringify(DB)); }catch(e){} }
+function sbSyncToast(key){
+  var now=Date.now(); if(now-_syncToastAt<8000) return; _syncToastAt=now; toast(t(key));
+}
+/* ---- storefront: public products (no cost/supplier ever leaves server) ---- */
+function sbLoadPublic(){
+  if(sbRole) return Promise.resolve();
+  _lastPublicLoad=Date.now();
+  return sbFetch("/rest/v1/public_products?select=id,data").then(function(rows){
+    if(sbRole||!rows||!rows.length) return; /* empty = not migrated yet: keep local/seed paint */
+    DB.products=rows.map(function(r){ return r.data; });
+    renderPublic(); renderFeatured(); renderCart();
+  }).catch(function(){ /* offline: cache/seed paint stays */ });
+}
+/* ---- private DB ---- */
+function sbLoadPrivate(){
+  if(!sbRole) return Promise.resolve();
+  _lastPrivateLoad=Date.now();
+  return sbFetch("/rest/v1/private_db?id=eq.main&select=data,updated_at").then(function(rows){
+    if(rows&&rows.length){
+      _remoteEmpty=false; _migrationPending=false;
+      if(!_dbDirty){ DB=rows[0].data; _dbBaseUpdatedAt=rows[0].updated_at; sbCacheLocal(); }
+      renderPanels(); renderPublic(); renderFeatured(); renderCart();
+    }else{
+      _remoteEmpty=true; _dbBaseUpdatedAt=null;
+      if(sbRole==="admin"&&!_migrationAsked){
+        _migrationAsked=true; _migrationPending=true;
+        var msg=t("migration_q")+DB.products.length+t("migration_counts")+DB.sales.length+
+          t("migration_counts2")+DB.repairs.length+t("migration_counts3");
+        showConfirm(msg,function(){
+          _migrationPending=false; _dbDirty=true; sbPushDb(true);
+        },function(){ _migrationPending=false; _migrationDeclined=true; toast(t("migration_later")); });
+      }else if(sbRole==="staff"){ sbSyncToast("migration_wait_admin"); }
+    }
+  }).catch(function(){ sbSyncToast("sync_error"); });
+}
+function sbScheduleDbSync(){
+  _dbDirty=true;
+  if(_dbTimer) clearTimeout(_dbTimer);
+  _dbTimer=setTimeout(function(){ sbPushDb(false); },800);
+}
+function sbPushDb(forceMigration){
+  if(_dbPushing) return Promise.resolve();
+  if(!sbRole){ return Promise.resolve(); } /* stays dirty until a panel login */
+  if((_migrationPending||_migrationDeclined)&&_remoteEmpty&&!forceMigration){ sbSyncToast("migration_later"); return Promise.resolve(); }
+  if(_remoteEmpty&&sbRole!=="admin"&&!forceMigration){ sbSyncToast("migration_wait_admin"); return Promise.resolve(); }
+  _dbPushing=true;
+  var snapshot=JSON.stringify(DB);
+  return sbFetch("/rest/v1/private_db?id=eq.main&select=updated_at").then(function(rows){
+    var remoteAt=rows&&rows.length?rows[0].updated_at:null;
+    if(remoteAt&&remoteAt!==_dbBaseUpdatedAt){
+      /* someone else saved first: never silently overwrite */
+      _dbPushing=false; _dbDirty=false; _remoteEmpty=false;
+      toast(t("sync_conflict"));
+      return sbLoadPrivate();
+    }
+    if(!remoteAt&&_dbBaseUpdatedAt){ _dbPushing=false; sbSyncToast("sync_error"); return; }
+    return sbFetch("/rest/v1/private_db?on_conflict=id",{method:"POST",
+      prefer:"resolution=merge-duplicates,return=representation",
+      body:{id:"main",data:JSON.parse(snapshot),updated_at:new Date().toISOString(),
+            updated_by:(sbSession&&sbSession.user&&sbSession.user.email)||""}})
+    .then(function(saved){
+      if(saved&&saved.length) _dbBaseUpdatedAt=saved[0].updated_at;
+      _remoteEmpty=false;
+      var prods=JSON.parse(snapshot).products||[];
+      var pub=prods.map(function(p){ return {id:p.id,data:sbStripProduct(p),updated_at:new Date().toISOString()}; });
+      var chain=Promise.resolve();
+      if(pub.length) chain=sbFetch("/rest/v1/public_products?on_conflict=id",{method:"POST",
+        prefer:"resolution=merge-duplicates",body:pub});
+      return chain.then(function(){
+        var del=prods.length?
+          "/rest/v1/public_products?id=not.in.("+prods.map(function(p){return encodeURIComponent(p.id);}).join(",")+")":
+          "/rest/v1/public_products?id=not.is.null";
+        return sbFetch(del,{method:"DELETE"});
+      });
+    }).then(function(){
+      _dbPushing=false;
+      if(JSON.stringify(DB)===snapshot){ _dbDirty=false; if(forceMigration) toast(t("migration_done")); }
+      else sbScheduleDbSync(); /* edited while pushing */
+    });
+  }).catch(function(){
+    _dbPushing=false; _dbDirty=true; sbSyncToast("sync_error");
+  });
+}
+/* ---- orders ---- */
+function sbMapOrder(o){
+  return {date:o.created_at,total:Number(o.total),fulfillment:o.fulfillment,items:o.items||[],
+          name:o.name||"",email:o.email||"",phone:o.phone||"",address:o.address||""};
+}
+function sbLoadOrders(){
+  if(!sbRole) return Promise.resolve();
+  return sbFetch("/rest/v1/ifix_orders?select=*&order=created_at.desc&limit=500").then(function(rows){
+    REMOTE_ORDERS=(rows||[]).map(sbMapOrder); renderPanels(); updateWpBadges();
+  }).catch(function(){});
+}
+function sbInsertOrder(order){
+  return sbFetch("/rest/v1/ifix_orders",{method:"POST",body:order,keepalive:true})
+    .then(function(){ if(sbRole) sbLoadOrders(); return true; })
+    .catch(function(){ return false; });
+}
+/* ---- users / roles ---- */
+function sbLoadUsers(){
+  if(sbRole!=="admin") return Promise.resolve();
+  return sbFetch("/rest/v1/ifix_roles?select=email,role&order=email").then(function(rows){
+    REMOTE_USERS=rows||[]; renderUsers();
+  }).catch(function(){});
+}
+/* ---- customer profile/cart ---- */
+function sbScheduleCustSync(){
+  if(!CUST_CACHE||!sbSession) return;
+  if(_custTimer) clearTimeout(_custTimer);
+  _custTimer=setTimeout(function(){
+    if(!CUST_CACHE||!sbSession) return;
+    sbFetch("/rest/v1/ifix_customers?on_conflict=user_id",{method:"POST",
+      prefer:"resolution=merge-duplicates",
+      body:{user_id:sbSession.user.id,email:CUST_CACHE.email,name:CUST_CACHE.name||"",
+            phone:CUST_CACHE.phone||"",cart:CUST_CACHE.cart||{},
+            updated_at:new Date().toISOString()}}).catch(function(){});
+  },800);
+}
+function sbMergeGuestCart(){
+  var guest={};
+  try{ guest=JSON.parse(localStorage.getItem(GUEST_CART_KEY)||"{}")||{}; }catch(e){}
+  Object.keys(guest).forEach(function(id){
+    var p=DB.products.find(function(x){ return x.id===id; });
+    var q=(CART[id]||0)+(guest[id]||0);
+    if(p) q=Math.min(q,p.stock);
+    if(q>0) CART[id]=q;
+  });
+  try{ localStorage.removeItem(GUEST_CART_KEY); }catch(e){}
+}
+/* After any successful sign-in / session restore. intent:
+   'admin'|'staff'|'customer'|'register'|null(restore). Returns role. */
+function sbAfterAuth(sess,intent){
+  sbSaveSession(sess);
+  var email=((sess.user&&sess.user.email)||"").toLowerCase();
+  return sbFetch("/rest/v1/ifix_roles?select=role&email=eq."+encodeURIComponent(email))
+  .then(function(rows){ return rows&&rows.length?rows[0].role:null; })
+  .catch(function(){ return null; })
+  .then(function(role){
+    sbRole=role;
+    adminSession=role==="admin"?email:null;
+    staffSession=role==="staff"?email:null;
+    var jobs=[];
+    if(role){ jobs.push(sbLoadPrivate()); jobs.push(sbLoadOrders()); if(role==="admin") jobs.push(sbLoadUsers()); }
+    else jobs.push(sbLoadPublic());
+    /* customer row: fetch if exists; create only on customer intent */
+    jobs.push(sbFetch("/rest/v1/ifix_customers?select=*&user_id=eq."+encodeURIComponent(sess.user.id))
+      .then(function(rows){
+        var row=rows&&rows.length?rows[0]:null;
+        if(row||intent==="customer"||intent==="register"){
+          var meta=(sess.user&&sess.user.user_metadata)||{};
+          CUST_CACHE={email:email,
+            name:(row&&row.name)||_pendingCustName||meta.name||"",
+            phone:(row&&row.phone)||"",
+            cart:(row&&row.cart)||{},orders:[]};
+          CART=CUST_CACHE.cart||{};
+          sbMergeGuestCart();
+          CUST_CACHE.cart=CART;
+          sbScheduleCustSync();
+          return sbFetch("/rest/v1/ifix_orders?select=*&user_id=eq."+
+              encodeURIComponent(sess.user.id)+"&order=created_at.desc&limit=200")
+            .then(function(orows){ if(CUST_CACHE) CUST_CACHE.orders=(orows||[]).map(sbMapOrder); })
+            .catch(function(){});
+        }
+        CUST_CACHE=null;
+      }).catch(function(){ if(intent==="customer"||intent==="register") CUST_CACHE=null; }));
+    return Promise.all(jobs).then(function(){
+      _pendingCustName="";
+      renderPanels(); updateAcctBtn(); renderAccount(); refreshShop(); syncCoMode();
+      var h=location.hash;
+      if(h==="#/ifixadmin"&&role==="admin") goPage("view-admin");
+      else if(h==="#/staff"&&role==="staff") goPage("view-staff");
+      return role;
+    });
+  });
+}
+/* Confirm / recovery links land with #access_token=... (hash router uses
+   #/..., so no clash). Must run before resolveLocation(). */
+function sbHandleAuthRedirect(){
+  var h=location.hash||"";
+  if(h.indexOf("access_token=")<0&&h.indexOf("error=")<0) return null;
+  var params={};
+  h.replace(/^#/,"").split("&").forEach(function(kv){
+    var i=kv.indexOf("="); if(i>0) params[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g," "));
+  });
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+  if(!params.access_token){ toast(t("login_err")); return null; }
+  var sess={access_token:params.access_token,refresh_token:params.refresh_token||"",
+    expires_at:params.expires_at?parseInt(params.expires_at,10):sbNow()+(parseInt(params.expires_in,10)||3600),
+    user:{}};
+  sbSaveSession(sess);
+  return sbFetch("/auth/v1/user").then(function(u){
+    sess.user=u||{}; sbSaveSession(sess);
+    if(params.type==="recovery"){
+      var pw=window.prompt(t("recover_new_pw"),"");
+      if(pw&&pw.length>=6)
+        return sbFetch("/auth/v1/user",{method:"PUT",body:{password:pw}})
+          .then(function(){ toast(t("saved")); return sbAfterAuth(sess,null); });
+      toast(t("login_err2")); return sbAfterAuth(sess,null);
+    }
+    toast(t("auth_verified"));
+    return sbAfterAuth(sess,null);
+  }).catch(function(){ sbSaveSession(null); toast(t("login_err")); return null; });
+}
+function sbInit(){
+  var stored=sbLoadStoredSession();
+  if(stored){
+    sbSession=stored;
+    sbEnsureSession().then(function(s){
+      if(s) return sbAfterAuth(s,null);
+      sbSaveSession(null); return sbLoadPublic();
+    }).catch(function(){ sbLoadPublic(); });
+  }else sbLoadPublic();
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="hidden"){ if(_dbDirty&&sbRole) sbPushDb(false); return; }
+    if(sbRole){ if(!_dbDirty&&Date.now()-_lastPrivateLoad>30000){ sbLoadPrivate(); sbLoadOrders(); } }
+    else if(Date.now()-_lastPublicLoad>60000) sbLoadPublic();
+  });
+  window.addEventListener("online",function(){
+    if(_dbDirty&&sbRole) sbPushDb(false); else if(!sbRole) sbLoadPublic();
+  });
+  window.addEventListener("beforeunload",function(){
+    if(_dbDirty&&sbRole&&sbSession&&_dbBaseUpdatedAt){
+      try{ sbRawFetch("/rest/v1/private_db?on_conflict=id",{method:"POST",keepalive:true,
+        prefer:"resolution=merge-duplicates",
+        body:{id:"main",data:DB,updated_at:new Date().toISOString(),
+              updated_by:(sbSession.user&&sbSession.user.email)||""}}); }catch(e){}
+    }
+  });
+}
+
+/* ==================== DATABASE (Supabase online; localStorage = cache) ==================== */
 var DB_KEY="ifix_tuscania_db_v1";
 function seedDB(){
   var now=new Date().toISOString();
@@ -1632,7 +1969,7 @@ function loadDB(){
   try{ var raw=localStorage.getItem(DB_KEY); if(raw){ var d=JSON.parse(raw); if(d && d.products) return d; } }catch(e){}
   var d=seedDB(); saveDB(d); return d;
 }
-function saveDB(d){ try{ localStorage.setItem(DB_KEY, JSON.stringify(d)); }catch(e){ toast("Storage pieno / Storage full"); } }
+function saveDB(d){ try{ localStorage.setItem(DB_KEY, JSON.stringify(d)); }catch(e){ toast("Storage pieno / Storage full"); } sbScheduleDbSync(); }
 var DB=loadDB();
 function uid(){ return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function fmt(n){ return "€ " + Number(n||0).toFixed(2).replace(".", ","); }
@@ -1766,12 +2103,16 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
   if(ful==="delivery") lines.push(t("ord_addr")+": "+addr);
   lines.push(t("ord_pay"));
   if(notes) lines.push(t("ord_notes")+": "+notes);
-  if(withAccount){
-    var all=loadCustomers();
-    if(all[cust.email]){
-      all[cust.email].orders.push({date:new Date().toISOString(),items:entries.map(function(en){ return {name:en.p.name,qty:en.qty,price:en.p.price}; }),total:cartTotal(),fulfillment:ful,address:(ful==="delivery"?addr:""),name:name,phone:phone});
-      all[cust.email].phone=phone; saveCustomers(all);
-    }
+  var orderItems=entries.map(function(en){ return {name:en.p.name,qty:en.qty,price:en.p.price}; });
+  var orderTotal=cartTotal();
+  sbInsertOrder({id:uid(),user_id:(withAccount&&sbSession)?sbSession.user.id:null,
+    email:withAccount?cust.email:"",name:name,phone:phone,items:orderItems,total:orderTotal,
+    fulfillment:ful,address:(ful==="delivery"?addr:"")})
+    .then(function(ok){ if(ok) toast(t("order_online_ok")); });
+  if(withAccount&&CUST_CACHE){
+    CUST_CACHE.orders.unshift({date:new Date().toISOString(),items:orderItems,total:orderTotal,
+      fulfillment:ful,address:(ful==="delivery"?addr:""),name:name,phone:phone,email:cust.email});
+    CUST_CACHE.phone=phone; sbScheduleCustSync(); renderAccount();
   }
   window.open("https://wa.me/393509239809?text="+encodeURIComponent(lines.join("\n")),"_blank");
   CART={}; refreshShop(); toast(t("order_sent"));
@@ -1891,124 +2232,137 @@ document.getElementById("ckSave").addEventListener("click",function(){ setConsen
 document.getElementById("ckClose").addEventListener("click",function(){ document.getElementById("cookieModal").classList.add("hidden"); });
 document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click",function(){ document.getElementById(b.getAttribute("data-close")).classList.add("hidden"); }); });
 
-/* ==================== ADMIN & STAFF AUTH ====================
-   Two separate hidden areas with separate logins: Admin at #/ifixadmin
-   (full control) and Staff at #/staff (limited). Accounts live only in
-   this browser's localStorage and only their SHA-256 password hashes are
-   kept; nothing leaves the device. The admin account email is
-   rahathossain54@gmail.com (prefilled on the admin login). The admin
-   creates staff accounts from the Users tab and can change their
-   passwords. A login opens only the area matching the account's role:
-   a staff account cannot enter the admin area and vice versa.
-   Note: on a static page this is still a courtesy lock for the shop's
-   own device, not server-grade access control. */
+/* ==================== ADMIN & STAFF AUTH (Supabase online) ====================
+   Two separate hidden areas: Admin at #/ifixadmin (full control) and
+   Staff at #/staff (limited). Accounts are online (Supabase Auth, email
+   confirmation + password reset by email); panel access is granted by
+   role rows in ifix_roles (seeded admins: rahathossain54@gmail.com and
+   mdaminakon.bd@gmail.com; staff emails authorised by an admin in the
+   Users tab, then staff create their own password here). A login opens
+   only the area matching the account's role. One online session serves
+   admin/staff/customer: signing out anywhere signs out everywhere. */
 var ADMIN_EMAIL="rahathossain54@gmail.com"; var ADMIN_EMAILS=["rahathossain54@gmail.com","mdaminakon.bd@gmail.com"]; function isAdminEmail(e){ return ADMIN_EMAILS.indexOf(String(e||"").trim().toLowerCase())>=0; }
-var USERS_KEY="ifix_users_v2";
 var adminSession=null, staffSession=null;
-function saveUsers(u){ try{ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }catch(e){} }
-function loadUsers(){
-  try{ var u=JSON.parse(localStorage.getItem(USERS_KEY)||"null"); if(u && u.length!==undefined) return u; }catch(e){}
-  var users=[];
-  try{ var legacy=JSON.parse(localStorage.getItem("ifix_admin_account_v1")||"null");
-    if(legacy && legacy.pwHash) users.push({email:ADMIN_EMAIL, pwHash:legacy.pwHash, role:"admin"});
-  }catch(e){}
-  saveUsers(users); return users;
-}
-function findUser(email){
-  email=String(email||"").trim().toLowerCase();
-  var u=loadUsers();
-  for(var i=0;i<u.length;i++){ if(u[i].email===email) return u[i]; }
-  return null;
-}
-function adminUser(){ var u=loadUsers(); for(var i=0;i<u.length;i++){ if(u[i].role==="admin") return u[i]; } return null; }
-function sha256Hex(str){
-  if(window.crypto && crypto.subtle && crypto.subtle.digest){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
-      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
-    });
-  }
-  return Promise.resolve("");
-}
+var _adminSetupMode=false, _staffSetupMode=false;
 function hideIds(ids){ ids.forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.add("hidden"); }); }
 function showId(id){ var el=document.getElementById(id); if(el) el.classList.remove("hidden"); }
 function prepAdminLogin(){
   var h=document.getElementById("loginAdminH"); if(!h) return;
-  var em0=document.getElementById("adminLoginEmail");
-  var curEmail=em0?em0.value.trim().toLowerCase():"";
-  var setup=isAdminEmail(curEmail) && !findUser(curEmail);
-  h.textContent= setup? t("login_admin_setup_h") : t("login_admin_h");
-  document.getElementById("loginAdminP").textContent= setup? t("login_admin_setup_p") : t("login_admin_p");
-  document.getElementById("adminLoginPw2Wrap").classList.toggle("hidden", !setup);
-  document.getElementById("adminLoginBtn").textContent= setup? t("login_set") : t("login_btn");
+  h.textContent= _adminSetupMode? t("login_admin_setup_h") : t("login_admin_h");
+  document.getElementById("loginAdminP").textContent= _adminSetupMode? t("login_admin_setup_p") : t("login_admin_p");
+  document.getElementById("adminLoginPw2Wrap").classList.toggle("hidden", !_adminSetupMode);
+  document.getElementById("adminLoginBtn").textContent= _adminSetupMode? t("login_set") : t("login_btn");
+  var tg=document.getElementById("adminSetupToggle");
+  if(tg) tg.textContent= _adminSetupMode? t("login_signin_toggle") : t("login_setup_toggle");
   var em=document.getElementById("adminLoginEmail");
   if(em && !em.value) em.value=ADMIN_EMAIL;
   hideIds(["adminLoginErr","adminLoginErr2","adminLoginRoleErr"]);
 }
-function prepStaffLogin(){ hideIds(["staffLoginErr","staffLoginRoleErr"]); }
-var _adminEmailInput=document.getElementById("adminLoginEmail");
-if(_adminEmailInput){ _adminEmailInput.addEventListener("input",prepAdminLogin); _adminEmailInput.addEventListener("change",prepAdminLogin); }
+function prepStaffLogin(){
+  var h=document.querySelector("#view-login-staff h2"); if(h) h.textContent= _staffSetupMode? t("login_staff_setup_h") : t("login_staff_h");
+  var w=document.getElementById("staffLoginPw2Wrap"); if(w) w.classList.toggle("hidden", !_staffSetupMode);
+  var b=document.getElementById("staffLoginBtn"); if(b) b.textContent= _staffSetupMode? t("login_set") : t("login_btn");
+  var tg=document.getElementById("staffSetupToggle");
+  if(tg) tg.textContent= _staffSetupMode? t("login_signin_toggle") : t("login_setup_toggle");
+  hideIds(["staffLoginErr","staffLoginErr2","staffLoginRoleErr"]);
+}
+function sbPanelSignup(email,pw,pw2,err2Id,done){
+  if(!/^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/.test(email)||pw.length<6||pw!==pw2){ showId(err2Id); return; }
+  sbAuthSignup(email,pw).then(function(d){
+    var sess=sbNormSession(d);
+    if(sess){ sbAfterAuth(sess,null).then(done); }
+    else { toast(t("acct_verify_email")); done(null); }
+  }).catch(function(e){
+    if(e&&/already|registered|exists/i.test(e.message||"")) toast(t("acct_err_exists"));
+    else showId(err2Id);
+  });
+}
+function sbPanelSignin(email,pw,wantRole,errId,roleErrId,done){
+  sbAuthSignin(email,pw).then(function(sess){
+    return sbAfterAuth(sess,null).then(function(role){
+      if(role!==wantRole){ showId(roleErrId); return; }
+      done(role);
+    });
+  }).catch(function(e){
+    if(e&&/confirm/i.test(e.message||"")) toast(t("acct_verify_email"));
+    else showId(errId);
+  });
+}
+function sbBindRecover(btnId,emailId){
+  var b=document.getElementById(btnId); if(!b) return;
+  b.addEventListener("click",function(){
+    var email=document.getElementById(emailId).value.trim().toLowerCase();
+    if(!email){ toast(t("recover_need_email")); return; }
+    sbRecover(email).then(function(){ toast(t("recover_sent")); },
+                           function(){ toast(t("recover_sent")); });
+  });
+}
+document.getElementById("adminSetupToggle").addEventListener("click",function(){ _adminSetupMode=!_adminSetupMode; prepAdminLogin(); });
+document.getElementById("staffSetupToggle").addEventListener("click",function(){ _staffSetupMode=!_staffSetupMode; prepStaffLogin(); });
+sbBindRecover("adminRecover","adminLoginEmail");
+sbBindRecover("staffRecover","staffLoginEmail");
 document.getElementById("adminLoginForm").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("adminLoginEmail").value.trim().toLowerCase();
   var pw=document.getElementById("adminLoginPw").value;
   hideIds(["adminLoginErr","adminLoginErr2","adminLoginRoleErr"]);
-  if(isAdminEmail(email) && !findUser(email)){
-    var pw2=document.getElementById("adminLoginPw2").value;
-    if(pw.length<6 || pw!==pw2){ showId("adminLoginErr2"); return; }
-    sha256Hex(pw).then(function(h){
-      if(!h){ showId("adminLoginErr2"); return; }
-      var users=loadUsers(); users.push({email:email, pwHash:h, role:"admin"}); saveUsers(users);
-      adminSession=email;
+  if(_adminSetupMode){
+    if(!isAdminEmail(email)){ showId("adminLoginRoleErr"); return; }
+    sbPanelSignup(email,pw,document.getElementById("adminLoginPw2").value,"adminLoginErr2",function(role){
       document.getElementById("adminLoginPw").value=""; document.getElementById("adminLoginPw2").value="";
-      goPage("view-admin"); renderPanels();
+      if(role==="admin"){ _adminSetupMode=false; goPage("view-admin"); renderPanels(); }
+      else { _adminSetupMode=false; prepAdminLogin(); }
     });
     return;
   }
-  var user=findUser(email);
-  sha256Hex(pw).then(function(h){
-    if(user && h && h===user.pwHash){
-      if(user.role!=="admin"){ showId("adminLoginRoleErr"); return; }
-      adminSession=user.email;
-      document.getElementById("adminLoginPw").value="";
-      goPage("view-admin"); renderPanels();
-    } else showId("adminLoginErr");
+  sbPanelSignin(email,pw,"admin","adminLoginErr","adminLoginRoleErr",function(){
+    document.getElementById("adminLoginPw").value="";
+    goPage("view-admin"); renderPanels();
   });
 });
 document.getElementById("staffLoginForm").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("staffLoginEmail").value.trim().toLowerCase();
   var pw=document.getElementById("staffLoginPw").value;
-  hideIds(["staffLoginErr","staffLoginRoleErr"]);
-  var user=findUser(email);
-  sha256Hex(pw).then(function(h){
-    if(user && h && h===user.pwHash){
-      if(user.role!=="staff"){ showId("staffLoginRoleErr"); return; }
-      staffSession=user.email;
-      document.getElementById("staffLoginPw").value="";
-      goPage("view-staff"); renderPanels();
-    } else showId("staffLoginErr");
+  hideIds(["staffLoginErr","staffLoginErr2","staffLoginRoleErr"]);
+  if(_staffSetupMode){
+    sbPanelSignup(email,pw,document.getElementById("staffLoginPw2").value,"staffLoginErr2",function(role){
+      document.getElementById("staffLoginPw").value=""; document.getElementById("staffLoginPw2").value="";
+      if(role==="staff"){ _staffSetupMode=false; goPage("view-staff"); renderPanels(); }
+      else if(role==="admin"){ showId("staffLoginRoleErr"); }
+      else { _staffSetupMode=false; prepStaffLogin(); }
+    });
+    return;
+  }
+  sbPanelSignin(email,pw,"staff","staffLoginErr","staffLoginRoleErr",function(){
+    document.getElementById("staffLoginPw").value="";
+    goPage("view-staff"); renderPanels();
   });
 });
 document.getElementById("changePwBtn").addEventListener("click",function(){
   var pw=document.getElementById("setNewPw").value;
   if(pw.length<6){ toast(t("login_err2")); return; }
-  if(!adminSession) return;
-  sha256Hex(pw).then(function(h){
-    if(!h) return;
-    var users=loadUsers();
-    users.forEach(function(u){ if(u.email===adminSession) u.pwHash=h; });
-    saveUsers(users);
+  if(!sbSession) return;
+  sbFetch("/auth/v1/user",{method:"PUT",body:{password:pw}}).then(function(){
     document.getElementById("setNewPw").value=""; toast(t("saved"));
-  });
+  }).catch(function(){ toast(t("sync_error")); });
 });
-document.getElementById("logoutBtn").addEventListener("click",function(){ adminSession=null; document.getElementById("adminLoginPw").value=""; goPage("view-public"); });
-document.getElementById("staffLogoutBtn").addEventListener("click",function(){ staffSession=null; document.getElementById("staffLoginPw").value=""; goPage("view-public"); });
+document.getElementById("logoutBtn").addEventListener("click",function(){
+  document.getElementById("adminLoginPw").value="";
+  sbLogout().then(function(){ CART={}; refreshShop(); goPage("view-public"); });
+});
+document.getElementById("staffLogoutBtn").addEventListener("click",function(){
+  document.getElementById("staffLoginPw").value="";
+  sbLogout().then(function(){ CART={}; refreshShop(); goPage("view-public"); });
+});
 
 /* tabs */
 document.querySelectorAll("#view-admin .tab").forEach(function(tab){
   tab.addEventListener("click",function(){
     document.querySelectorAll("#view-admin .tab").forEach(function(x){ x.classList.remove("active"); }); tab.classList.add("active");
     ["dashboard","inventory","sales","repairs","movements","orders","users","settings"].forEach(function(n){ document.getElementById("tab-"+n).classList.toggle("hidden", n!==tab.getAttribute("data-tab")); });
+    if(tab.getAttribute("data-tab")==="orders") sbLoadOrders();
+    if(tab.getAttribute("data-tab")==="users") sbLoadUsers();
   });
 });
 
@@ -2185,15 +2539,7 @@ function logMovement(p,type,qty,before,after,reason,by){
 /* ==================== PANELS: SHARED HELPERS ==================== */
 function renderPanels(){ if(adminSession) renderAdmin(); if(staffSession) renderStaff(); }
 function actorName(){ return adminSession? "Admin" : (staffSession? "Staff" : "Admin"); }
-function allOrders(){
-  var all=loadCustomers(), out=[];
-  Object.keys(all).forEach(function(em){
-    (all[em].orders||[]).forEach(function(o){
-      out.push({date:o.date,total:o.total,fulfillment:o.fulfillment,items:o.items||[],name:o.name||all[em].name||"",email:em,phone:o.phone||""});
-    });
-  });
-  return out.sort(function(a,b){ return b.date.localeCompare(a.date); });
-}
+function allOrders(){ return REMOTE_ORDERS||[]; }
 function panelOrderHTML(o){
   var items=(o.items||[]).map(function(i){ return esc(i.name)+" × "+i.qty; }).join(", ");
   return '<div class="item"><div class="top"><div style="flex:1"><h4>'+fmt(o.total)+'</h4><div class="meta">'+new Date(o.date).toLocaleString(lang==="en"?"en-GB":"it-IT")+' • '+(o.fulfillment==="delivery"? t("co_delivery"):t("co_pickup"))+(o.name? ' • '+esc(o.name):"")+(o.phone? ' • '+esc(o.phone):"")+' • '+esc(o.email)+'</div><p style="margin:6px 0 0">'+items+'</p></div></div></div>';
@@ -2207,49 +2553,45 @@ function renderOrdersInto(el){
 /* ==================== ADMIN: USER / ROLE MANAGEMENT ==================== */
 function renderUsers(){
   var el=document.getElementById("usersList"); if(!el) return;
-  var users=loadUsers();
+  var users=REMOTE_USERS||[];
   el.innerHTML= users.length? users.map(function(u){
     var isSelf=u.email===adminSession;
+    var protectedAdmin=isAdminEmail(u.email);
     return '<div class="item"><div class="top"><div style="flex:1;min-width:220px"><h4>'+esc(u.email)+' <span class="badge '+(u.role==="admin"?"in":"low")+'">'+(u.role==="admin"? t("role_admin") : t("role_staff"))+'</span></h4>'+(isSelf? '<div class="meta">'+t("user_you")+'</div>' : "")+'</div></div>'+
-    '<div class="acts" style="align-items:center"><input type="password" data-user-pw="'+esc(u.email)+'" placeholder="'+esc(t("login_pw"))+'" autocomplete="new-password" style="flex:1;min-width:200px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)" /><button type="button" class="btn btn-ghost btn-sm" data-user-pwbtn="'+esc(u.email)+'">'+t("user_pw_btn")+'</button>'+(isSelf? "" : '<button type="button" class="btn btn-danger btn-sm" data-user-del="'+esc(u.email)+'">'+t("del")+'</button>')+'</div></div>';
+    '<div class="acts" style="align-items:center"><button type="button" class="btn btn-ghost btn-sm" data-user-reset="'+esc(u.email)+'">'+t("user_pw_btn")+'</button>'+((isSelf||protectedAdmin)? "" : '<button type="button" class="btn btn-danger btn-sm" data-user-del="'+esc(u.email)+'">'+t("del")+'</button>')+'</div></div>';
   }).join("") : '<div class="empty">'+t("no_items")+'</div>';
 }
 document.getElementById("newUserForm").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("nuEmail").value.trim().toLowerCase();
-  var pw=document.getElementById("nuPw").value;
   var role=document.getElementById("nuRole").value==="admin"? "admin" : "staff";
-  if(!/^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/.test(email) || pw.length<6){ toast(t("login_err2")); return; }
-  if(findUser(email)){ toast(t("user_exists")); return; }
-  sha256Hex(pw).then(function(h){
-    if(!h){ toast(t("login_err2")); return; }
-    var users=loadUsers(); users.push({email:email, pwHash:h, role:role}); saveUsers(users);
-    document.getElementById("newUserForm").reset(); renderUsers(); toast(t("user_created"));
+  if(!/^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/.test(email)){ toast(t("login_err2")); return; }
+  sbFetch("/rest/v1/ifix_roles",{method:"POST",body:{email:email,role:role}}).then(function(){
+    document.getElementById("newUserForm").reset();
+    sbRecover(email).catch(function(){});
+    return sbLoadUsers();
+  }).then(function(){ toast(t("user_created")); })
+  .catch(function(err){
+    if(err&&err.status===409) toast(t("user_exists")); else toast(t("sync_error"));
   });
 });
 document.getElementById("usersList").addEventListener("click",function(e){
   if(!e.target.closest) return;
-  var pb=e.target.closest("[data-user-pwbtn]");
-  if(pb){
-    var email=pb.getAttribute("data-user-pwbtn");
-    var inp=document.querySelector('[data-user-pw="'+email+'"]');
-    var pw=inp? inp.value : "";
-    if(pw.length<6){ toast(t("login_err2")); return; }
-    sha256Hex(pw).then(function(h){
-      if(!h) return;
-      var users=loadUsers(); users.forEach(function(u){ if(u.email===email) u.pwHash=h; }); saveUsers(users);
-      if(inp) inp.value="";
-      toast(t("user_pw_ok"));
-    });
+  var rb=e.target.closest("[data-user-reset]");
+  if(rb){
+    sbRecover(rb.getAttribute("data-user-reset")).then(function(){ toast(t("user_pw_ok")); },
+      function(){ toast(t("user_pw_ok")); });
     return;
   }
   var db=e.target.closest("[data-user-del]");
   if(db){
     var em=db.getAttribute("data-user-del");
-    if(em===adminSession) return;
+    if(em===adminSession||isAdminEmail(em)){ toast(t("user_protected")); return; }
     showConfirm(t("user_del_confirm"), function(){
-      saveUsers(loadUsers().filter(function(u){ return u.email!==em; }));
-      renderUsers(); toast(t("deleted"));
+      sbFetch("/rest/v1/ifix_roles?email=eq."+encodeURIComponent(em),{method:"DELETE"})
+        .then(function(){ return sbLoadUsers(); })
+        .then(function(){ toast(t("deleted")); })
+        .catch(function(){ toast(t("sync_error")); });
     });
   }
 });
@@ -2259,6 +2601,7 @@ document.querySelectorAll("#view-staff .tab").forEach(function(tab){
   tab.addEventListener("click",function(){
     document.querySelectorAll("#view-staff .tab").forEach(function(x){ x.classList.remove("active"); }); tab.classList.add("active");
     ["inventory","sales","repairs","orders"].forEach(function(n){ document.getElementById("stab-"+n).classList.toggle("hidden", n!==tab.getAttribute("data-stab")); });
+    if(tab.getAttribute("data-stab")==="orders") sbLoadOrders();
   });
 });
 function renderStaff(){
@@ -2337,9 +2680,10 @@ document.getElementById("productForm").addEventListener("submit",function(e){
   saveDB(DB); document.getElementById("productModal").classList.add("hidden"); renderPanels(); toast(t("saved"));
 });
 var _confirmCb=null;
-function showConfirm(msg, cb){ document.getElementById("cfmText").textContent=msg; _confirmCb=cb; document.getElementById("confirmModal").classList.remove("hidden"); }
-document.getElementById("cfmYes").addEventListener("click",function(){ document.getElementById("confirmModal").classList.add("hidden"); if(_confirmCb){ var cb=_confirmCb; _confirmCb=null; cb(); } });
-document.getElementById("cfmNo").addEventListener("click",function(){ document.getElementById("confirmModal").classList.add("hidden"); _confirmCb=null; });
+var _confirmNoCb=null;
+function showConfirm(msg, cb, noCb){ document.getElementById("cfmText").textContent=msg; _confirmCb=cb; _confirmNoCb=noCb||null; document.getElementById("confirmModal").classList.remove("hidden"); }
+document.getElementById("cfmYes").addEventListener("click",function(){ document.getElementById("confirmModal").classList.add("hidden"); _confirmNoCb=null; if(_confirmCb){ var cb=_confirmCb; _confirmCb=null; cb(); } });
+document.getElementById("cfmNo").addEventListener("click",function(){ document.getElementById("confirmModal").classList.add("hidden"); _confirmCb=null; if(_confirmNoCb){ var ncb=_confirmNoCb; _confirmNoCb=null; ncb(); } });
 function deleteProduct(id){ showConfirm(t("confirm_del"), function(){ DB.products=DB.products.filter(function(p){return p.id!==id;}); saveDB(DB); renderPanels(); toast(t("deleted")); }); }
 
 /* ==================== ADMIN: STOCK ==================== */
@@ -2429,32 +2773,23 @@ function exportSales(){
 document.getElementById("exportInvBtn").addEventListener("click",exportInventory);
 document.getElementById("exportSalesBtn").addEventListener("click",exportSales);
 document.getElementById("exportAllBtn").addEventListener("click",function(){ download("ifix-backup.json", JSON.stringify(DB,null,2), "application/json"); });
-document.getElementById("wipeBtn").addEventListener("click",function(){ showConfirm(t("confirm_wipe"), function(){ localStorage.removeItem(DB_KEY); DB=loadDB(); renderPanels(); toast(t("saved")); }); });
+document.getElementById("wipeBtn").addEventListener("click",function(){ showConfirm(t("confirm_wipe"), function(){ DB=seedDB(); saveDB(DB); renderPanels(); renderPublic(); renderFeatured(); toast(t("saved")); }); });
 
-/* ==================== CUSTOMER ACCOUNTS (demo, browser-only) ====================
-   Optional customer accounts, completely separate from the shop's admin
-   login. Accounts, per-account carts and order history live only in this
-   browser's localStorage — no email is sent and nothing leaves the device.
-   An account is NEVER required: browsing, the cart and guest checkout all
-   work without one. */
-var CUST_KEY="ifix_customers_v1", SESS_KEY="ifix_customer_session", GUEST_CART_KEY="ifix_guest_cart";
-function loadCustomers(){ try{ return JSON.parse(localStorage.getItem(CUST_KEY)||"{}"); }catch(e){ return {}; } }
-function saveCustomers(c){ try{ localStorage.setItem(CUST_KEY, JSON.stringify(c)); }catch(e){} }
-function sessionEmail(){ try{ return localStorage.getItem(SESS_KEY)||""; }catch(e){ return ""; } }
-function currentCustomer(){
-  var em=sessionEmail(); if(!em) return null;
-  var all=loadCustomers(), r=all[em];
-  return r? {email:em, name:r.name, phone:r.phone||"", cart:r.cart||{}, orders:r.orders||[]} : null;
-}
-function setSession(em){ try{ if(em) localStorage.setItem(SESS_KEY, em); else localStorage.removeItem(SESS_KEY); }catch(e){} }
+/* ==================== CUSTOMER ACCOUNTS (Supabase online) ====================
+   Optional customer accounts (same online Auth as admin/staff; role
+   decides panel access). Profile, cart and orders live online in
+   ifix_customers / ifix_orders; confirmation + reset emails are sent.
+   An account is NEVER required: browsing, the cart and guest checkout
+   all work without one. Guest cart stays in this browser and merges
+   into the account cart on login. */
+var GUEST_CART_KEY="ifix_guest_cart";
+function currentCustomer(){ return CUST_CACHE; }
 function saveCart(){
   var cust=currentCustomer();
-  if(cust){ var all=loadCustomers(); if(all[cust.email]){ all[cust.email].cart=CART; saveCustomers(all); } }
+  if(cust){ cust.cart=CART; sbScheduleCustSync(); }
   else { try{ localStorage.setItem(GUEST_CART_KEY, JSON.stringify(CART)); }catch(e){} }
 }
 function restoreCart(){
-  var cust=currentCustomer();
-  if(cust){ CART=cust.cart||{}; return; }
   try{ CART=JSON.parse(localStorage.getItem(GUEST_CART_KEY)||"{}")||{}; }catch(e){ CART={}; }
 }
 function firstName(n){ return String(n||"").trim().split(/\s+/)[0]||""; }
@@ -2496,34 +2831,46 @@ document.getElementById("custRegForm").addEventListener("submit",function(e){
       pw=document.getElementById("crPw").value, pw2=document.getElementById("crPw2").value, err=document.getElementById("crErr");
   err.classList.add("hidden");
   if(!name || email.indexOf("@")<1 || pw.length<6 || pw!==pw2){ err.textContent=t("acct_err_reg"); err.classList.remove("hidden"); return; }
-  var all=loadCustomers();
-  if(all[email]){ err.textContent=t("acct_err_exists"); err.classList.remove("hidden"); return; }
-  sha256Hex(pw).then(function(h){
-    if(!h){ err.textContent=t("acct_err_reg"); err.classList.remove("hidden"); return; }
-    all[email]={name:name, pwHash:h, phone:"", cart:CART, orders:[]};
-    saveCustomers(all); setSession(email);
-    try{ localStorage.removeItem(GUEST_CART_KEY); }catch(e){}
-    coModeTouched=false; updateAcctBtn(); renderAccount(); syncCoMode(); toast(t("acct_created"));
+  _pendingCustName=name;
+  sbAuthSignup(email,pw,name).then(function(d){
+    var sess=sbNormSession(d);
+    var identities=d&&d.user&&d.user.identities;
+    if(identities&&identities.length===0){ err.textContent=t("acct_err_exists"); err.classList.remove("hidden"); return; }
+    if(sess){
+      return sbAfterAuth(sess,"register").then(function(){
+        coModeTouched=false; updateAcctBtn(); renderAccount(); syncCoMode(); toast(t("acct_created"));
+      });
+    }
+    custTab("login");
+    document.getElementById("clEmail").value=email;
+    toast(t("acct_verify_email"));
+  }).catch(function(ex){
+    if(ex&&/already|registered|exists/i.test(ex.message||"")) err.textContent=t("acct_err_exists");
+    else err.textContent=t("acct_err_reg");
+    err.classList.remove("hidden");
   });
 });
 document.getElementById("custLoginForm").addEventListener("submit",function(e){
   e.preventDefault();
   var email=document.getElementById("clEmail").value.trim().toLowerCase(), pw=document.getElementById("clPw").value;
   var err=document.getElementById("clErr"); err.classList.add("hidden");
-  var all=loadCustomers(), rec=all[email];
-  if(!rec){ err.classList.remove("hidden"); return; }
-  sha256Hex(pw).then(function(h){
-    if(h && h===rec.pwHash){
-      setSession(email); CART=rec.cart||{}; refreshShop();
+  sbAuthSignin(email,pw).then(function(sess){
+    return sbAfterAuth(sess,"customer").then(function(){
       document.getElementById("clPw").value="";
       coModeTouched=false; updateAcctBtn(); renderAccount(); syncCoMode(); toast(t("acct_loggedin"));
-    } else err.classList.remove("hidden");
+    });
+  }).catch(function(ex){
+    err.textContent=(ex&&/confirm/i.test(ex.message||""))? t("acct_verify_email") : t("acct_err_login");
+    err.classList.remove("hidden");
   });
 });
+sbBindRecover("custRecover","clEmail");
 document.getElementById("custLogoutBtn").addEventListener("click",function(){
-  setSession(""); CART={};
-  try{ localStorage.removeItem(GUEST_CART_KEY); }catch(e){}
-  refreshShop(); updateAcctBtn(); renderAccount(); syncCoMode(); toast(t("acct_loggedout"));
+  sbLogout().then(function(){
+    CART={};
+    try{ localStorage.removeItem(GUEST_CART_KEY); }catch(e){}
+    refreshShop(); updateAcctBtn(); renderAccount(); syncCoMode(); toast(t("acct_loggedout"));
+  });
 });
 document.getElementById("acctGoShop").addEventListener("click",function(){ goPage("view-shop"); });
 document.getElementById("acctBtn").addEventListener("click",function(){ renderAccount(); goPage("view-account"); });
@@ -2566,10 +2913,12 @@ applyLang();
 updateAcctBtn(); renderAccount();
 /* deep link: a clean path (e.g. /prodotti) opens that page directly;
    #/ifixadmin and #/staff open the two hidden areas */
+var _authRedirect=sbHandleAuthRedirect();
 var _dv=resolveLocation();
 if(_dv==="view-login-admin") prepAdminLogin();
 if(_dv==="view-login-staff") prepStaffLogin();
 showView(_dv, true);
+if(!_authRedirect) sbInit();
 </script>
 </body>
 </html>
